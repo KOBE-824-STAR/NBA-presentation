@@ -1,7 +1,7 @@
 % !TeX program = xelatex
 % !TeX encoding = UTF-8
 % NJU TeX / TeXPage：主文件 main.tex，编译器 XeLaTeX。
-% 将下一行开头的百分号去掉，可单独输出 8 页讲稿。
+% 将下一行开头的百分号去掉，可单独输出 9 页讲稿。
 % \def\SpeakerCopy{1}
 \documentclass[UTF8,aspectratio=169,11pt,fontset=fandol]{ctexbeamer}
 
@@ -40,6 +40,7 @@
 \newcommand{\bluetext}[1]{{\color{Blue}\bfseries #1}}
 \newcommand{\credit}{}
 \newcommand{\archive}{\href{https://huggingface.co/datasets/cdechoch/nba-data-archive}{NBA Data Archive}}
+\newcommand{\logs}{\href{https://github.com/chineseballer06/NBA-Shot-Analysis/blob/36ddc1d4c7ff4019e53a10752fb852ec0adae5ca/shot_logs_Height.csv}{NBA Shot Analysis}}
 \newcommand{\boxscore}{\href{https://www.nba.com/game/0022400159/box-score}{NBA 比赛技术统计}}
 \newcommand{\methodsref}{\href{https://doi.org/10.1093/restud/rdab020}{Ritzwoller \& Romano (2022)}}
 \newcommand{\hotref}{\href{https://doi.org/10.3982/ECTA14943}{Miller \& Sanjurjo (2018)}}
@@ -47,7 +48,7 @@
 \newcommand{\dataref}{\archive{} 2024--25 常规赛逐次投篮记录}
 \setbeamertemplate{footline}{%
   \begin{beamercolorbox}[wd=\paperwidth,ht=3.8mm,dp=3.8mm,leftskip=8mm,rightskip=8mm]{footline}%
-    \usebeamerfont{footline}\credit\hfill\textbf{\insertframenumber}\,/\,8%
+    \usebeamerfont{footline}\credit\hfill\textbf{\insertframenumber}\,/\,9%
   \end{beamercolorbox}}
 \newcommand{\heading}[3]{%
   \gdef\credit{#3}%
@@ -75,11 +76,11 @@
     \vspace{3mm}{\fs{10.2}{15.1}#4\par}
     \vspace{4mm}{\fs{8.1}{11.2}\color{Muted}\textbf{资料与核对}\quad #5\par}}}
 \title{NBA 球员的三连中比随机情况下更多吗？}
-\subtitle{2024--25 赛季 NBA 常规赛的条件置换检验}
+\subtitle{2024--25 赛季主检验与 2014--15 赛季追踪样本复核}
 \author{}
 \date{}
 \hypersetup{pdftitle={NBA 球员的三连中比随机情况下更多吗？},
-  pdfsubject={2024–25 赛季常规赛的条件置换检验},pdfauthor={}}
+  pdfsubject={NBA 三连中与防守距离},pdfauthor={}}
 
 % 6 投 4 中的一行排列。实心点表示命中，空心点表示未中。
 \newcommand{\shotrow}[1]{%
@@ -102,16 +103,16 @@
   {\color{white}\fs{24}{31}\bfseries
     NBA 球员的三连中\\[.6mm]比随机情况下更多吗？\par}
   \vspace{4mm}
-  {\color{Light}\fs{11.4}{15}基于 2024--25 赛季 NBA 常规赛逐次投篮记录的条件置换检验\par}
+  {\color{Light}\fs{11.4}{15}2024--25 常规赛主检验与 2014--15 赛季部分追踪数据的复核\par}
   \vfill
   \vspace{5.6mm}
   \speech{1}{00:00 至 00:35，35 秒}{四连中能说明手感火热吗？}{%
-    2024 年 11 月 4 日，热火对阵国王。热火球员佩勒·拉松全场只出手六次，第一球和最后一球没进，中间四球全中。看球时，这样一段表现很容易让人觉得他手感火热。可是，假设我们只知道他六投四中，随机排一下这六次出手，有多大机会也能看到四连中？今天我们从这场比赛出发，看整个赛季的情况。}{%
+    2024 年 11 月 4 日，热火对阵国王。热火球员佩勒·拉松全场只出手六次，第一球和最后一球没进，中间四球全中。看球时，这样一段表现很容易让人觉得他手感火热。可是，假设我们只知道他六投四中，随机排一下这六次出手，有多大机会也能看到四连中？我们先看全季，再用另一批记录了防守距离的比赛检验同一个问题。}{%
     \boxscore{}，比赛编号 0022400159，球员 Pelle Larsson。投篮顺序见 \archive{} 逐次记录及复现包中的 example.csv。}
 \end{frame}
 }
 
-% 02 · 50 s · 统计口径和样本
+% 02 · 45 s · 统计口径和样本
 \begin{frame}[t]
   \heading{一次四连中，为什么要计两次？}
     {把同一名球员在同一场比赛中的出手按时间排列，每连续三次出手构成一个窗口}
@@ -154,13 +155,13 @@
   \vfill
   {\fs{10.5}{13.5}每组 $n$ 次出手产生 $n-2$ 个窗口。允许相邻窗口重叠，跨场时重新计数。\par}
   \vspace{2mm}
-  \speech{2}{00:35 至 01:25，50 秒}{先明确一次三连中怎样计数}{%
+  \speech{2}{00:35 至 01:20，45 秒}{先明确一次三连中怎样计数}{%
     请看左边六次投篮。我们每次向右挪一球，从第二投开始，第二、三、四投都进了。再挪一球，第三、四、五投也都进了。所以这段四连中贡献两个三连中窗口。\par\smallskip
     我们对全赛季一千二百三十场常规赛使用同一规则，只看同一个人的出手，不含罚球。其他球员中间出过手也不打断这条序列。按节次和倒计时排序，同秒再看事件编号。去掉出手不足三次的球员场次，剩下二十一万多次出手，合计十七万一千四百三十四个窗口。}{%
     \dataref{}。复现包 audit.csv 和 example.csv。窗口数为 $214{,}752-2\times21{,}659=171{,}434$。}
 \end{frame}
 
-% 03 · 65 s · 从 orders.csv 读出的所有排列，按三连中数分列
+% 03 · 55 s · 从 orders.csv 读出的所有排列，按三连中数分列
 \begin{frame}[t]
   \heading{同样是 6 投 4 中，随机排列也会出现四连中}
     {零假设 $H_0$ 下，每人每场的出手数和命中数固定，组内排列等可能，各组独立重排}
@@ -195,13 +196,13 @@
   \end{column}
   \end{columns}
   \vfill
-  \speech{3}{01:25 至 02:30，65 秒}{随机对照保留了什么？}{%
+  \speech{3}{01:20 至 02:15，55 秒}{随机对照保留了什么？}{%
     用联盟平均命中率去模拟，会把球员之间、场次之间的差异混在一起。我们先把这些差异保留下来。拉松这一场，无论怎样重排，总是六投四中。只要决定哪两个位置没有命中，另外四个位置就确定了。六个位置选两个，一共有十五种排法。\par\smallskip
     在零假设下，十五种排法的机会相同。左列六种一次三连中都没有，中间六种各有一次。右列共三种，把四个进球连在一起，拉松这场恰好是其中第二行。也就是说，即使顺序完全随机，发生四连中的机会也有五分之一。我们要检验的是，整个赛季加起来，三连中会不会多到随机排列难以解释。}{%
     复现包 orders.csv。排列总数 $\binom{6}{4}=15$。方法背景见 \methodsref{}。}
 \end{frame}
 
-% 04 · 65 s · 不放回抽样与期望可加性
+% 04 · 55 s · 不放回抽样与期望可加性
 \begin{frame}[t]
   \heading{随机排列下，6 投 4 中平均出现 0.8 次三连中}
     {记一名球员单场出手 $n$ 次、命中 $m$ 次。$T_g$ 是该场个人序列里的三连中次数}
@@ -235,13 +236,13 @@
   \end{column}
   \end{columns}
   \vfill
-  \speech{4}{02:30 至 03:35，65 秒}{为什么不用命中率的三次方？}{%
+  \speech{4}{02:15 至 03:10，55 秒}{为什么不用命中率的三次方？}{%
     固定这场的命中数以后，可以把每次出手想成从袋子里不放回地抽球。六个球中有四个代表命中。先抽中一个，再抽中一个的机会就从六分之四变成五分之三，第三次是四分之二。三个概率相乘，得到五分之一。\par\smallskip
     六次出手有四个窗口，所以平均是零点八次。这也可以用刚才的表验算，六种各一次加上三种各两次，除以十五。相邻窗口共享出手，确实存在依赖。期望仍能直接相加，但算波动时不能假设各窗口独立。把每个球员场次的期望加起来，全季基准约为一万八千二百六十四次。}{%
     复现包 checks.csv 及 exact.csv。各位置的命中指示为 $Y_{gj}$，故 $T_g=\sum_{j=1}^{n_g-2}Y_{gj}Y_{g,j+1}Y_{g,j+2}$。}
 \end{frame}
 
-% 05 · 90 s · reference/random.csv 的 main 列。
+% 05 · 75 s · reference/random.csv 的 main 列。
 % 每箱宽 20 次，左开右闭。坐标中的 x 是组中值，y 是频数，合计 9,999。
 \begin{frame}[t]
   \heading{实测三连中比随机期望少约 411 次}
@@ -298,59 +299,96 @@
   \end{column}
   \end{columns}
   \vfill
-  \speech{5}{03:35 至 05:05，90 秒}{观测值很极端，为什么上尾 p 值接近 1？}{%
+  \speech{5}{03:10 至 04:25，75 秒}{观测值很极端，为什么上尾 p 值接近 1？}{%
     横轴是整个赛季的三连中总数。我们在每个球员场次内独立打乱顺序，再把全季结果加起来。重复九千九百九十九次，蓝色柱子表示每个区间出现的频数。中间百分之九十五落在一万八千零五十三到一万八千四百七十五次。这个范围描述随机重排的波动。\par\smallskip
     左侧橙线标出实际的一万七千八百五十三次，比期望少约四百一十一次。问题问的是更多，所以要往橙线的右边数。所有模拟都落在右边，加一校正后的模拟上尾概率等于一。即使用组合分布复核，上尾概率也约为零点九九九九四。我们没有证据支持更多。这并不表示随机假设有百分之百的概率成立。}{%
     复现包 random.csv、results.csv、exact.csv。每箱宽 20 次。上尾 $P_0(T^*\ge T_{\rm obs})\approx0.9999355$。模拟方法见 \simref{}。}
 \end{frame}
 
-% 06 · 70 s · 难度分层敏感性分析。左表的分母是全部出手。
+% 06 · 65 s · 追踪样本。图来自 tracking/reference/grid.csv 和 overall.csv
 \begin{frame}[t]
-  \heading{按投篮类型和距离分层后，三连中仍少约 400 次}
-    {保留每一投的类别和顺序，只在同一球员、同一场比赛、同一类别内交换命中结果}
-    {\dataref{}。左表包含全部 219,527 次出手。右侧沿用原来的 171,434 个窗口。}
+  \heading{防守人离得越远，三分球命中率越高}
+    {2014--15 赛季追踪样本记录了最近防守人的距离。混合所有出手时，很难看出这种关系}
+    {\logs{}，2014 年 10 月 28 日至 2015 年 3 月 4 日。清理后 126,767 投，其中 33,585 次三分出手。}
   \vfill
   \begin{columns}[T,onlytextwidth]
-  \begin{column}{.515\textwidth}
-    \subhead{全季各类投篮的命中率}
-    \vspace{3.4mm}
-    {\fs{10.5}{13}
-    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
-      \textcolor{Muted}{投篮类别}&\textcolor{Muted}{出手次数}&\textcolor{Muted}{命中率}\\[.8mm]
-      \midrule
-      两分球，0 至 3 英尺&61,190&\bluetext{66.4\%}\\[2.2mm]
-      两分球，4 至 9 英尺&35,469&44.1\%\\[2.2mm]
-      两分球，10 英尺及以上&30,413&42.8\%\\[2.2mm]
-      三分球，所有距离&92,455&\bluetext{36.0\%}\\
-    \end{tabular*}\par}
-  \end{column}
-  \begin{column}{.425\textwidth}
-    \subhead{分层后仍按原顺序数三连中}
-    \vspace{3.4mm}
-    {\fs{10.5}{13}
-    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
-      实测次数&17,853\\[2mm]
-      分层置换的期望&18,252.62\\[.8mm]
-      \midrule
-      与分层期望相比&\hi{少 399.62 次}
-    \end{tabular*}\par}
-    \vspace{3mm}
-    {\fs{10}{14.2}9,999 次分层重排的结果都高于实测值，上尾模拟 $p$ 值仍为 1。\par}
-  \end{column}
+    \begin{column}{.59\textwidth}
+      \subhead{按最近防守人距离分组的命中率}
+      \vspace{2.8mm}
+      \begin{tikzpicture}
+        \begin{axis}[
+          width=7.15cm,height=3.25cm,scale only axis,
+          xmin=.63,xmax=4.45,ymin=13,ymax=55,
+          xtick={1,2,3,4},xticklabels={不足 2,2 至不足 4,4 至不足 6,至少 6},
+          ytick={20,30,40,50},yticklabels={20\%,30\%,40\%,50\%},
+          axis lines*=left,axis line style={draw=Muted!55},
+          tick style={draw=none},tick align=outside,clip=false,
+          ymajorgrids,grid style={Grid},ticklabel style={font=\fs{7.7}{9},text=Muted},
+          xlabel={最近防守人的距离（英尺）},
+          xlabel style={font=\fs{8.5}{10},at={(axis description cs:.5,-.19)},anchor=north}]
+          \addplot[Blue,thick,mark=square*,mark size=1.6pt] coordinates
+            {(1,45.20076) (2,47.00806) (3,43.26526) (4,44.68789)};
+          \addplot[Orange,very thick,mark=*,mark size=2pt] coordinates
+            {(1,22.25914) (2,30.69878) (3,34.49347) (4,38.30639)};
+          \foreach \x/\y/\lab in {1/45.2/45.2,2/47/47.0,3/43.27/43.3,4/44.69/44.7}{
+            \edef\next{\noexpand\node[anchor=south,text=Blue,inner sep=3.3pt,font=\noexpand\fs{8.1}{10}]
+              at (axis cs:\x,\y) {\lab\noexpand\%};}\next}
+          \foreach \x/\y/\lab in {1/22.26/22.3,2/30.7/30.7,3/34.49/34.5,4/38.31/38.3}{
+            \edef\next{\noexpand\node[anchor=north,text=Orange,inner sep=3.6pt,font=\noexpand\fs{8.1}{10}]
+              at (axis cs:\x,\y) {\lab\noexpand\%};}\next}
+        \end{axis}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{.374\textwidth}
+      \subhead{两端的投篮构成差别很大}
+      \vspace{3.2mm}
+      {\fs{10.4}{14.8}
+        \bluetext{全部出手}\quad 防守距离不足 2 英尺时，仅有 2.6\% 是三分球。至少 6 英尺时，三分球占 58.4\%。\par}
+      \vspace{3mm}
+      {\fs{10.4}{14.8}
+        \hi{只看三分球}\quad 命中率从 22.3\% 升到 38.3\%，相差约 16 个百分点。\par}
+      \vspace{3mm}
+      {\fs{9.3}{12.8}\color{Muted}不足 2 英尺，602 投 134 中。\\至少 6 英尺，13,238 投 5,071 中。\par}
+    \end{column}
   \end{columns}
   \vfill
-  {\fs{10.4}{14}\color{Muted}例如，两次上篮之间夹着一次三分出手，重排后这个三分球仍在中间。\par}
-  \vspace{2mm}
-  \speech{6}{05:05 至 06:15，70 秒}{投篮难度会改变结论吗？}{%
-    篮下两分球的命中率超过六成，三分球只有三成六。如果球员连续几次都在篮下出手，即使手感完全不变，也可能接连投中。于是我们加了一项限制，把两分球按距离分三档，三分球单独列为一类。\par\smallskip
-    每次投篮在序列里的类别固定，只与同场同一名球员的同类投篮交换命中结果。数三连中的时候，仍然可以跨类别。这样，实测值和窗口数都不变，随机期望从一万八千二百六十四次左右变成一万八千二百五十三次左右，仍比实测值高约四百次。粗略考虑出手难度后，结论保持一致。}{%
-    复现包 zones.csv 和 results.csv。分层重排的中间 95\% 为 18,054 至 18,452 次。表中命中率的分母包含出手不足三次的球员场次。}
+  \speech{6}{04:25 至 05:30，65 秒}{为什么两条线给人的印象不同？}{%
+    防守人站得远，会不会让球更容易投进？主样本没有记录最近防守人的距离，所以我们用十年前的一批追踪记录单独看。这里比较的是防守人距离不足两英尺和至少六英尺的两组。\par\smallskip
+    先看蓝线，混合所有出手，命中率从百分之四十五点二到四十四点七，几乎没变。再看橙线，单看三分球却从百分之二十二点三上升到三十八点三。为什么？因为防守人远时，超过一半的出手是三分，而防守人近时，这一比例仅为百分之二点六。我们因此要在相近的投篮条件下重新比较三连中。}{%
+    \logs{} 部分赛季样本，清洗后 903 场。数据见 grid.csv 与 overall.csv。两端三分球分别为 602 投 134 中、13,238 投 5,071 中。}
 \end{frame}
 
-% 07 · 60 s · 区分单侧主检验和看过结果后的双侧探索
+% 07 · 65 s · 不拼接样本。每行置换 9,999 次，表内 p 值均为模拟上尾概率。
 \begin{frame}[t]
-  \heading{实测值偏低，为什么上尾检验的 $p$ 值很大？}
-    {原问题只看右尾。看到结果后再考察两个方向，回答的是另一个问题}
+  \heading{同类投篮再按防守距离分组，三连中仍未见偏多}
+    {每名球员每场比赛单独重排，出手类别和防守距离留在原位。两个样本分别计算}
+    {\archive{} 与 \logs{}。每行置换 9,999 次。差值按每 1,000 个窗口计算，等于实测减去期望后再折算。}
+  \vfill
+  {\fs{10.1}{13.5}\setlength{\tabcolsep}{4.5pt}
+  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
+    \textbf{样本}&\textbf{额外固定的条件}&\textbf{实测}&\textbf{随机期望}&\textbf{每千窗口差值}&\textbf{上尾 $p$ 值}\\[.8mm]
+    \midrule
+    2024--25 常规赛&无&17,853&18,263.68&$-2.40$&1.0000\\[1.8mm]
+    &出手类别&17,853&18,252.62&$-2.33$&1.0000\\[.9mm]
+    \midrule
+    2014--15 追踪样本&无&9,236&9,363.61&$-1.29$&0.9476\\[1.8mm]
+    &\bluetext{出手类别和防守距离}&9,236&\bluetext{9,379.45}&$-1.45$&0.9870\\[1.7mm]
+    &再分防守者是否更高&9,236&9,328.39&$-0.93$&0.9435\\[.8mm]
+    \bottomrule
+  \end{tabular*}\par}
+  \vfill
+  {\fs{10.1}{14.2}4 类投篮与 4 档防守距离交叉分组后，98,824 个窗口中只有 \hi{27,329 个}可能改变结果。\par}
+  \vspace{1.4mm}
+  \speech{7}{05:30 至 06:35，65 秒}{什么样的投篮能交换结果？}{%
+    两批比赛相隔十年，覆盖范围不同，所以要分开读。上面两行是完整常规赛。我们把两分球按距离分为三档，三分球单列，只在同类出手里重排，实际仍比期望少约四百次。\par\smallskip
+    下面是追踪样本。排除编号不完整或时间倒退的球员场次后，有九万八千多个窗口。把四类投篮和四档防守距离交叉，最多形成十六种情境。只在同人、同场、同情境里打乱，仍按原顺序数窗口。实际九千二百三十六次，低于期望约一百四十三次，上尾概率是零点九八七。再按防守者是否更高分组，方向也没变。条件越细，能改变结果的窗口就越少。}{%
+    主样本 results.csv。补充样本 benchmarks.csv 和 track\_tests.csv。每个窗口都参与计数，只有满足 $0<P_0(111)<1$ 的窗口在置换中可能改变状态。}
+\end{frame}
+
+% 08 · 50 s · 区分单侧主检验和看过结果后的双侧探索
+\begin{frame}[t]
+  \heading{主样本偏低，为什么上尾检验的 $p$ 值很大？}
+    {回到 2024--25 常规赛。原问题只看右尾，事后探索则考察两个方向}
     {按各球员场次的连续命中段计数，卷积得到全季条件分布。相关方法讨论见 \methodsref{}。}
   \vfill
   \begin{columns}[T,onlytextwidth]
@@ -370,39 +408,39 @@
     \vspace{2.3mm}
     {\fs{19}{22}\hi{约 0.000139}\par}
     \vspace{3mm}
-    {\fs{10.4}{14.2}这种幅度的偏离很少见。本季实测偏低，值得用另一赛季再检验。\par}
+    {\fs{10.4}{14.2}这种幅度的偏离很少见。本季实测偏低，需要用未分析过的赛季验证。\par}
   \end{column}
   \end{columns}
   \vfill
   {\fs{10.1}{13.5}\color{Muted}两项概率均由组合分布计算。$T^*$ 表示随机重排后的全季总数，$\mu_0$ 为其期望。\par}
   \vspace{2mm}
-  \speech{7}{06:15 至 07:15，60 秒}{把原问题和新发现分开}{%
-    之前用模拟看右尾，只能看到有限次重排。我们还逐组计算每个三连中次数对应多少种排列，再把各组的概率分布合并。这样可以分辨特别小的尾部概率。\par\smallskip
-    看左边，从实测值向右几乎覆盖整个分布，原问题得不到支持。看右边，如果两侧都算，只要离期望至少同样远就计入，那么概率只有约万分之一点四。这个问题是在看到偏低的结果以后才提出来的，所以它只能作为探索。要认真验证偏少的现象，应该先把方向定好，再换一个赛季检验。}{%
+  \speech{8}{06:35 至 07:25，50 秒}{把原问题和新发现分开}{%
+    回到完整常规赛。有限次模拟很难分辨极小的尾部概率，我们又用组合计数合并各组分布。\par\smallskip
+    看左边，从实测值向右几乎覆盖整个分布，原问题得不到支持。看右边，如果两侧都算，只要离期望至少同样远就计入，那么概率只有约万分之一点四。这个问题是在看到偏低的结果以后才提出来的，所以它只能作为探索。我们也已看过追踪样本的结果。要验证偏少的现象，需要先定好检验方向，再换一批未看过的数据。}{%
     复现包 exact.csv。未分层时，上尾概率为 0.9999355，双侧概率为 0.00013855。}
 \end{frame}
 
-% 08 · 45 s · 结论和后续检验
+% 09 · 35 s · 结论和后续检验
 {
 \ifdefined\SpeakerCopy\else\setbeamercolor{background canvas}{bg=Ink}\fi
 \begin{frame}[plain,t]
   \vspace*{5mm}\par
-  {\fs{10.4}{14}\color{Light}2024--25 赛季 NBA 常规赛\hfill \textbf{8}\,/\,8\par}
+  {\fs{10.4}{14}\color{Light}完整常规赛与追踪样本\hfill \textbf{9}\,/\,9\par}
   \vfill
   {\fs{19.5}{24}\color{white}\bfseries 没有证据表明三连中比随机情况下更多\par}
   \vspace{4mm}
-  {\fs{13.7}{17}\color{Peach}\bfseries 每 1,000 个窗口，实测比随机期望少 2.40 次。\par}
+  {\fs{13.7}{17}\color{Peach}\bfseries 主样本每千窗口少 2.40 次，追踪样本按防守分层后少 1.45 次。\par}
   \vfill
   {\fs{10.8}{16}\color{white}
-    \textbf{解释范围}\quad 全季总数可能掩盖个体差异，投篮距离也无法反映防守压力。\\[2mm]
-    \textbf{后续检验}\quad 先约定检验“三连中是否偏少”，再用另一个赛季独立复核。\par}
+    \textbf{解释范围}\quad 总数可能掩盖个体差异，最近防守人的距离也不能反映所有干扰。\\[2mm]
+    \textbf{后续检验}\quad 预先约定检验方向，用尚未分析的完整赛季复核偏少现象。\par}
   \vfill
-  {\fs{7.6}{9.5}\color{Light}\dataref{}。关于热手的统计解释，参见 \hotref{}。\par}
+  {\fs{7.6}{9.5}\color{Light}\archive{} 与 \logs{}。关于热手的统计解释，参见 \hotref{}。\par}
   \vspace*{2.2mm}
-  \speech{8}{07:15 至 08:00，45 秒}{回到最初的问题}{%
-    回到开头，拉松的四连中确实让人印象深刻。但固定每人每场的出手和命中数后，这个赛季并没有出现更多三连中的证据。换成每一千个窗口，实测还少了约二点四次。\par\smallskip
-    我们不能据此判断某位球员有没有热手。防守强度、补篮和进攻时间都可能影响接下来的出手。下一步，我们会先确定检验方向，再到另一个赛季看看三连中偏少的现象能否重复。谢谢大家，欢迎提问。}{%
-    复现包 results.csv。每千窗口差为 $(17{,}853-18{,}263.68)/171{,}434\times1{,}000$。热手研究背景见 \hotref{}。另留 2 分钟答疑。}
+  \speech{9}{07:25 至 08:00，35 秒}{回到最初的问题}{%
+    回到拉松那段四连中。两批数据都没有显示三连中更多。每一千个窗口，主样本比随机期望少二点四次，追踪样本按防守距离和出手类别分层后少一点四五次。\\[1mm]
+    这些数字无法判断某个球员当时有没有热手。下一步要事先确定检验方向，再看另一个完整赛季。谢谢大家，欢迎提问。}{%
+    复现包 results.csv 和 benchmarks.csv。主样本的计算为 $(17{,}853-18{,}263.68)/171{,}434\times1{,}000$。热手研究背景见 \hotref{}。另留 2 分钟答疑。}
 \end{frame}
 }
 \end{document}

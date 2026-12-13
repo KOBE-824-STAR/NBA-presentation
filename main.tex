@@ -1,0 +1,408 @@
+% !TeX program = xelatex
+% !TeX encoding = UTF-8
+% NJU TeX / TeXPage：主文件 main.tex，编译器 XeLaTeX。
+% 将下一行开头的百分号去掉，可单独输出 8 页讲稿。
+% \def\SpeakerCopy{1}
+\documentclass[UTF8,aspectratio=169,11pt,fontset=fandol]{ctexbeamer}
+
+% 在花括号里填写组号和全体组员姓名。留空时，首页会显示横线。
+\newcommand{\GroupNumber}{}
+\newcommand{\GroupMembers}{}
+
+\usepackage{booktabs,amsmath,pgfplots,lmodern}
+\pgfplotsset{compat=1.17}
+\usefonttheme{professionalfonts}
+\setsansfont{texgyreheros}[
+  Extension=.otf, UprightFont=*-regular, BoldFont=*-bold,
+  ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\renewcommand{\familydefault}{\sfdefault}
+\setbeamersize{text margin left=8mm,text margin right=8mm}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{headline}{}
+\setbeamertemplate{itemize item}{\raisebox{.18ex}{\scriptsize$\bullet$}}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\definecolor{Ink}{HTML}{10283F}
+\definecolor{Muted}{HTML}{485F72}
+\definecolor{Blue}{HTML}{19618A}
+\definecolor{Bar}{HTML}{307EA3}
+\definecolor{Light}{HTML}{C6DAE8}
+\definecolor{Grid}{HTML}{D8E4EA}
+\definecolor{Orange}{HTML}{B74213}
+\definecolor{Peach}{HTML}{FFAD65}
+\setbeamercolor{normal text}{fg=Ink,bg=white}
+\setbeamercolor{structure}{fg=Blue}
+\setbeamercolor{math text}{}
+\setbeamercolor{footline}{fg=Muted,bg=white}
+\setbeamerfont{footline}{size=\fontsize{7.2}{9}}
+\newcommand{\fs}[2]{\fontsize{#1}{#2}\selectfont}
+\newcommand{\hi}[1]{{\color{Orange}\bfseries #1}}
+\newcommand{\bluetext}[1]{{\color{Blue}\bfseries #1}}
+\newcommand{\credit}{}
+\newcommand{\archive}{\href{https://huggingface.co/datasets/cdechoch/nba-data-archive}{NBA Data Archive}}
+\newcommand{\boxscore}{\href{https://www.nba.com/game/0022400159/box-score}{NBA 比赛技术统计}}
+\newcommand{\methodsref}{\href{https://doi.org/10.1093/restud/rdab020}{Ritzwoller \& Romano (2022)}}
+\newcommand{\hotref}{\href{https://doi.org/10.3982/ECTA14943}{Miller \& Sanjurjo (2018)}}
+\newcommand{\simref}{\href{https://doi.org/10.2202/1544-6115.1585}{Phipson \& Smyth (2010)}}
+\newcommand{\dataref}{\archive{} 2024--25 常规赛逐次投篮记录}
+\setbeamertemplate{footline}{%
+  \begin{beamercolorbox}[wd=\paperwidth,ht=3.8mm,dp=3.8mm,leftskip=8mm,rightskip=8mm]{footline}%
+    \usebeamerfont{footline}\credit\hfill\textbf{\insertframenumber}\,/\,8%
+  \end{beamercolorbox}}
+\newcommand{\heading}[3]{%
+  \gdef\credit{#3}%
+  \vspace*{2.7mm}\par
+  {\fs{17}{21}\bfseries #1\par}
+  \vspace{2.1mm}
+  {\fs{10.7}{14}\color{Muted}#2\par}}
+\newcommand{\subhead}[1]{{\fs{11.3}{14}\bfseries #1\par}}
+\newcommand{\blankfield}[2]{\ifdefempty{#1}{\underline{\hspace{#2}}}{#1}}
+\newcommand{\team}{组号\hspace{2mm}\blankfield{\GroupNumber}{11mm}%
+  \hspace{7mm}全体组员\hspace{2mm}\blankfield{\GroupMembers}{72mm}}
+
+% 每页的讲稿和出处都保存在 Beamer 原生备注中。
+\ifdefined\SpeakerCopy
+  \setbeameroption{show only notes}
+  \setbeamertemplate{note page}{\color{Ink}\sffamily\insertnote}
+\else
+  \setbeameroption{hide notes}
+\fi
+\newcommand{\speech}[5]{%
+  \note{%
+    \vspace*{4.5mm}%
+    {\fs{9}{12}\color{Blue}\bfseries 第 #1 页\hfill #2\par}
+    \vspace{2.4mm}{\fs{14}{18}\bfseries #3\par}
+    \vspace{3mm}{\fs{10.2}{15.1}#4\par}
+    \vspace{4mm}{\fs{8.1}{11.2}\color{Muted}\textbf{资料与核对}\quad #5\par}}}
+\title{NBA 球员的三连中比随机情况下更多吗？}
+\subtitle{2024--25 赛季 NBA 常规赛的条件置换检验}
+\author{}
+\date{}
+\hypersetup{pdftitle={NBA 球员的三连中比随机情况下更多吗？},
+  pdfsubject={2024–25 赛季常规赛的条件置换检验},pdfauthor={}}
+
+% 6 投 4 中的一行排列。实心点表示命中，空心点表示未中。
+\newcommand{\shotrow}[1]{%
+  \mbox{\foreach \s in {#1}{%
+    \ifnum\s=1\relax{\color{Blue}\makebox[4.1mm]{$\bullet$}}%
+    \else{\color{Muted}\makebox[4.1mm]{$\circ$}}\fi}}}
+\newcommand{\eqhead}[2]{\textbf{#1 次}\quad{\color{Muted}\fs{9}{11}#2}}
+\newcommand{\shotcell}[1]{\makebox[11mm][c]{#1}}
+\begin{document}
+
+% 01 · 35 s · 用一场比赛引出问题
+{
+\ifdefined\SpeakerCopy\else\setbeamercolor{background canvas}{bg=Ink}\fi
+\begin{frame}[plain,t]
+  \vspace*{4.6mm}\par
+  {\color{white}\fs{9.4}{12}\team\par}
+  \vfill
+  {\color{Peach}\fs{11}{14}\bfseries 数理统计课程汇报\par}
+  \vspace{3.6mm}
+  {\color{white}\fs{24}{31}\bfseries
+    NBA 球员的三连中\\[.6mm]比随机情况下更多吗？\par}
+  \vspace{4mm}
+  {\color{Light}\fs{11.4}{15}基于 2024--25 赛季 NBA 常规赛逐次投篮记录的条件置换检验\par}
+  \vfill
+  \vspace{5.6mm}
+  \speech{1}{00:00 至 00:35，35 秒}{四连中能说明手感火热吗？}{%
+    2024 年 11 月 4 日，热火对阵国王。热火球员佩勒·拉松全场只出手六次，第一球和最后一球没进，中间四球全中。看球时，这样一段表现很容易让人觉得他手感火热。可是，假设我们只知道他六投四中，随机排一下这六次出手，有多大机会也能看到四连中？今天我们从这场比赛出发，看整个赛季的情况。}{%
+    \boxscore{}，比赛编号 0022400159，球员 Pelle Larsson。投篮顺序见 \archive{} 逐次记录及复现包中的 example.csv。}
+\end{frame}
+}
+
+% 02 · 50 s · 统计口径和样本
+\begin{frame}[t]
+  \heading{一次四连中，为什么要计两次？}
+    {把同一名球员在同一场比赛中的出手按时间排列，每连续三次出手构成一个窗口}
+    {\dataref{}，\boxscore{}（国王对热火，2024 年 11 月 4 日）}
+  \vfill
+  \begin{columns}[T,onlytextwidth]
+  \begin{column}{.515\textwidth}
+    \subhead{Pelle Larsson 当场的 6 次出手}
+    \vspace{4mm}
+    \centering
+    \begingroup
+    \setlength{\tabcolsep}{0pt}
+    \newcommand{\onhit}{\shotcell{\hi{中}}}
+    \newcommand{\onmiss}{\shotcell{\textcolor{Muted}{失}}}
+    \begin{tabular}{@{}cccccc@{}}
+      \multicolumn{6}{c}{\fs{9}{11}\color{Blue}第 2 至 4 投全部命中}\\[.6mm]
+      \cmidrule(lr){2-4}
+      \noalign{\vskip 1mm}
+      \onmiss&\onhit&\onhit&\onhit&\onhit&\onmiss\\[.6mm]
+      \cmidrule(lr){3-5}
+      \multicolumn{6}{c}{\fs{9}{11}\color{Blue}第 3 至 5 投全部命中}
+    \end{tabular}
+    \endgroup
+    \par\vspace{4.4mm}
+    {\fs{10.5}{14}4 个窗口里有 \hi{2 个三连中}。\par}
+  \end{column}
+  \begin{column}{.435\textwidth}
+    \subhead{2024--25 赛季的 1,230 场常规赛}
+    \vspace{2.1mm}
+    {\fs{10.1}{13.5}
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+      全部投篮（不含罚球）&219,527 次\\[1.8mm]
+      至少出手 3 次的球员场次&21,659 个\\[1.8mm]
+      这些场次内的出手&214,752 次\\[1mm]
+      \midrule
+      \bfseries 三次出手窗口&\bluetext{171,434 个}
+    \end{tabular*}\par}
+  \end{column}
+  \end{columns}
+  \vfill
+  {\fs{10.5}{13.5}每组 $n$ 次出手产生 $n-2$ 个窗口。允许相邻窗口重叠，跨场时重新计数。\par}
+  \vspace{2mm}
+  \speech{2}{00:35 至 01:25，50 秒}{先明确一次三连中怎样计数}{%
+    请看左边六次投篮。我们每次向右挪一球，从第二投开始，第二、三、四投都进了。再挪一球，第三、四、五投也都进了。所以这段四连中贡献两个三连中窗口。\par\smallskip
+    我们对全赛季一千二百三十场常规赛使用同一规则，只看同一个人的出手，不含罚球。其他球员中间出过手也不打断这条序列。按节次和倒计时排序，同秒再看事件编号。去掉出手不足三次的球员场次，剩下二十一万多次出手，合计十七万一千四百三十四个窗口。}{%
+    \dataref{}。复现包 audit.csv 和 example.csv。窗口数为 $214{,}752-2\times21{,}659=171{,}434$。}
+\end{frame}
+
+% 03 · 65 s · 从 orders.csv 读出的所有排列，按三连中数分列
+\begin{frame}[t]
+  \heading{同样是 6 投 4 中，随机排列也会出现四连中}
+    {零假设 $H_0$ 下，每人每场的出手数和命中数固定，组内排列等可能，各组独立重排}
+    {排列由组合计数得到。序列置换检验可参阅 \methodsref{}。}
+  \vfill
+  \begin{columns}[T,onlytextwidth]
+  \begin{column}{.625\textwidth}
+    \subhead{15 种排列按三连中次数分组}
+    \vspace{1.9mm}
+    {\fs{10.4}{12}
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccc@{}}
+      \eqhead{0}{6 种}&\eqhead{1}{6 种}&\eqhead{2}{3 种}\\[.6mm]
+      \midrule
+      \shotrow{1,1,0,1,1,0}&\shotrow{1,1,1,0,1,0}&\shotrow{1,1,1,1,0,0}\\
+      \shotrow{1,1,0,1,0,1}&\shotrow{1,1,1,0,0,1}&\shotrow{0,1,1,1,1,0}\\
+      \shotrow{1,1,0,0,1,1}&\shotrow{1,0,1,1,1,0}&\shotrow{0,0,1,1,1,1}\\
+      \shotrow{1,0,1,1,0,1}&\shotrow{1,0,0,1,1,1}&\\
+      \shotrow{1,0,1,0,1,1}&\shotrow{0,1,1,1,0,1}&\\
+      \shotrow{0,1,1,0,1,1}&\shotrow{0,1,0,1,1,1}&
+    \end{tabular*}\par}
+    \vspace{1.6mm}
+    {\fs{9.3}{12}\color{Muted}\textcolor{Blue}{$\bullet$} 命中\qquad $\circ$ 未中\qquad 每个排列从左往右读\par}
+  \end{column}
+  \begin{column}{.32\textwidth}
+    \subhead{出现四连中的概率}
+    \vspace{3.7mm}
+    {\fs{22}{25}\hi{3/15 = 20\%}\par}
+    \vspace{4.5mm}
+    {\fs{10.5}{15}第三列的三种排列都能产生两个三连中。\par}
+    \vspace{2.8mm}
+    {\fs{10.5}{15}仅凭这场比赛，很难判断球员是否有“热手”。\par}
+  \end{column}
+  \end{columns}
+  \vfill
+  \speech{3}{01:25 至 02:30，65 秒}{随机对照保留了什么？}{%
+    用联盟平均命中率去模拟，会把球员之间、场次之间的差异混在一起。我们先把这些差异保留下来。拉松这一场，无论怎样重排，总是六投四中。只要决定哪两个位置没有命中，另外四个位置就确定了。六个位置选两个，一共有十五种排法。\par\smallskip
+    在零假设下，十五种排法的机会相同。左列六种一次三连中都没有，中间六种各有一次。右列共三种，把四个进球连在一起，拉松这场恰好是其中第二行。也就是说，即使顺序完全随机，发生四连中的机会也有五分之一。我们要检验的是，整个赛季加起来，三连中会不会多到随机排列难以解释。}{%
+    复现包 orders.csv。排列总数 $\binom{6}{4}=15$。方法背景见 \methodsref{}。}
+\end{frame}
+
+% 04 · 65 s · 不放回抽样与期望可加性
+\begin{frame}[t]
+  \heading{随机排列下，6 投 4 中平均出现 0.8 次三连中}
+    {记一名球员单场出手 $n$ 次、命中 $m$ 次。$T_g$ 是该场个人序列里的三连中次数}
+    {推导依据为不放回抽样与期望的线性性质。全季期望由 \dataref{} 分组计算。}
+  \vfill
+  \begin{columns}[T,onlytextwidth]
+  \begin{column}{.55\textwidth}
+    \subhead{固定三个位置，全部命中的概率}
+    \vspace{2.4mm}
+    {\fs{13.5}{17}
+      $\displaystyle q_3=\frac{m}{n}\cdot\frac{m-1}{n-1}\cdot\frac{m-2}{n-2}$\par}
+    \vspace{5mm}
+    \subhead{把 $n-2$ 个窗口的期望相加}
+    \vspace{2.4mm}
+    {\fs{13.5}{17}
+      $\displaystyle \mathrm E_0(T_g)=(n-2)\,q_3$\par}
+    \vspace{3mm}
+    {\fs{10.4}{14}\color{Muted}窗口可以重叠，求期望不要求它们独立。\par}
+  \end{column}
+  \begin{column}{.39\textwidth}
+    \subhead{拉松这场比赛}
+    \vspace{2.4mm}
+    {\fs{12.6}{16}
+      $\displaystyle 4\times\frac46\times\frac35\times\frac24=$ \hi{0.8 次}\par}
+    \vspace{5mm}
+    \subhead{把 21,659 个球员场次相加}
+    \vspace{2.7mm}
+    {\fs{19}{22}\bluetext{18,263.68 次}\par}
+    \vspace{1.5mm}
+    {\fs{10.4}{14}\color{Muted}全季随机期望 $\mu_0=\sum_g\mathrm E_0(T_g)$\par}
+  \end{column}
+  \end{columns}
+  \vfill
+  \speech{4}{02:30 至 03:35，65 秒}{为什么不用命中率的三次方？}{%
+    固定这场的命中数以后，可以把每次出手想成从袋子里不放回地抽球。六个球中有四个代表命中。先抽中一个，再抽中一个的机会就从六分之四变成五分之三，第三次是四分之二。三个概率相乘，得到五分之一。\par\smallskip
+    六次出手有四个窗口，所以平均是零点八次。这也可以用刚才的表验算，六种各一次加上三种各两次，除以十五。相邻窗口共享出手，确实存在依赖。期望仍能直接相加，但算波动时不能假设各窗口独立。把每个球员场次的期望加起来，全季基准约为一万八千二百六十四次。}{%
+    复现包 checks.csv 及 exact.csv。各位置的命中指示为 $Y_{gj}$，故 $T_g=\sum_{j=1}^{n_g-2}Y_{gj}Y_{g,j+1}Y_{g,j+2}$。}
+\end{frame}
+
+% 05 · 90 s · reference/random.csv 的 main 列。
+% 每箱宽 20 次，左开右闭。坐标中的 x 是组中值，y 是频数，合计 9,999。
+\begin{frame}[t]
+  \heading{实测三连中比随机期望少约 411 次}
+    {原问题问的是“三连中是否更多”，因此对全季总数 $T=\sum_g T_g$ 做上尾检验，$\alpha=0.05$}
+    {依据 \archive{} 的 9,999 次组内置换。模拟 $p$ 值使用 \simref{} 的加一校正。}
+  \vfill
+  \begin{columns}[T,onlytextwidth]
+  \begin{column}{.635\textwidth}
+    \subhead{9,999 次随机重排的三连中总数}
+    \vspace{2.5mm}
+    \begin{tikzpicture}
+      \begin{axis}[
+        width=8.2cm,height=3.65cm,scale only axis,
+        xmin=17780,xmax=18780,ymin=0,ymax=948,
+        x tick label style={font=\fs{7.7}{9}},y tick label style={font=\fs{7.7}{9}},
+        xtick={17800,18000,18200,18400,18600},
+        xticklabels={{17,800},{18,000},{18,200},{18,400},{18,600}},
+        ytick={0,200,400,600,800},scaled ticks=false,
+        axis lines*=left,axis line style={draw=Muted!65},tick style={draw=none},
+        ymajorgrids,grid style={Grid},tick align=outside,
+        xlabel={每次重排的三连中总数（次）},xlabel style={font=\fs{8.4}{10},at={(axis description cs:.5,-.175)},anchor=north},
+        ticklabel style={text=Muted},clip=false]
+        \addplot+[ybar,bar width=1.57mm,fill=Bar,draw=none,mark=none]
+          coordinates {
+          (17870,3) (17890,3) (17910,2) (17930,2) (17950,8) (17970,16)
+          (17990,29) (18010,50) (18030,69) (18050,110) (18070,158)
+          (18090,207) (18110,282) (18130,309) (18150,433) (18170,521)
+          (18190,577) (18210,654) (18230,710) (18250,728) (18270,801)
+          (18290,677) (18310,669) (18330,610) (18350,509) (18370,488)
+          (18390,338) (18410,324) (18430,223) (18450,151) (18470,122)
+          (18490,77) (18510,50) (18530,39) (18550,15) (18570,12)
+          (18590,12) (18610,5) (18630,1) (18650,3) (18670,0) (18690,1) (18710,1)};
+        \draw[Orange,line width=1.15pt] (axis cs:17853,0)--(axis cs:17853,646);
+        \node[anchor=south west,inner sep=1pt,text=Orange,font=\bfseries\fs{8.6}{10}]
+           at (axis cs:17853,646) {实测 17,853};
+        \draw[Ink,densely dashed,line width=.8pt] (axis cs:18263.68,0)--(axis cs:18263.68,832);
+        \node[anchor=south west,inner sep=1pt,text=Ink,font=\bfseries\fs{8.3}{10}]
+           at (axis cs:18263.68,832) {期望 18,263.68};
+        \node[anchor=west,inner sep=0pt,text=Muted,font=\fs{7.9}{9}]
+           at (axis cs:17814,892) {频数};
+      \end{axis}
+    \end{tikzpicture}
+  \end{column}
+  \begin{column}{.318\textwidth}
+    \subhead{随机分布中间的 95\%}
+    \vspace{2mm}
+    {\fs{12}{15}\bluetext{18,053 至 18,475 次}\par}
+    \vspace{4.5mm}
+    {\fs{10.4}{14.6}全部 9,999 次重排的结果都高于实测值。\par}
+    \vspace{3mm}
+    {\fs{11}{15}$\displaystyle p_{\rm MC}=\frac{1+9{,}999}{1+9{,}999}=1$\par}
+    \vspace{4mm}
+    {\fs{10.7}{14.5}\hi{没有证据表明三连中更多。}\par}
+  \end{column}
+  \end{columns}
+  \vfill
+  \speech{5}{03:35 至 05:05，90 秒}{观测值很极端，为什么上尾 p 值接近 1？}{%
+    横轴是整个赛季的三连中总数。我们在每个球员场次内独立打乱顺序，再把全季结果加起来。重复九千九百九十九次，蓝色柱子表示每个区间出现的频数。中间百分之九十五落在一万八千零五十三到一万八千四百七十五次。这个范围描述随机重排的波动。\par\smallskip
+    左侧橙线标出实际的一万七千八百五十三次，比期望少约四百一十一次。问题问的是更多，所以要往橙线的右边数。所有模拟都落在右边，加一校正后的模拟上尾概率等于一。即使用组合分布复核，上尾概率也约为零点九九九九四。我们没有证据支持更多。这并不表示随机假设有百分之百的概率成立。}{%
+    复现包 random.csv、results.csv、exact.csv。每箱宽 20 次。上尾 $P_0(T^*\ge T_{\rm obs})\approx0.9999355$。模拟方法见 \simref{}。}
+\end{frame}
+
+% 06 · 70 s · 难度分层敏感性分析。左表的分母是全部出手。
+\begin{frame}[t]
+  \heading{按投篮类型和距离分层后，三连中仍少约 400 次}
+    {保留每一投的类别和顺序，只在同一球员、同一场比赛、同一类别内交换命中结果}
+    {\dataref{}。左表包含全部 219,527 次出手。右侧沿用原来的 171,434 个窗口。}
+  \vfill
+  \begin{columns}[T,onlytextwidth]
+  \begin{column}{.515\textwidth}
+    \subhead{全季各类投篮的命中率}
+    \vspace{3.4mm}
+    {\fs{10.5}{13}
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lrr@{}}
+      \textcolor{Muted}{投篮类别}&\textcolor{Muted}{出手次数}&\textcolor{Muted}{命中率}\\[.8mm]
+      \midrule
+      两分球，0 至 3 英尺&61,190&\bluetext{66.4\%}\\[2.2mm]
+      两分球，4 至 9 英尺&35,469&44.1\%\\[2.2mm]
+      两分球，10 英尺及以上&30,413&42.8\%\\[2.2mm]
+      三分球，所有距离&92,455&\bluetext{36.0\%}\\
+    \end{tabular*}\par}
+  \end{column}
+  \begin{column}{.425\textwidth}
+    \subhead{分层后仍按原顺序数三连中}
+    \vspace{3.4mm}
+    {\fs{10.5}{13}
+    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}lr@{}}
+      实测次数&17,853\\[2mm]
+      分层置换的期望&18,252.62\\[.8mm]
+      \midrule
+      与分层期望相比&\hi{少 399.62 次}
+    \end{tabular*}\par}
+    \vspace{3mm}
+    {\fs{10}{14.2}9,999 次分层重排的结果都高于实测值，上尾模拟 $p$ 值仍为 1。\par}
+  \end{column}
+  \end{columns}
+  \vfill
+  {\fs{10.4}{14}\color{Muted}例如，两次上篮之间夹着一次三分出手，重排后这个三分球仍在中间。\par}
+  \vspace{2mm}
+  \speech{6}{05:05 至 06:15，70 秒}{投篮难度会改变结论吗？}{%
+    篮下两分球的命中率超过六成，三分球只有三成六。如果球员连续几次都在篮下出手，即使手感完全不变，也可能接连投中。于是我们加了一项限制，把两分球按距离分三档，三分球单独列为一类。\par\smallskip
+    每次投篮在序列里的类别固定，只与同场同一名球员的同类投篮交换命中结果。数三连中的时候，仍然可以跨类别。这样，实测值和窗口数都不变，随机期望从一万八千二百六十四次左右变成一万八千二百五十三次左右，仍比实测值高约四百次。粗略考虑出手难度后，结论保持一致。}{%
+    复现包 zones.csv 和 results.csv。分层重排的中间 95\% 为 18,054 至 18,452 次。表中命中率的分母包含出手不足三次的球员场次。}
+\end{frame}
+
+% 07 · 60 s · 区分单侧主检验和看过结果后的双侧探索
+\begin{frame}[t]
+  \heading{实测值偏低，为什么上尾检验的 $p$ 值很大？}
+    {原问题只看右尾。看到结果后再考察两个方向，回答的是另一个问题}
+    {按各球员场次的连续命中段计数，卷积得到全季条件分布。相关方法讨论见 \methodsref{}。}
+  \vfill
+  \begin{columns}[T,onlytextwidth]
+  \begin{column}{.47\textwidth}
+    \subhead{原定检验问三连中是否更多}
+    \vspace{3mm}
+    {\fs{11.6}{15}$P_0(T^*\geq 17{,}853)$\par}
+    \vspace{2.3mm}
+    {\fs{19}{22}\bluetext{约 0.99994}\par}
+    \vspace{3mm}
+    {\fs{10.4}{14.2}随机结果几乎总能达到实测次数。按 5\% 的显著性水平，不能拒绝零假设。\par}
+  \end{column}
+  \begin{column}{.47\textwidth}
+    \subhead{事后探索问偏离是否足够大}
+    \vspace{3mm}
+    {\fs{11.6}{15}$P_0\bigl(|T^*-\mu_0|\geq |T_{\rm obs}-\mu_0|\bigr)$\par}
+    \vspace{2.3mm}
+    {\fs{19}{22}\hi{约 0.000139}\par}
+    \vspace{3mm}
+    {\fs{10.4}{14.2}这种幅度的偏离很少见。本季实测偏低，值得用另一赛季再检验。\par}
+  \end{column}
+  \end{columns}
+  \vfill
+  {\fs{10.1}{13.5}\color{Muted}两项概率均由组合分布计算。$T^*$ 表示随机重排后的全季总数，$\mu_0$ 为其期望。\par}
+  \vspace{2mm}
+  \speech{7}{06:15 至 07:15，60 秒}{把原问题和新发现分开}{%
+    之前用模拟看右尾，只能看到有限次重排。我们还逐组计算每个三连中次数对应多少种排列，再把各组的概率分布合并。这样可以分辨特别小的尾部概率。\par\smallskip
+    看左边，从实测值向右几乎覆盖整个分布，原问题得不到支持。看右边，如果两侧都算，只要离期望至少同样远就计入，那么概率只有约万分之一点四。这个问题是在看到偏低的结果以后才提出来的，所以它只能作为探索。要认真验证偏少的现象，应该先把方向定好，再换一个赛季检验。}{%
+    复现包 exact.csv。未分层时，上尾概率为 0.9999355，双侧概率为 0.00013855。}
+\end{frame}
+
+% 08 · 45 s · 结论和后续检验
+{
+\ifdefined\SpeakerCopy\else\setbeamercolor{background canvas}{bg=Ink}\fi
+\begin{frame}[plain,t]
+  \vspace*{5mm}\par
+  {\fs{10.4}{14}\color{Light}2024--25 赛季 NBA 常规赛\hfill \textbf{8}\,/\,8\par}
+  \vfill
+  {\fs{19.5}{24}\color{white}\bfseries 没有证据表明三连中比随机情况下更多\par}
+  \vspace{4mm}
+  {\fs{13.7}{17}\color{Peach}\bfseries 每 1,000 个窗口，实测比随机期望少 2.40 次。\par}
+  \vfill
+  {\fs{10.8}{16}\color{white}
+    \textbf{解释范围}\quad 全季总数可能掩盖个体差异，投篮距离也无法反映防守压力。\\[2mm]
+    \textbf{后续检验}\quad 先约定检验“三连中是否偏少”，再用另一个赛季独立复核。\par}
+  \vfill
+  {\fs{7.6}{9.5}\color{Light}\dataref{}。关于热手的统计解释，参见 \hotref{}。\par}
+  \vspace*{2.2mm}
+  \speech{8}{07:15 至 08:00，45 秒}{回到最初的问题}{%
+    回到开头，拉松的四连中确实让人印象深刻。但固定每人每场的出手和命中数后，这个赛季并没有出现更多三连中的证据。换成每一千个窗口，实测还少了约二点四次。\par\smallskip
+    我们不能据此判断某位球员有没有热手。防守强度、补篮和进攻时间都可能影响接下来的出手。下一步，我们会先确定检验方向，再到另一个赛季看看三连中偏少的现象能否重复。谢谢大家，欢迎提问。}{%
+    复现包 results.csv。每千窗口差为 $(17{,}853-18{,}263.68)/171{,}434\times1{,}000$。热手研究背景见 \hotref{}。另留 2 分钟答疑。}
+\end{frame}
+}
+\end{document}

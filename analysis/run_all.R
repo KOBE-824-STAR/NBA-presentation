@@ -4,6 +4,10 @@ stopifnot(file.exists("shots.csv"),file.exists("nba.R"),file.exists("curry.R"),
 local({
   source("nba.R",local=new.env(parent=globalenv()),encoding="UTF-8")
   source("tracking/tracking.R",local=new.env(parent=globalenv()),encoding="UTF-8",chdir=TRUE)
+  source("tracking/next_shot.R",local=new.env(parent=globalenv()),encoding="UTF-8",chdir=TRUE)
+  fe <- read.csv("tracking/next_effects.csv")
+  print(subset(fe, exclusion=="all"))
+  stopifnot(nrow(fe)==28L, all(fe$n[fe$exclusion=="all"]==22829L))
   cs <- read.csv("curry_summary.csv")
   stopifnot(cs$observed==3L,cs$ge==52L,cs$total==120L,abs(cs$p_upper-13/30)<1e-12)
   print(cs)
@@ -13,5 +17,5 @@ local({
   print(b[,c("observed","expected","p_upper")])
   stopifnot(a["main","observed"]==17853,b["defense","observed"]==9236,
             abs(b["defense","expected"]-9379.44888)<1e-4)
-  message("Completed both analyses. See results.csv and tracking/track_tests.csv.")
+  message("Completed season, tracking and next-shot analyses. See results.csv, tracking/track_tests.csv and tracking/next_effects.csv.")
 })

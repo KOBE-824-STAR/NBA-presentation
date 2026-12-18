@@ -3,6 +3,8 @@
 % NJU TeX / TeXPage：主文件 main.tex，编译器 XeLaTeX。
 % 将下一行开头的百分号去掉，可单独输出 9 页讲稿。
 % \def\SpeakerCopy{1}
+% Beamer 的纯讲稿模式不写辅助文件，沿用 PDF 默认的顺序页码。
+\ifdefined\SpeakerCopy\PassOptionsToPackage{pdfpagelabels=false}{hyperref}\fi
 \documentclass[UTF8,aspectratio=169,11pt,fontset=fandol]{ctexbeamer}
 
 % 在花括号里填写组号和全体组员姓名。留空时，首页会显示横线。
@@ -45,6 +47,8 @@
 \newcommand{\methodsref}{\href{https://doi.org/10.1093/restud/rdab020}{Ritzwoller \& Romano (2022)}}
 \newcommand{\hotref}{\href{https://doi.org/10.3982/ECTA14943}{Miller \& Sanjurjo (2018)}}
 \newcommand{\simref}{\href{https://doi.org/10.2202/1544-6115.1585}{Phipson \& Smyth (2010)}}
+\newcommand{\heatref}{\href{https://carolynstein.github.io/files/papers/hot_hand.pdf}{Bocskocsky, Ezekowitz \& Stein (2014)}}
+\newcommand{\clusterref}{\href{https://doi.org/10.1198/jbes.2010.07136}{Cameron, Gelbach \& Miller (2011)}}
 \newcommand{\dataref}{\archive{} 2024--25 常规赛逐次投篮记录}
 \setbeamertemplate{footline}{%
   \begin{beamercolorbox}[wd=\paperwidth,ht=3.8mm,dp=3.8mm,leftskip=8mm,rightskip=8mm]{footline}%
@@ -72,15 +76,15 @@
   \note{%
     \vspace*{4.5mm}%
     {\fs{9}{12}\color{Blue}\bfseries 第 #1 页\hfill #2\par}
-    \vspace{2.4mm}{\fs{14}{18}\bfseries #3\par}
+    \vspace{2.4mm}{\fs{14}{18}\bfseries #3\ifnum#1=1\relax\hfill\raisebox{-3.6mm}[0pt][0pt]{\includegraphics[height=11mm]{assets/curry.png}}\fi\par}
     \vspace{3mm}{\fs{10.2}{15.1}#4\par}
     \vspace{4mm}{\fs{8.1}{11.2}\color{Muted}\textbf{资料与核对}\quad #5\par}}}
 \title{NBA 球员的三连中比随机情况下更多吗？}
-\subtitle{2024--25 赛季主检验与 2014--15 赛季追踪样本复核}
+\subtitle{条件置换检验与下一投命中率模型}
 \author{}
 \date{}
 \hypersetup{pdftitle={NBA 球员的三连中比随机情况下更多吗？},
-  pdfsubject={NBA 三连中与防守距离},pdfauthor={}}
+  pdfsubject={NBA 三连中、置换检验与出手选择},pdfauthor={}}
 
 % 库里 2024-11-20 出手。命中窗口的起点为第 2、3、8 投。
 \newcommand{\shotcell}[1]{\makebox[7mm][c]{#1}}
@@ -92,7 +96,9 @@
 \ifdefined\SpeakerCopy\else\setbeamercolor{background canvas}{bg=Ink}\fi
 \begin{frame}[plain,t]
   \vspace*{4.6mm}\par
-  {\color{white}\fs{9.4}{12}\team\par}
+  {\color{white}\fs{9.4}{12}\team\begin{tikzpicture}[remember picture,overlay]
+    \node[anchor=east,inner sep=0pt] at ([xshift=-6mm,yshift=-3mm]current page.east) {\includegraphics[width=50mm]{assets/curry.png}};
+  \end{tikzpicture}\par}
   \vfill
   {\color{Peach}\fs{11}{14}\bfseries 数理统计课程汇报\par}
   \vspace{3.6mm}
@@ -101,7 +107,7 @@
   \vspace{4.5mm}
   {\color{white}\fs{13}{17}从斯蒂芬·库里的 10 投 7 中说起\par}
   \vspace{2.3mm}
-  {\color{Light}\fs{10}{13}2024--25 常规赛主检验与 2014--15 赛季部分追踪数据的复核\par}
+  {\color{Light}\fs{10}{13}2024--25 常规赛置换检验与 2014--15 赛季出手选择分析\par}
   \vfill
   \vspace{5.6mm}
   \speech{1}{00:00 至 00:35，35 秒}{库里连进四球，能说明他手感火热吗？}{%
@@ -157,7 +163,7 @@
   \speech{2}{00:35 至 01:20，45 秒}{两段连续命中，为什么算出三个窗口？}{%
     请看库里这十次出手。第 2 到第 4 投都进了，把窗口向右挪一格，第 3 到第 5 投也都进了。两次计数共用第 3 和第 4 投。第 8 至 10 投又贡献一次，所以八个窗口中有三个三连中。\par\smallskip
     全赛季都按同样的规则数。只看同一个人的运动战出手，跨节照算，换场重新开始。保留至少三投的球员场次，再扣掉每组最后两个不能作为起点的位置，一千二百三十场常规赛一共得到十七万一千四百三十四个窗口。}{%
-    \dataref{}。复现包 audit.csv 和 example.csv。至少 3 投的球员场次涉及 548 名球员，窗口数为 $214{,}752-2\times21{,}659=171{,}434$。}
+    \dataref{}。可边讲边播放 18 秒的窗口与排列演示。见 \mbox{audit.csv} 和 \mbox{example.csv}。至少 3 投的球员场次涉及 548 名球员，窗口数为 $214{,}752-2\times21{,}659=171{,}434$。}
 \end{frame}
 
 % 03 · 55 s · curry_distribution.csv 中 0 至 5 个三连中窗口的频数。
@@ -311,142 +317,178 @@
     复现包 random.csv、results.csv、exact.csv。每箱宽 20 次。上尾 $P_0(T^*\ge T_{\rm obs})\approx0.9999355$。模拟方法见 \simref{}。}
 \end{frame}
 
-% 06 · 65 s · 追踪样本。图来自 tracking/reference/grid.csv 和 overall.csv
+% 06 · 50 s · 组合分布见 reference/tail_curve.csv。每 15 个整数取一点，另保留两个边界。
+% 横坐标 (T-17700)*72/1130，纵坐标 4.7*(9+log10 P)。尾部概率使用完整的分布。
 \begin{frame}[t]
-  \heading{防守人离得越远，三分球命中率越高}
-    {2014--15 赛季追踪样本记录了最近防守人的距离。混合所有出手时，很难看出这种关系}
-    {\logs{}，2014 年 10 月 28 日至 2015 年 3 月 4 日。清理后 126,767 投，其中 33,585 次三分出手。}
+  \heading{实测值落在左尾，为什么上尾 $p$ 值接近 1？}
+    {将各球员场次的分布合并，得到随机重排下全季三连中总数 $T^*$ 的分布}
+    {2024--25 常规赛。全季分布由组合计数和离散卷积得到。数据见 tails.csv 与 tail\_curve.csv。}
   \vfill
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{.59\textwidth}
-      \subhead{按最近防守人距离分组的命中率}
+  \begin{columns}[c,onlytextwidth]
+  \begin{column}{.587\textwidth}
+    \centering
+    \begin{tikzpicture}[x=1mm,y=1mm,font=\fs{8.2}{10},inner sep=1pt]
+      \node[anchor=west,Muted] at (-7.9,39.5) {单个取值的概率（对数刻度）};
+      \foreach \e in {3,5,7,9}{
+        \draw[Grid] (0,{(9-\e)*4.7})--(72,{(9-\e)*4.7});
+        \node[anchor=east,Muted] at (-.7,{(9-\e)*4.7}) {$10^{-\e}$};}
+      \draw[Muted] (0,0)--(72,0);
+      \draw[Muted,densely dashed] (35.92,0)--(35.92,31);
+      \draw[Orange,densely dashed] (9.749,0)--(9.749,22) (62.124,0)--(62.124,22);
+      \draw[Orange,line width=1.6pt] plot coordinates {(0.000,2.7077) (0.956,4.1938) (1.912,5.6392) (2.867,7.0440)
+        (3.823,8.4083) (4.779,9.7321) (5.735,11.0153) (6.690,12.2581)
+        (7.646,13.4605) (8.602,14.6224) (9.558,15.7440) (9.749,15.9635)};
+      \draw[Blue,line width=1.1pt] plot coordinates {(9.749,15.9635) (10.513,16.8252) (11.469,17.8661) (12.425,18.8667)
+        (13.381,19.8270) (14.336,20.7471) (15.292,21.6269) (16.248,22.4666)
+        (17.204,23.2662) (18.159,24.0256) (19.115,24.7449) (20.071,25.4242)
+        (21.027,26.0634) (21.982,26.6626) (22.938,27.2218) (23.894,27.7411)
+        (24.850,28.2205) (25.805,28.6599) (26.761,29.0595) (27.717,29.4192)
+        (28.673,29.7392) (29.628,30.0193) (30.584,30.2597) (31.540,30.4604)
+        (32.496,30.6213) (33.451,30.7426) (34.407,30.8242) (35.363,30.8662)
+        (36.319,30.8686) (37.274,30.8315) (38.230,30.7548) (39.186,30.6386)
+        (40.142,30.4829) (41.097,30.2878) (42.053,30.0532) (43.009,29.7792)
+        (43.965,29.4659) (44.920,29.1132) (45.876,28.7211) (46.832,28.2898)
+        (47.788,27.8192) (48.743,27.3094) (49.699,26.7604) (50.655,26.1721)
+        (51.611,25.5447) (52.566,24.8782) (53.522,24.1725) (54.478,23.4278)
+        (55.434,22.6440) (56.389,21.8212) (57.345,20.9594) (58.301,20.0586)
+        (59.257,19.1188) (60.212,18.1402) (61.168,17.1226) (62.124,16.0661)};
+      \draw[Orange,line width=1.6pt] plot coordinates {(62.124,16.0661) (63.080,14.9708) (64.035,13.8367) (64.991,12.6637)
+        (65.947,11.4520) (66.903,10.2016) (67.858,8.9124) (68.814,7.5845)
+        (69.770,6.2180) (70.726,4.8128) (71.681,3.3690) (72.000,2.8792)};
+      \node[text=Orange,font=\bfseries\fs{8.5}{10}] at (9.75,24.7) {实测};
+      \node[text=Orange] at (62.12,24.7) {另一端};
+      \node[text=Ink] at (35.92,34.2) {期望 18,263.68};
+      \node[text=Orange] at (9.75,-3.4) {17,853};
+      \node[text=Muted] at (35.92,-3.4) {18,264};
+      \node[text=Orange] at (62.12,-3.4) {18,675};
+      \node[text=Muted] at (36,-9) {随机重排后的三连中总数（次）};
+    \end{tikzpicture}
+  \end{column}
+  \begin{column}{.385\textwidth}
+    \subhead{原问题只问是否更多}
+    \vspace{1.5mm}
+    {\fs{10.1}{14}$P_0(T^*\ge 17{,}853)$ \bluetext{$\approx 0.99994$}\par}
+    \vspace{1.1mm}
+    {\fs{10.2}{14}从实测值向右累加，几乎覆盖整个分布。\par}
+    \vspace{3.8mm}
+    \subhead{事后再问偏离有多罕见}
+    \vspace{1.5mm}
+    {\fs{10.2}{14}与期望的距离达到实测偏差时，左右两端都计入。两段橙线对应的概率之和约为 \hi{0.000139}。\par}
+  \end{column}
+  \end{columns}
+  \vfill
+  \speech{6}{04:25 至 05:15，50 秒}{同一张分布图，两个方向不同的问题}{%
+    上页的模拟还不够细。我们先算每名球员每场的三连中次数有哪些可能，再把各场次的分布合并。纵轴用了对数刻度，这样能看清很小的概率。图中越高，那个次数就越常见。\par\smallskip
+    原来问的是更多，所以从左边的实测线一直往右加，几乎把整个分布都算进去了。如果改问，离平均数这么远有多罕见，就要把左右两段橙色对应的概率相加，只有约万分之一点四。这是看过结果之后追问的，不能用来替换原来的检验。}{%
+    见 tails.csv。双侧按 $|T^*-\mu_0|\ge |T_{\rm obs}-\mu_0|$ 定义，含 $T^*\le17{,}853$ 或 $T^*\ge18{,}675$。相关方法讨论见 \methodsref{}。}
+\end{frame}
+
+% 07 · 65 s · 独立的历史样本。验证期十分组见 tracking/reference/next_calibration.csv。
+\begin{frame}[t]
+  \heading{两连中后，球员会选择更难的出手吗？}
+    {用 2014--15 赛季的部分追踪数据预测命中率。图中每个点代表一组出手}
+    {数据来自 \logs{}。出手难度的研究背景见 \heatref{}。}
+  \vfill
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.496\textwidth}
+      \subhead{先给每次出手估一个命中概率}
+      \vspace{1.8mm}
+      {\fs{10.35}{14.1}用 2014 年的 67,942 投拟合逻辑回归。投篮距离和防守距离分段建模，再加入两分或三分、进攻时间和相对身高。\par}
       \vspace{2.8mm}
-      \begin{tikzpicture}
-        \begin{axis}[
-          width=7.15cm,height=3.25cm,scale only axis,
-          xmin=.63,xmax=4.45,ymin=13,ymax=55,
-          xtick={1,2,3,4},xticklabels={不足 2,2 至不足 4,4 至不足 6,至少 6},
-          ytick={20,30,40,50},yticklabels={20\%,30\%,40\%,50\%},
-          axis lines*=left,axis line style={draw=Muted!55},
-          tick style={draw=none},tick align=outside,clip=false,
-          ymajorgrids,grid style={Grid},ticklabel style={font=\fs{7.7}{9},text=Muted},
-          xlabel={最近防守人的距离（英尺）},
-          xlabel style={font=\fs{8.5}{10},at={(axis description cs:.5,-.19)},anchor=north}]
-          \addplot[Blue,thick,mark=square*,mark size=1.6pt] coordinates
-            {(1,45.20076) (2,47.00806) (3,43.26526) (4,44.68789)};
-          \addplot[Orange,very thick,mark=*,mark size=2pt] coordinates
-            {(1,22.25914) (2,30.69878) (3,34.49347) (4,38.30639)};
-          \foreach \x/\y/\lab in {1/45.2/45.2,2/47/47.0,3/43.27/43.3,4/44.69/44.7}{
-            \edef\next{\noexpand\node[anchor=south,text=Blue,inner sep=3.3pt,font=\noexpand\fs{8.1}{10}]
-              at (axis cs:\x,\y) {\lab\noexpand\%};}\next}
-          \foreach \x/\y/\lab in {1/22.26/22.3,2/30.7/30.7,3/34.49/34.5,4/38.31/38.3}{
-            \edef\next{\noexpand\node[anchor=north,text=Orange,inner sep=3.6pt,font=\noexpand\fs{8.1}{10}]
-              at (axis cs:\x,\y) {\lab\noexpand\%};}\next}
-        \end{axis}
+      {\fs{10.35}{14.2}\bluetext{模型看不到球员姓名和此前的命中结果。}\par}
+      \vspace{3.5mm}
+      \subhead{再用 2015 年的 58,825 投检验}
+      \vspace{1.7mm}
+      {\fs{10.3}{14.2}预测均值为 46.00\%，实际为 44.75\%。模型平均高估了 \hi{1.25 个百分点}。\par}
+    \end{column}
+    \begin{column}{.472\textwidth}
+      \centering
+      \begin{tikzpicture}[x=1mm,y=1mm,font=\fs{8.2}{10},inner sep=1pt]
+        \node[text=Muted,anchor=west] at (-7,44) {各组实际命中率};
+        \foreach \j in {0,1,2,3}{
+          \pgfmathtruncatemacro{\ptick}{20+20*\j}
+          \draw[Grid] (0,{12*\j})--(54,{12*\j});
+          \node[anchor=east,Muted] at (-.8,{12*\j}) {\ptick\%};
+          \node[Muted] at ({18*\j},-3.2) {\ptick\%};}
+        \draw[Muted] (0,36)--(0,0)--(54,0);
+        \draw[Orange,densely dashed,line width=.95pt] (0,0)--(54,36);
+        \foreach \u/\v in {26.32/29.62,34.09/34.27,37.14/35.67,39.46/38.42,41.85/39.44,44.77/42.09,48.76/44.71,54.12/50.45,61.09/57.92,72.43/74.94}{
+          \filldraw[fill=Blue,draw=white,line width=.35pt] ({.9*(\u-20)},{.6*(\v-20)}) circle[radius=1.12mm];}
+        \node[Orange,anchor=west] at (1,30.4) {虚线上预测与实测相等};
+        \node[Muted] at (27,-9) {各组平均预测命中率};
       \end{tikzpicture}
     \end{column}
-    \begin{column}{.374\textwidth}
-      \subhead{两端的投篮构成差别很大}
-      \vspace{3.2mm}
-      {\fs{10.4}{14.8}
-        \bluetext{全部出手}\quad 防守距离不足 2 英尺时，仅有 2.6\% 是三分球。至少 6 英尺时，三分球占 58.4\%。\par}
-      \vspace{3mm}
-      {\fs{10.4}{14.8}
-        \hi{只看三分球}\quad 命中率从 22.3\% 升到 38.3\%，相差约 16 个百分点。\par}
-      \vspace{3mm}
-      {\fs{9.3}{12.8}\color{Muted}不足 2 英尺，602 投 134 中。\\至少 6 英尺，13,238 投 5,071 中。\par}
+  \end{columns}
+  \vfill
+  \speech{7}{05:15 至 06:20，65 秒}{怎样给一投的难度打分？}{%
+    如果一个人连进两球后，敢在更远的地方出手，那么只看下一球进没进，可能漏掉出手选择的变化。我们换到一批记录了防守距离的历史比赛，单独研究这个问题。\par\smallskip
+    先用二〇一四年的比赛，学习不同出手条件下的命中概率。模型不知道是谁在投，也看不到他刚才进没进。然后固定模型，去预测二〇一五年一月到三月初的比赛。右图把预测从低到高分成十组，每个点代表一组。虚线上，实际和预测刚好相等。中间好几个点都在线下，说明预测偏高。整体高估了一点二五个百分点，所以这个分数只能近似反映难度。}{%
+    训练期 479 场，留出期 424 场，分界为 2015 年 1 月 1 日。留出期 AUC 为 0.638，Brier 分数为 0.2308，训练均值基准为 0.2473。见 next\_metrics.csv。}
+\end{frame}
+
+% 08 · 65 s · 同一球员内的固定效应差值，区间为以固定模型为条件的双向聚类近似区间。
+\begin{frame}[t]
+  \heading{两连中后，下一投平均远了 1.72 英尺}
+    {对 279 名球员分别比较。两连中后有 9,431 投，两连失后有 13,398 投}
+    {2015 年 1 月 1 日至 3 月 4 日。按球员和比赛双向聚类，方法见 \clusterref{}。}
+  \vfill
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.581\textwidth}
+      \centering
+      \begin{tikzpicture}[x=1mm,y=1mm,font=\fs{8.8}{10},inner sep=1pt]
+        \node[anchor=west,text=Ink,font=\fs{9.35}{12}\bfseries] at (-19.8,40) {两连中后减两连失后（百分点）};
+        \foreach \e in {-4,-3,-2,-1,0,1}{
+          \draw[Grid] ({9*\e+43},3)--({9*\e+43},35);
+          \node[Muted] at ({9*\e+43},0) {$\e$};}
+        \draw[densely dashed,Muted,line width=.9pt] (43,3)--(43,35);
+        \foreach \lab/\lev/\midpt/\lo/\upp/\clr in
+          {实际差/30/-3.07/-4.34/-1.80/Ink,预测差/19/-2.03/-2.38/-1.68/Blue,剩余差/8/-1.04/-2.27/0.19/Orange}{
+          \node[anchor=west,text=\clr,font=\fs{9.4}{11}\bfseries] at (-19.8,\lev) {\lab};
+          \draw[\clr, line width=1.1pt] ({9*\lo+43},\lev)--({9*\upp+43},\lev);
+          \foreach \p in {\lo,\upp}{\draw[\clr, line width=.8pt] ({9*\p+43},\lev-1.2)--({9*\p+43},\lev+1.2);}
+          \fill[\clr] ({9*\midpt+43},\lev) circle[radius=1.25mm];
+          \node[anchor=west,text=\clr,font=\fs{9}{11}] at (54,\lev) {$\midpt$};}
+        \node[text=Muted,anchor=west,font=\fs{8.1}{10}] at (-19.8,-6.7) {点为估计值，横线为近似 95\% 置信区间。};
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{.385\textwidth}
+      \subhead{实际差可以分成两部分}
+      \vspace{1.8mm}
+      {\fs{10.4}{14.3}两连中后，预测命中率低 \bluetext{2.03} 个百分点。扣除这部分，剩余差为 \hi{$-1.04$} 个百分点，区间跨过零。\par}
+      \vspace{3.5mm}
+      \subhead{去掉快速再出手会怎样？}
+      \vspace{1.6mm}
+      {\fs{10.4}{14.3}排除同节 5 秒内的再出手后，剩余差变为 $-1.34$，区间为 $[-2.55,-0.13]$。区间不再跨零。\par}
     \end{column}
   \end{columns}
   \vfill
-  \speech{6}{04:25 至 05:30，65 秒}{为什么两条线给人的印象不同？}{%
-    防守人站得远，会不会让球更容易投进？主样本没有记录最近防守人的距离，所以我们用十年前的一批追踪记录单独看。这里比较的是防守人距离不足两英尺和至少六英尺的两组。\par\smallskip
-    先看蓝线，混合所有出手，命中率从百分之四十五点二到四十四点七，几乎没变。再看橙线，单看三分球却从百分之二十二点三上升到三十八点三。为什么？因为防守人远时，超过一半的出手是三分，而防守人近时，这一比例仅为百分之二点六。我们因此要在相近的投篮条件下重新比较三连中。}{%
-    \logs{} 部分赛季样本，清洗后 903 场。数据见 grid.csv 与 overall.csv。两端三分球分别为 602 投 134 中、13,238 投 5,071 中。}
+  \speech{8}{06:20 至 07:25，65 秒}{命中率下降，哪部分与出手条件有关？}{%
+    现在比较同一名球员两连中和两连失之后的下一投。先算每个人的差值，再加权汇总。两连中之后，出手平均远了一点七二英尺，实际命中率低了三点零七个百分点。光看出手条件，模型就预测会低两点零三个百分点。两者相减，还剩负一点零四个百分点。\par\smallskip
+    看橙线，区间跨过零。如果排除五秒内的再出手，区间就移到零的左边。被排除的四百七十九次里，四百七十四次在两连失之后，可能包括补篮。筛选会改变被比较的投篮。我们能看到出手选择不同，仍然不能断言连中让手感变差。}{%
+    见 next\_effects.csv。球员固定效应，模型参数视为给定。剩余差的近似 95\% 区间为 $[-2.27,+0.19]$ 个百分点。未识别补篮，其他时间阈值见研究方案。}
 \end{frame}
 
-% 07 · 65 s · 不拼接样本。每行置换 9,999 次，表内 p 值均为模拟上尾概率。
-\begin{frame}[t]
-  \heading{同类投篮再按防守距离分组，三连中仍未见偏多}
-    {每名球员每场比赛单独重排，出手类别和防守距离留在原位。两个样本分别计算}
-    {\archive{} 与 \logs{}。每行置换 9,999 次。差值按每 1,000 个窗口计算，等于实测减去期望后再折算。}
-  \vfill
-  {\fs{10.1}{13.5}\setlength{\tabcolsep}{4.5pt}
-  \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}llrrrr@{}}
-    \textbf{样本}&\textbf{额外固定的条件}&\textbf{实测}&\textbf{随机期望}&\textbf{每千窗口差值}&\textbf{上尾 $p$ 值}\\[.8mm]
-    \midrule
-    2024--25 常规赛&无&17,853&18,263.68&$-2.40$&1.0000\\[1.8mm]
-    &出手类别&17,853&18,252.62&$-2.33$&1.0000\\[.9mm]
-    \midrule
-    2014--15 追踪样本&无&9,236&9,363.61&$-1.29$&0.9476\\[1.8mm]
-    &\bluetext{出手类别和防守距离}&9,236&\bluetext{9,379.45}&$-1.45$&0.9870\\[1.7mm]
-    &再分防守者是否更高&9,236&9,328.39&$-0.93$&0.9435\\[.8mm]
-    \bottomrule
-  \end{tabular*}\par}
-  \vfill
-  {\fs{10.1}{14.2}4 类投篮与 4 档防守距离交叉分组后，98,824 个窗口中只有 \hi{27,329 个}可能改变结果。\par}
-  \vspace{1.4mm}
-  \speech{7}{05:30 至 06:35，65 秒}{什么样的投篮能交换结果？}{%
-    两批比赛相隔十年，覆盖范围不同，所以要分开读。上面两行是完整常规赛。我们把两分球按距离分为三档，三分球单列，只在同类出手里重排，实际仍比期望少约四百次。\par\smallskip
-    下面是追踪样本。排除编号不完整或时间倒退的球员场次后，有九万八千多个窗口。把四类投篮和四档防守距离交叉，最多形成十六种情境。只在同人、同场、同情境里打乱，仍按原顺序数窗口。实际九千二百三十六次，低于期望约一百四十三次，上尾概率是零点九八七。再按防守者是否更高分组，方向也没变。条件越细，能改变结果的窗口就越少。}{%
-    主样本 results.csv。补充样本 benchmarks.csv 和 track\_tests.csv。每个窗口都参与计数，只有满足 $0<P_0(111)<1$ 的窗口在置换中可能改变状态。}
-\end{frame}
-
-% 08 · 50 s · 区分单侧主检验和看过结果后的双侧探索
-\begin{frame}[t]
-  \heading{主样本偏低，为什么上尾检验的 $p$ 值很大？}
-    {回到 2024--25 常规赛。原问题只看右尾，事后探索则考察两个方向}
-    {按各球员场次的连续命中段计数，卷积得到全季条件分布。相关方法讨论见 \methodsref{}。}
-  \vfill
-  \begin{columns}[T,onlytextwidth]
-  \begin{column}{.47\textwidth}
-    \subhead{原定检验问三连中是否更多}
-    \vspace{3mm}
-    {\fs{11.6}{15}$P_0(T^*\geq 17{,}853)$\par}
-    \vspace{2.3mm}
-    {\fs{19}{22}\bluetext{约 0.99994}\par}
-    \vspace{3mm}
-    {\fs{10.4}{14.2}随机结果几乎总能达到实测次数。按 5\% 的显著性水平，不能拒绝零假设。\par}
-  \end{column}
-  \begin{column}{.47\textwidth}
-    \subhead{事后探索问偏离是否足够大}
-    \vspace{3mm}
-    {\fs{11.6}{15}$P_0\bigl(|T^*-\mu_0|\geq |T_{\rm obs}-\mu_0|\bigr)$\par}
-    \vspace{2.3mm}
-    {\fs{19}{22}\hi{约 0.000139}\par}
-    \vspace{3mm}
-    {\fs{10.4}{14.2}这种幅度的偏离很少见。本季实测偏低，需要用未分析过的赛季验证。\par}
-  \end{column}
-  \end{columns}
-  \vfill
-  {\fs{10.1}{13.5}\color{Muted}两项概率均由组合分布计算。$T^*$ 表示随机重排后的全季总数，$\mu_0$ 为其期望。\par}
-  \vspace{2mm}
-  \speech{8}{06:35 至 07:25，50 秒}{把原问题和新发现分开}{%
-    回到完整常规赛。有限次模拟很难分辨极小的尾部概率，我们又用组合计数合并各组分布。\par\smallskip
-    看左边，从实测值向右几乎覆盖整个分布，原问题得不到支持。看右边，如果两侧都算，只要离期望至少同样远就计入，那么概率只有约万分之一点四。这个问题是在看到偏低的结果以后才提出来的，所以它只能作为探索。我们也已看过追踪样本的结果。要验证偏少的现象，需要先定好检验方向，再换一批未看过的数据。}{%
-    复现包 exact.csv。未分层时，上尾概率为 0.9999355，双侧概率为 0.00013855。}
-\end{frame}
-
-% 09 · 35 s · 结论和后续检验
+% 09 · 35 s · 回到最初的问题
 {
 \ifdefined\SpeakerCopy\else\setbeamercolor{background canvas}{bg=Ink}\fi
 \begin{frame}[plain,t]
   \vspace*{5mm}\par
-  {\fs{10.4}{14}\color{Light}完整常规赛与追踪样本\hfill \textbf{9}\,/\,9\par}
+  {\fs{10.4}{14}\color{Light}从库里的十次出手回到全季检验\hfill \textbf{9}\,/\,9\par}
   \vfill
   {\fs{19.5}{24}\color{white}\bfseries 没有证据表明三连中比随机情况下更多\par}
-  \vspace{4mm}
-  {\fs{13.7}{17}\color{Peach}\bfseries 主样本每千窗口少 2.40 次，追踪样本按防守分层后少 1.45 次。\par}
+  \vspace{4.5mm}
+  {\fs{13}{17}\color{Peach}\bfseries 固定库里 10 投 7 中，随机重排有 43.33\% 的机会出现至少 3 次三连中。\par}
   \vfill
   {\fs{10.8}{16}\color{white}
-    \textbf{解释范围}\quad 总数可能掩盖个体差异，最近防守人的距离也不能反映所有干扰。\\[2mm]
-    \textbf{后续检验}\quad 预先约定检验方向，用尚未分析的完整赛季复核偏少现象。\par}
+    \textbf{完整赛季}\quad 每千个窗口比期望少 2.40 次。偏少是新线索，需要换一个赛季验证。\\[2.6mm]
+    \textbf{历史样本}\quad 两连中后出手更远。单看下一投是否命中，难以判断手感变化。\par}
   \vfill
   {\fs{7.6}{9.5}\color{Light}\archive{} 与 \logs{}。关于热手的统计解释，参见 \hotref{}。\par}
   \vspace*{2.2mm}
-  \speech{9}{07:25 至 08:00，35 秒}{回到最初的问题}{%
-    回到库里这场比赛。十投七中时，随机排列出现至少三次三连中的概率是 43.33\%。放到全季看，每千个窗口实测比期望少二点四次。另一批比赛考虑出手类别和防守距离后，每千个窗口少一点四五次。\\[1mm]
-    两批数据都没有显示三连中更多。至于库里当时有没有热手，单靠这些数字还无法判断。谢谢大家，欢迎提问。}{%
-    复现包 results.csv 和 benchmarks.csv。主样本的计算为 $(17{,}853-18{,}263.68)/171{,}434\times1{,}000$。热手研究背景见 \hotref{}。另留 2 分钟答疑。}
+  \speech{9}{07:25 至 08:00，35 秒}{回到库里这场比赛}{%
+    固定库里的十投七中，随机排列也有 43.33\% 的机会出现至少三次三连中。放到全季，每千个窗口反而比期望少二点四次。我们没有找到三连中更多的证据。\par\smallskip
+    另一批比赛还告诉我们，连中后球员出手更远。要判断库里当时的手感，还得分清他选了什么样的投篮。谢谢大家，欢迎提问。}{%
+    见 curry\_summary.csv、results.csv 和 next\_effects.csv。两批数据分开分析。若要验证偏少的发现，应事先约定检验方向，再用尚未分析的完整赛季检验。另留 2 分钟答疑。}
 \end{frame}
 }
 \end{document}

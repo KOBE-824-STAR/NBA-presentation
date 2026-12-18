@@ -17,5 +17,6 @@ build/
 /analysis/**/*.csv
 /analysis/**/output.txt
 /analysis/**/track_output.txt
+/analysis/**/next_output.txt
 /analysis/**/.Rhistory
 /analysis/**/.RData

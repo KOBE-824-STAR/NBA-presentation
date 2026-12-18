@@ -12,3 +12,10 @@
 *.pdf
 .DS_Store
 build/
+
+# R data and generated files stay in the separate replication bundle.
+/analysis/**/*.csv
+/analysis/**/output.txt
+/analysis/**/track_output.txt
+/analysis/**/.Rhistory
+/analysis/**/.RData

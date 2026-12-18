@@ -41,7 +41,7 @@
 \newcommand{\credit}{}
 \newcommand{\archive}{\href{https://huggingface.co/datasets/cdechoch/nba-data-archive}{NBA Data Archive}}
 \newcommand{\logs}{\href{https://github.com/chineseballer06/NBA-Shot-Analysis/blob/36ddc1d4c7ff4019e53a10752fb852ec0adae5ca/shot_logs_Height.csv}{NBA Shot Analysis}}
-\newcommand{\boxscore}{\href{https://www.nba.com/game/0022400159/box-score}{NBA 比赛技术统计}}
+\newcommand{\boxscore}{\href{https://www.nba.com/game/0022400258/box-score}{NBA 比赛技术统计}}
 \newcommand{\methodsref}{\href{https://doi.org/10.1093/restud/rdab020}{Ritzwoller \& Romano (2022)}}
 \newcommand{\hotref}{\href{https://doi.org/10.3982/ECTA14943}{Miller \& Sanjurjo (2018)}}
 \newcommand{\simref}{\href{https://doi.org/10.2202/1544-6115.1585}{Phipson \& Smyth (2010)}}
@@ -82,13 +82,9 @@
 \hypersetup{pdftitle={NBA 球员的三连中比随机情况下更多吗？},
   pdfsubject={NBA 三连中与防守距离},pdfauthor={}}
 
-% 6 投 4 中的一行排列。实心点表示命中，空心点表示未中。
-\newcommand{\shotrow}[1]{%
-  \mbox{\foreach \s in {#1}{%
-    \ifnum\s=1\relax{\color{Blue}\makebox[4.1mm]{$\bullet$}}%
-    \else{\color{Muted}\makebox[4.1mm]{$\circ$}}\fi}}}
-\newcommand{\eqhead}[2]{\textbf{#1 次}\quad{\color{Muted}\fs{9}{11}#2}}
-\newcommand{\shotcell}[1]{\makebox[11mm][c]{#1}}
+% 库里 2024-11-20 出手。命中窗口的起点为第 2、3、8 投。
+\newcommand{\shotcell}[1]{\makebox[7mm][c]{#1}}
+\newcommand{\windowlabel}[1]{{\fs{9}{11}\color{Blue}第 #1 投}}
 \begin{document}
 
 % 01 · 35 s · 用一场比赛引出问题
@@ -102,42 +98,45 @@
   \vspace{3.6mm}
   {\color{white}\fs{24}{31}\bfseries
     NBA 球员的三连中\\[.6mm]比随机情况下更多吗？\par}
-  \vspace{4mm}
-  {\color{Light}\fs{11.4}{15}2024--25 常规赛主检验与 2014--15 赛季部分追踪数据的复核\par}
+  \vspace{4.5mm}
+  {\color{white}\fs{13}{17}从斯蒂芬·库里的 10 投 7 中说起\par}
+  \vspace{2.3mm}
+  {\color{Light}\fs{10}{13}2024--25 常规赛主检验与 2014--15 赛季部分追踪数据的复核\par}
   \vfill
   \vspace{5.6mm}
-  \speech{1}{00:00 至 00:35，35 秒}{四连中能说明手感火热吗？}{%
-    2024 年 11 月 4 日，热火对阵国王。热火球员佩勒·拉松全场只出手六次，第一球和最后一球没进，中间四球全中。看球时，这样一段表现很容易让人觉得他手感火热。可是，假设我们只知道他六投四中，随机排一下这六次出手，有多大机会也能看到四连中？我们先看全季，再用另一批记录了防守距离的比赛检验同一个问题。}{%
-    \boxscore{}，比赛编号 0022400159，球员 Pelle Larsson。投篮顺序见 \archive{} 逐次记录及复现包中的 example.csv。}
+  \speech{1}{00:00 至 00:35，35 秒}{库里连进四球，能说明他手感火热吗？}{%
+    看到库里连进四球，你会不会希望队友把下一球也交给他？2024 年 11 月 20 日，勇士主场迎战老鹰。库里全场十投七中。他第一球没进，接着连进四球，投丢两球后，最后三投又全进了。\par\smallskip
+    假如我们只知道他十投七中，把这七次命中随机放回十次出手里，还常常能看到这么多次三连中吗？}{%
+    \boxscore{}，比赛编号 0022400258，球员 Stephen Curry，编号 201939。当地比赛日期，统计两分球和三分球。逐投顺序见 \archive{} 及复现包中的 example.csv。}
 \end{frame}
 }
 
 % 02 · 45 s · 统计口径和样本
 \begin{frame}[t]
-  \heading{一次四连中，为什么要计两次？}
-    {把同一名球员在同一场比赛中的出手按时间排列，每连续三次出手构成一个窗口}
-    {\dataref{}，\boxscore{}（国王对热火，2024 年 11 月 4 日）}
+  \heading{库里先连进四球，又连进三球，怎么算？}
+    {按时间排列同一名球员在同一场比赛中的出手，每连续三投构成一个窗口}
+    {\dataref{}，\boxscore{}（老鹰对勇士，2024 年 11 月 20 日）}
   \vfill
   \begin{columns}[T,onlytextwidth]
   \begin{column}{.515\textwidth}
-    \subhead{Pelle Larsson 当场的 6 次出手}
+    \subhead{斯蒂芬·库里当场 10 投 7 中}
     \vspace{4mm}
     \centering
     \begingroup
     \setlength{\tabcolsep}{0pt}
     \newcommand{\onhit}{\shotcell{\hi{中}}}
     \newcommand{\onmiss}{\shotcell{\textcolor{Muted}{失}}}
-    \begin{tabular}{@{}cccccc@{}}
-      \multicolumn{6}{c}{\fs{9}{11}\color{Blue}第 2 至 4 投全部命中}\\[.6mm]
-      \cmidrule(lr){2-4}
+    \begin{tabular}{@{}*{10}{c}@{}}
+      &\multicolumn{3}{c}{\windowlabel{2 至 4}}&\multicolumn{3}{c}{}&\multicolumn{3}{c}{\windowlabel{8 至 10}}\\[.6mm]
+      \cmidrule(lr){2-4}\cmidrule(lr){8-10}
       \noalign{\vskip 1mm}
-      \onmiss&\onhit&\onhit&\onhit&\onhit&\onmiss\\[.6mm]
+      \onmiss&\onhit&\onhit&\onhit&\onhit&\onmiss&\onmiss&\onhit&\onhit&\onhit\\[.6mm]
       \cmidrule(lr){3-5}
-      \multicolumn{6}{c}{\fs{9}{11}\color{Blue}第 3 至 5 投全部命中}
+      \multicolumn{2}{c}{}&\multicolumn{3}{c}{\windowlabel{3 至 5}}&\multicolumn{5}{c}{}
     \end{tabular}
     \endgroup
     \par\vspace{4.4mm}
-    {\fs{10.5}{14}4 个窗口里有 \hi{2 个三连中}。\par}
+    {\fs{10.5}{14}8 个窗口里有 \hi{3 个三连中}。\par}
   \end{column}
   \begin{column}{.435\textwidth}
     \subhead{2024--25 赛季的 1,230 场常规赛}
@@ -153,58 +152,65 @@
   \end{column}
   \end{columns}
   \vfill
-  {\fs{10.5}{13.5}每组 $n$ 次出手产生 $n-2$ 个窗口。允许相邻窗口重叠，跨场时重新计数。\par}
+  {\fs{10.5}{13.5}当 $n\geq 3$ 时，$n$ 次出手产生 $n-2$ 个窗口。相邻窗口可以重叠，跨场重新计数。\par}
   \vspace{2mm}
-  \speech{2}{00:35 至 01:20，45 秒}{先明确一次三连中怎样计数}{%
-    请看左边六次投篮。我们每次向右挪一球，从第二投开始，第二、三、四投都进了。再挪一球，第三、四、五投也都进了。所以这段四连中贡献两个三连中窗口。\par\smallskip
-    我们对全赛季一千二百三十场常规赛使用同一规则，只看同一个人的出手，不含罚球。其他球员中间出过手也不打断这条序列。按节次和倒计时排序，同秒再看事件编号。去掉出手不足三次的球员场次，剩下二十一万多次出手，合计十七万一千四百三十四个窗口。}{%
-    \dataref{}。复现包 audit.csv 和 example.csv。窗口数为 $214{,}752-2\times21{,}659=171{,}434$。}
+  \speech{2}{00:35 至 01:20，45 秒}{两段连续命中，为什么算出三个窗口？}{%
+    请看库里这十次出手。第 2 到第 4 投都进了，把窗口向右挪一格，第 3 到第 5 投也都进了。两次计数共用第 3 和第 4 投。第 8 至 10 投又贡献一次，所以八个窗口中有三个三连中。\par\smallskip
+    全赛季都按同样的规则数。只看同一个人的运动战出手，跨节照算，换场重新开始。保留至少三投的球员场次，再扣掉每组最后两个不能作为起点的位置，一千二百三十场常规赛一共得到十七万一千四百三十四个窗口。}{%
+    \dataref{}。复现包 audit.csv 和 example.csv。至少 3 投的球员场次涉及 548 名球员，窗口数为 $214{,}752-2\times21{,}659=171{,}434$。}
 \end{frame}
 
-% 03 · 55 s · 从 orders.csv 读出的所有排列，按三连中数分列
+% 03 · 55 s · curry_distribution.csv 中 0 至 5 个三连中窗口的频数。
 \begin{frame}[t]
-  \heading{同样是 6 投 4 中，随机排列也会出现四连中}
+  \heading{10 投 7 中时，至少出现 3 次三连中有多常见？}
     {零假设 $H_0$ 下，每人每场的出手数和命中数固定，组内排列等可能，各组独立重排}
-    {排列由组合计数得到。序列置换检验可参阅 \methodsref{}。}
+    {根据库里当场 10 投 7 中的记录枚举。序列置换检验参见 \methodsref{}。}
   \vfill
   \begin{columns}[T,onlytextwidth]
-  \begin{column}{.625\textwidth}
-    \subhead{15 种排列按三连中次数分组}
-    \vspace{1.9mm}
-    {\fs{10.4}{12}
-    \begin{tabular*}{\linewidth}{@{\extracolsep{\fill}}ccc@{}}
-      \eqhead{0}{6 种}&\eqhead{1}{6 种}&\eqhead{2}{3 种}\\[.6mm]
-      \midrule
-      \shotrow{1,1,0,1,1,0}&\shotrow{1,1,1,0,1,0}&\shotrow{1,1,1,1,0,0}\\
-      \shotrow{1,1,0,1,0,1}&\shotrow{1,1,1,0,0,1}&\shotrow{0,1,1,1,1,0}\\
-      \shotrow{1,1,0,0,1,1}&\shotrow{1,0,1,1,1,0}&\shotrow{0,0,1,1,1,1}\\
-      \shotrow{1,0,1,1,0,1}&\shotrow{1,0,0,1,1,1}&\\
-      \shotrow{1,0,1,0,1,1}&\shotrow{0,1,1,1,0,1}&\\
-      \shotrow{0,1,1,0,1,1}&\shotrow{0,1,0,1,1,1}&
-    \end{tabular*}\par}
-    \vspace{1.6mm}
-    {\fs{9.3}{12}\color{Muted}\textcolor{Blue}{$\bullet$} 命中\qquad $\circ$ 未中\qquad 每个排列从左往右读\par}
+  \begin{column}{.59\textwidth}
+    \subhead{120 种排列中的三连中次数}
+    \vspace{2.3mm}
+    \centering
+    \begin{tikzpicture}
+    \begin{axis}[
+      ybar,bar shift=0pt,bar width=6.2mm,
+      width=7.0cm,height=3.35cm,scale only axis,
+      xmin=-.58,xmax=5.58,ymin=0,ymax=48,
+      xtick={0,1,2,3,4,5},ytick={0,10,20,30,40},
+      axis lines*=left,axis line style={draw=Muted!70},
+      ymajorgrids=true,grid style={Grid,line width=.35pt},
+      tick style={draw=none},ticklabel style={font=\fs{8.6}{10},text=Ink},
+      xlabel={三连中次数},xlabel style={font=\fs{9}{11},at={(axis description cs:.5,-.18)},anchor=north},
+      nodes near coords,point meta=y,
+      every node near coord/.append style={font=\fs{9}{11}\bfseries,inner sep=1.8pt},
+    ]
+      \addplot[fill=Bar,draw=none,text=Blue] coordinates {(0,4) (1,24) (2,40)};
+      \addplot[fill=Orange,draw=none,text=Orange] coordinates {(3,36) (4,12) (5,4)};
+      \node[anchor=north west,font=\fs{8}{10},text=Muted,inner sep=1pt] at (axis cs:-.45,48){排列数};
+    \end{axis}
+    \end{tikzpicture}
   \end{column}
-  \begin{column}{.32\textwidth}
-    \subhead{出现四连中的概率}
+  \begin{column}{.365\textwidth}
+    \subhead{至少 3 次三连中的概率}
+    \vspace{3.4mm}
+    {\fs{10.5}{14}橙色三根柱合计\\[.8mm]
+      $36+12+4=52$ 种排列。\par}
     \vspace{3.7mm}
-    {\fs{22}{25}\hi{3/15 = 20\%}\par}
-    \vspace{4.5mm}
-    {\fs{10.5}{15}第三列的三种排列都能产生两个三连中。\par}
-    \vspace{2.8mm}
-    {\fs{10.5}{15}仅凭这场比赛，很难判断球员是否有“热手”。\par}
+    {\fs{16}{19}$52/120\approx$ \hi{43.33\%}\par}
+    \vspace{3.8mm}
+    {\fs{10.5}{14}即使顺序随机，也常能看到这么多次三连中。\par}
   \end{column}
   \end{columns}
   \vfill
-  \speech{3}{01:20 至 02:15，55 秒}{随机对照保留了什么？}{%
-    用联盟平均命中率去模拟，会把球员之间、场次之间的差异混在一起。我们先把这些差异保留下来。拉松这一场，无论怎样重排，总是六投四中。只要决定哪两个位置没有命中，另外四个位置就确定了。六个位置选两个，一共有十五种排法。\par\smallskip
-    在零假设下，十五种排法的机会相同。左列六种一次三连中都没有，中间六种各有一次。右列共三种，把四个进球连在一起，拉松这场恰好是其中第二行。也就是说，即使顺序完全随机，发生四连中的机会也有五分之一。我们要检验的是，整个赛季加起来，三连中会不会多到随机排列难以解释。}{%
-    复现包 orders.csv。排列总数 $\binom{6}{4}=15$。方法背景见 \methodsref{}。}
+  \speech{3}{01:20 至 02:15，55 秒}{为什么要把右边三根柱子相加？}{%
+    固定库里十投七中的成绩，只要选出三次投丢的位置，七个进球的位置就确定了。从十个位置中选三个，一共有一百二十种排法。零假设让每种排法机会相同。图上每根柱子告诉我们，有多少种排法会产生对应次数的三连中。\par\smallskip
+    库里这场有三次。恰好三次的有三十六种，四次和五次也要算进去。橙色的三根柱子合计五十二种，占 43.33\%。我们选这场球来说明计数方法。正式检验要看整个赛季的三连中总数。}{%
+    复现包 orders.csv 与 curry\_distribution.csv。$\binom{10}{3}=120$。条件上尾概率为 $52/120$，不能据此给库里的个人手感下结论。}
 \end{frame}
 
 % 04 · 55 s · 不放回抽样与期望可加性
 \begin{frame}[t]
-  \heading{随机排列下，6 投 4 中平均出现 0.8 次三连中}
+  \heading{固定 10 投 7 中，随机重排平均有 2.33 次三连中}
     {记一名球员单场出手 $n$ 次、命中 $m$ 次。$T_g$ 是该场个人序列里的三连中次数}
     {推导依据为不放回抽样与期望的线性性质。全季期望由 \dataref{} 分组计算。}
   \vfill
@@ -223,10 +229,10 @@
     {\fs{10.4}{14}\color{Muted}窗口可以重叠，求期望不要求它们独立。\par}
   \end{column}
   \begin{column}{.39\textwidth}
-    \subhead{拉松这场比赛}
+    \subhead{库里这场有 8 个窗口}
     \vspace{2.4mm}
-    {\fs{12.6}{16}
-      $\displaystyle 4\times\frac46\times\frac35\times\frac24=$ \hi{0.8 次}\par}
+    {\fs{11.7}{16}
+      $\displaystyle 8\times\frac{7}{10}\times\frac69\times\frac58=\frac73\approx$ \hi{2.33}\par}
     \vspace{5mm}
     \subhead{把 21,659 个球员场次相加}
     \vspace{2.7mm}
@@ -237,9 +243,9 @@
   \end{columns}
   \vfill
   \speech{4}{02:15 至 03:10，55 秒}{为什么不用命中率的三次方？}{%
-    固定这场的命中数以后，可以把每次出手想成从袋子里不放回地抽球。六个球中有四个代表命中。先抽中一个，再抽中一个的机会就从六分之四变成五分之三，第三次是四分之二。三个概率相乘，得到五分之一。\par\smallskip
-    六次出手有四个窗口，所以平均是零点八次。这也可以用刚才的表验算，六种各一次加上三种各两次，除以十五。相邻窗口共享出手，确实存在依赖。期望仍能直接相加，但算波动时不能假设各窗口独立。把每个球员场次的期望加起来，全季基准约为一万八千二百六十四次。}{%
-    复现包 checks.csv 及 exact.csv。各位置的命中指示为 $Y_{gj}$，故 $T_g=\sum_{j=1}^{n_g-2}Y_{gj}Y_{g,j+1}Y_{g,j+2}$。}
+    假设有十张卡片，七张写着中，三张写着失。把它们洗匀后依次翻开。第一张命中的概率是十分之七。如果第一张中了，还剩九张，其中六张是中。前两张都中后，还剩八张，其中五张是中。三项相乘，就是任意指定三个位置都命中的概率。\par\smallskip
+    库里这场有八个窗口，期望是三分之七，约二点三三次。窗口即使重叠，期望仍然能相加。加总全季各球员场次的期望，得到约一万八千二百六十四次。}{%
+    复现包 curry\_summary.csv、checks.csv 与 exact.csv。枚举验证 $\sum_{k=0}^5 k\,N_k/120=280/120=7/3$，其中 $N_k$ 为产生 $k$ 次三连中的排列数。}
 \end{frame}
 
 % 05 · 75 s · reference/random.csv 的 main 列。
@@ -438,8 +444,8 @@
   {\fs{7.6}{9.5}\color{Light}\archive{} 与 \logs{}。关于热手的统计解释，参见 \hotref{}。\par}
   \vspace*{2.2mm}
   \speech{9}{07:25 至 08:00，35 秒}{回到最初的问题}{%
-    回到拉松那段四连中。两批数据都没有显示三连中更多。每一千个窗口，主样本比随机期望少二点四次，追踪样本按防守距离和出手类别分层后少一点四五次。\\[1mm]
-    这些数字无法判断某个球员当时有没有热手。下一步要事先确定检验方向，再看另一个完整赛季。谢谢大家，欢迎提问。}{%
+    回到库里这场比赛。十投七中时，随机排列出现至少三次三连中的概率是 43.33\%。放到全季看，每千个窗口实测比期望少二点四次。另一批比赛考虑出手类别和防守距离后，每千个窗口少一点四五次。\\[1mm]
+    两批数据都没有显示三连中更多。至于库里当时有没有热手，单靠这些数字还无法判断。谢谢大家，欢迎提问。}{%
     复现包 results.csv 和 benchmarks.csv。主样本的计算为 $(17{,}853-18{,}263.68)/171{,}434\times1{,}000$。热手研究背景见 \hotref{}。另留 2 分钟答疑。}
 \end{frame}
 }

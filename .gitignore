@@ -9,7 +9,6 @@
 *.xdv
 *.fls
 *.fdb_latexmk
-*.pdf
 .DS_Store
 build/
 

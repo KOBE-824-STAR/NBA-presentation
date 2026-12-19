@@ -201,7 +201,7 @@
     \vspace{4mm}
     {\fs{13}{18}\bfseries 9,999 次重排\\[1mm]\hi{每次都比实际多}\par}
     \vspace{4mm}
-    {\fs{12}{16}\color{Blue}检验真实次数是否偏多\\[1mm]$\displaystyle p_{\mathrm{MC}}=\frac{9{,}999+1}{9{,}999+1}=1$\par}
+    {\fs{12}{16}\color{Blue}原来的猜想是\\[1mm]打乱后会更少。\par}
   \end{column}
   \end{columns}
   \vfill
@@ -210,13 +210,14 @@
     接着，每位球员每场的投篮记录各算一叠牌，每叠单独洗。把所有人的三连中次数重新加起来，就是一个模拟赛季的总数。\par\smallskip
     我们重复了 9,999 次。如果打乱后会变少，蓝色柱子应该大多在橙线左边。\par\smallskip
     \textbf{可它们全在右边。} 重排后平均约 18,264 次，比实际多了约 411 次。\par\smallskip
-    图上模拟 p 值等于一，因为每次重排都超过了真实比赛。那为什么代表真实比赛的橙线离蓝色柱子这么远？}
+    这和我们猜的正好相反。可一个赛季有一万八千多次三连中，\textbf{差 411 次，算多还是算少？}}
 \end{frame}
 
-% 04 · 原放映稿第 6 页。tails.csv 的 upper 和 two_exploratory。
+% 04 · 只展示事后双侧问题。原定上尾检验见讲稿答疑。tails.csv 的 two_exploratory 乘 10 万约为 13.86。
 % 区间见 exact.csv。坐标以 18,264 为中心，每 1 次为 0.12 mm。
 \begin{frame}[t]
-  \heading{为什么 $p$ 值接近 1，实测却很罕见？}
+  \heading{三连中少了约 411 次，这样的差距常见吗？}
+  \contextline{随机重排时，三连中总数平均约为 18,264 次。真实比赛只有 17,853 次。}
   \vfill
   \centering
   \begin{tikzpicture}[x=.12mm,y=1mm,inner sep=1pt,font=\fs{10.5}{13}]
@@ -226,39 +227,24 @@
     \draw[Orange,line width=2pt,->] (411,0)--(520,0);
     \foreach \xpos/\val in {-211/{18,053},211/{18,475}}{
       \node[Blue] at (\xpos,-5) {\val};}
-    \node[Blue,font=\fs{12}{16}\bfseries] at (0,8) {重排结果中间的 95\%};
+    \node[Blue,font=\fs{12}{16}\bfseries] at (0,8) {约 95\% 的重排结果落在这里};
     \node[Muted] at (0,-5) {均值 18,264};
     \draw[Ink] (0,-1.6)--(0,1.6);
-    \foreach \xpos/\captiontext/\val in {-411/实测/{17,853},411/另一端/{18,675}}{
+    \foreach \xpos/\captiontext/\val in {-411/实际少约 411 次/{17,853},411/多约 411 次/{18,675}}{
       \fill[Orange] (\xpos,0) circle[radius=1.2mm];
       \node[Orange] at (\xpos,6) {\captiontext};
       \node[Orange] at (\xpos,-5) {\val};}
   \end{tikzpicture}\par
   \vfill
-  \begin{columns}[T,onlytextwidth]
-    \begin{column}{.49\textwidth}
-      \centering
-      {\fs{13}{17}\bfseries 原定上尾检验\par}
-      \vspace{2mm}
-      {\fs{11.5}{15}\color{Muted}三连中是否偏多？只看实测及右侧\par}
-      \vspace{1mm}
-      {\fs{15}{19}\color{Blue}$p\approx 0.99994$\par}
-    \end{column}
-    \begin{column}{.49\textwidth}
-      \centering
-      {\fs{13}{17}\bfseries 事后双侧探索\par}
-      \vspace{2mm}
-      {\fs{11.5}{15}\color{Muted}偏离这么远常见吗？看两端\par}
-      \vspace{1mm}
-      {\fs{15}{19}\color{Orange}$p\approx 0.000139$\par}
-    \end{column}
-  \end{columns}
+  {\fs{15}{20}平均每 10 万次重排，\hi{约有 14 次}落在橙色区域。\par}
+  \vspace{3mm}
+  {\fs{11.5}{15}\color{Muted}偏多、偏少都算（事后双侧检验，$p\approx 0.000139$）。\par}
   \vfill
-  \speech{4}{02:10 至 03:00，50 秒}{为什么 p 值接近一，实测却很罕见？}{%
-    蓝色这段覆盖了中间百分之九十五的重排结果。实测远在左边。上一页用的是模拟，这一页我们用组合计数算出完整分布，精确回答两个问题。\par\smallskip
-    第一，真实比赛里的三连中是不是特别多？从实测值往右看，几乎所有重排结果都能超过它。原来的猜想没有得到支持。\par\smallskip
-    第二，不管多还是少，离平均数这么远有多罕见？这次看左右两端，概率只有大约万分之一点四。\par\smallskip
-    \textbf{偏少值得追问，但这是看过结果后才提出的问题。}}
+  \speech{4}{02:10 至 03:00，50 秒}{三连中少了约 411 次，这样的差距常见吗？}{%
+    看蓝线。如果把整个赛季随机重排 100 次，大约有 95 次，三连中的总数会落在这段里。真实比赛只有 17,853 次，已经远远落在蓝线左边了。\par\smallskip
+    如果顺序完全随机，碰上这么大差距的机会有多大？\par\smallskip
+    我们把两头都算进去。像真实比赛这样少了约 411 次，算。反过来，多了约 411 次，也算。差得更远，当然也算。按重排的概率分布来算，\textbf{平均每 10 万次重排里，只有约 14 次会落在这两段橙色区域。}\par\smallskip
+    这个概率就是这次双侧检验的 p 值。差距确实少见。我们是看到结果后才想到问这个问题的，所以接下来只探索可能的原因。}
 \end{frame}
 
 % 05 · zones.csv 为各组命中率。results.csv 的 adjusted 行给出分层重排期望。

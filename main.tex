@@ -7,9 +7,9 @@
 \ifdefined\SpeakerCopy\PassOptionsToPackage{pdfpagelabels=false}{hyperref}\fi
 \documentclass[UTF8,aspectratio=169,11pt,fontset=fandol]{ctexbeamer}
 
-% 在花括号里填写组号和全体组员姓名。留空时，首页会显示横线。
-\newcommand{\GroupNumber}{}
-\newcommand{\GroupMembers}{}
+% 首页署名
+\newcommand{\SchoolName}{南京大学数学学院}
+\newcommand{\GroupMembers}{胡道中、黄刘楷、黄杨、霍文帅、金罡申}
 
 \usepackage{amsmath,pgfplots,lmodern}
 \pgfplotsset{compat=1.17}
@@ -61,9 +61,6 @@
   \vspace{2.1mm}
   {\fs{12}{16}\color{Muted}#2\par}}
 \newcommand{\subhead}[1]{{\fs{12}{16}\bfseries #1\par}}
-\newcommand{\blankfield}[2]{\ifdefempty{#1}{\underline{\hspace{#2}}}{#1}}
-\newcommand{\team}{组号\hspace{2mm}\blankfield{\GroupNumber}{11mm}%
-  \hspace{7mm}全体组员\hspace{2mm}\blankfield{\GroupMembers}{72mm}}
 
 % 每页的讲稿和出处都保存在 Beamer 原生备注中。
 \ifdefined\SpeakerCopy
@@ -81,10 +78,11 @@
     \vspace{4mm}{\fs{8.1}{11.2}\color{Muted}\textbf{资料与核对}\quad #5\par}}}
 \title{NBA 球员的三连中比随机情况下更多吗？}
 \subtitle{条件置换、马尔可夫检验与出手选择}
-\author{}
+\author{\GroupMembers}
+\institute{\SchoolName}
 \date{}
 \hypersetup{pdftitle={NBA 球员的三连中比随机情况下更多吗？},
-  pdfsubject={NBA 三连中、条件置换与马尔可夫检验},pdfauthor={}}
+  pdfsubject={NBA 三连中、条件置换与马尔可夫检验},pdfauthor={\GroupMembers}}
 
 \begin{document}
 
@@ -93,7 +91,7 @@
 \ifdefined\SpeakerCopy\else\setbeamercolor{background canvas}{bg=Ink}\fi
 \begin{frame}[plain,t]
   \vspace*{4.6mm}\par
-  {\color{white}\fs{9.4}{12}\team\begin{tikzpicture}[remember picture,overlay]
+  {\color{white}\fs{11}{14}\bfseries\SchoolName\begin{tikzpicture}[remember picture,overlay]
     \node[anchor=east,inner sep=0pt] at ([xshift=-6mm,yshift=-3mm]current page.east) {\includegraphics[width=50mm]{assets/curry.png}};
   \end{tikzpicture}\par}
   \vfill
@@ -104,6 +102,7 @@
   \vspace{4.5mm}
   {\color{white}\fs{13}{17}从斯蒂芬·库里的 10 投 7 中说起\par}
   \vfill
+  {\fs{11}{14}\color{Light}组员\quad\textcolor{white}{\GroupMembers}\par}
   \vspace{5.6mm}
   \speech{1}{00:00 至 00:25，25 秒}{库里连进四球，能说明他手感火热吗？}{%
     这场比赛，库里十投七中，其中有一段连进了四球。看比赛时，我们可能会说，今天他手感真好。可如果把七个进球随机放进这十次出手里，这样的连续命中有多常见？}{%

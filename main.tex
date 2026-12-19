@@ -1,7 +1,7 @@
 % !TeX program = xelatex
 % !TeX encoding = UTF-8
 % NJU TeX / TeXPage：主文件 main.tex，编译器 XeLaTeX。
-% 将下一行开头的百分号去掉，可单独输出 8 页讲稿。
+% 将下一行开头的百分号去掉，可单独输出 7 页讲稿。
 % \def\SpeakerCopy{1}
 % Beamer 的纯讲稿模式不写辅助文件，沿用 PDF 默认的顺序页码。
 \ifdefined\SpeakerCopy\PassOptionsToPackage{pdfpagelabels=false}{hyperref}\fi
@@ -35,47 +35,32 @@
 \setbeamercolor{normal text}{fg=Ink,bg=white}
 \setbeamercolor{structure}{fg=Blue}
 \setbeamercolor{math text}{}
-\setbeamercolor{footline}{fg=Muted,bg=white}
-\setbeamerfont{footline}{size=\fontsize{7.2}{9}}
+\setbeamertemplate{footline}{}
 \newcommand{\fs}[2]{\fontsize{#1}{#2}\selectfont}
 \newcommand{\hi}[1]{{\color{Orange}\bfseries #1}}
-\newcommand{\bluetext}[1]{{\color{Blue}\bfseries #1}}
-\newcommand{\credit}{}
 \newcommand{\archive}{\href{https://huggingface.co/datasets/cdechoch/nba-data-archive}{NBA Data Archive}}
 \newcommand{\logs}{\href{https://github.com/chineseballer06/NBA-Shot-Analysis/blob/36ddc1d4c7ff4019e53a10752fb852ec0adae5ca/shot_logs_Height.csv}{NBA Shot Analysis}}
-\newcommand{\boxscore}{\href{https://www.nba.com/game/0022400258/box-score}{NBA 比赛技术统计}}
-\newcommand{\methodsref}{\href{https://doi.org/10.1093/restud/rdab020}{Ritzwoller \& Romano (2022)}}
-\newcommand{\hotref}{\href{https://doi.org/10.3982/ECTA14943}{Miller \& Sanjurjo (2018)}}
-\newcommand{\simref}{\href{https://doi.org/10.2202/1544-6115.1585}{Phipson \& Smyth (2010)}}
-\newcommand{\heatref}{\href{https://carolynstein.github.io/files/papers/hot_hand.pdf}{Bocskocsky, Ezekowitz \& Stein (2014)}}
-\newcommand{\clusterref}{\href{https://doi.org/10.1198/jbes.2010.07136}{Cameron, Gelbach \& Miller (2011)}}
-\newcommand{\dataref}{\archive{} 2024--25 常规赛逐次投篮记录}
-\setbeamertemplate{footline}{%
-  \begin{beamercolorbox}[wd=\paperwidth,ht=3.8mm,dp=3.8mm,leftskip=8mm,rightskip=8mm]{footline}%
-    \usebeamerfont{footline}\credit\hfill\textbf{\insertframenumber}\,/\,8%
-  \end{beamercolorbox}}
-\newcommand{\heading}[3]{%
-  \gdef\credit{#3}%
-  \vspace*{2.7mm}\par
-  {\fs{18}{22}\bfseries #1\par}
-  \vspace{2.1mm}
-  {\fs{12}{16}\color{Muted}#2\par}}
-\newcommand{\subhead}[1]{{\fs{12}{16}\bfseries #1\par}}
 
-% 每页的讲稿和出处都保存在 Beamer 原生备注中。
+\newcommand{\heading}[1]{%
+  \vspace*{4.5mm}\par
+  {\fs{18}{23}\bfseries #1\par}}
+\newcommand{\contextline}[1]{%
+  \vspace{2.5mm}\par
+  {\fs{12}{16}\color{Muted}#1\par}}
+
+% 放映模式只显示图和结论。讲稿模式保留计时与口述内容。
 \ifdefined\SpeakerCopy
   \setbeameroption{show only notes}
   \setbeamertemplate{note page}{\color{Ink}\sffamily\insertnote}
 \else
   \setbeameroption{hide notes}
 \fi
-\newcommand{\speech}[5]{%
+\newcommand{\speech}[4]{%
   \note{%
-    \vspace*{4.5mm}%
-    {\fs{9}{12}\color{Blue}\bfseries 第 #1 页\hfill #2\par}
-    \vspace{2.4mm}{\fs{14}{18}\bfseries #3\ifnum#1=1\relax\hfill\raisebox{-3.6mm}[0pt][0pt]{\includegraphics[height=11mm]{assets/curry.png}}\fi\par}
-    \vspace{3mm}{\fs{10.2}{15.1}#4\par}
-    \vspace{4mm}{\fs{8.1}{11.2}\color{Muted}\textbf{资料与核对}\quad #5\par}}}
+    \vspace*{5mm}%
+    {\fs{10}{13}\color{Blue}\bfseries 第 #1 页\hfill #2\par}
+    \vspace{3mm}{\fs{15}{19}\bfseries #3\par}
+    \vspace{4mm}{\fs{11}{16}#4\par}}}
 \title{NBA 球员的三连中比随机情况下更多吗？}
 \subtitle{条件置换、马尔可夫检验与出手选择}
 \author{\GroupMembers}
@@ -86,141 +71,79 @@
 
 \begin{document}
 
-% 01 · 25 s · 用一场比赛引出问题
+% 01 · 原版 docs/slides.pdf 的封面头像。图文分栏，无需二次定位。
 {
 \ifdefined\SpeakerCopy\else\setbeamercolor{background canvas}{bg=Ink}\fi
-\begin{frame}[plain,t]
-  \vspace*{4.6mm}\par
-  {\color{white}\fs{11}{14}\bfseries\SchoolName\begin{tikzpicture}[remember picture,overlay]
-    \node[anchor=east,inner sep=0pt] at ([xshift=-6mm,yshift=-3mm]current page.east) {\includegraphics[width=50mm]{assets/curry.png}};
-  \end{tikzpicture}\par}
-  \vfill
-  {\color{Peach}\fs{11}{14}\bfseries 数理统计课程汇报\par}
-  \vspace{3.6mm}
-  {\color{white}\fs{24}{31}\bfseries
-    NBA 球员的三连中\\[.6mm]比随机情况下更多吗？\par}
-  \vspace{4.5mm}
-  {\color{white}\fs{13}{17}从斯蒂芬·库里的 10 投 7 中说起\par}
-  \vfill
-  {\fs{11}{14}\color{Light}组员\quad\textcolor{white}{\GroupMembers}\par}
-  \vspace{5.6mm}
-  \speech{1}{00:00 至 00:25，25 秒}{库里连进四球，能说明他手感火热吗？}{%
-    这场比赛，库里十投七中，其中有一段连进了四球。看比赛时，我们可能会说，今天他手感真好。可如果把七个进球随机放进这十次出手里，这样的连续命中有多常见？}{%
-    2024 年 11 月 20 日，老鹰对勇士。见 \boxscore{}，比赛编号 0022400258。}
+\begin{frame}[plain,c]
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.606\textwidth}
+      {\color{Light}\fs{11}{14}\bfseries\SchoolName\par}
+      \vspace{9mm}
+      {\color{Peach}\fs{11}{14}\bfseries 数理统计课程汇报\par}
+      \vspace{3mm}
+      {\color{white}\fs{23}{29}\bfseries
+        NBA 球员的三连中\\[.8mm]比随机情况下更多吗？\par}
+      \vspace{10mm}
+      {\fs{10.5}{14}\color{Light}组员\quad\textcolor{white}{\GroupMembers}\par}
+    \end{column}
+    \begin{column}{.39\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{assets/curry.png}
+    \end{column}
+  \end{columns}
+  \speech{1}{00:00 至 00:25，25 秒}{库里连进四球，算不算手感火热？}{%
+    库里对老鹰那场，十投七中，里面有一段连进四球。看球时，我们很容易觉得他手感来了。但一个本来就投得准的人，偶尔连进几球也很正常。我们想知道，把命中数固定下来，真实比赛里的连中还会更多吗？}
 \end{frame}
 }
 
-% 02 · 括线的起点分别为第 2、3、8 投，见 example.csv。
+% 02 · 第一行取自 example.csv，第二行仅演示一次允许的重排。
+\newcommand{\shotrow}[4]{%
+  \node[anchor=east,font=\fs{12}{15}\bfseries] at (-8,#1) {#2};
+  \foreach \made [count=\idx from 0] in {#3}{
+    \ifnum\made=1\relax
+      \fill[Blue] ({9.6*\idx},#1) circle[radius=3.65mm];
+      \node[white] at ({9.6*\idx},#1) {中};
+    \else
+      \fill[Grid!75] ({9.6*\idx},#1) circle[radius=3.65mm];
+      \node[Muted] at ({9.6*\idx},#1) {失};
+    \fi}
+  \node[anchor=west,Orange,font=\fs{14}{17}\bfseries] at (96,#1) {#4 次};}
+
 \begin{frame}[t]
-  \heading{连进四球，算几次三连中？}
-    {同一球员、同一场比赛，每连续三投算一个窗口。}
-    {\boxscore{}，老鹰对勇士，2024 年 11 月 20 日}
+  \heading{同一人、同一场，只打乱命中顺序}
+  \contextline{\archive{} \quad 2024--25 常规赛的 219,527 次出手}
   \vfill
-  \begin{center}
-    \begin{tikzpicture}[x=12.5mm,y=1mm,inner sep=0pt]
-      \foreach \made [count=\idx from 1] in {0,1,1,1,1,0,0,1,1,1}{
-        \ifnum\made=1\relax
-          \fill[Blue] (\idx,0) circle[radius=4.6mm];
-          \node[white,font=\fs{13}{15}\bfseries] at (\idx,0) {中};
-        \else
-          \fill[Grid!75] (\idx,0) circle[radius=4.6mm];
-          \node[Muted,font=\fs{13}{15}] at (\idx,0) {失};
-        \fi}
-      \foreach \start/\finish in {2/4,8/10}{
-        \draw[Orange,line width=1.3pt] (\start,6.4)--(\start,9)--(\finish,9)--(\finish,6.4);
-        \node[Orange,font=\fs{10.5}{13}] at ({\start+1},13) {第 \start{} 至 \finish{} 投};}
-      \draw[Orange,line width=1.3pt] (3,-6.4)--(3,-9)--(5,-9)--(5,-6.4);
-      \node[Orange,font=\fs{10.5}{13}] at (4,-13) {第 3 至 5 投};
-    \end{tikzpicture}
-    \par\vspace{6mm}
-    {\fs{15}{19}库里这场有 8 个窗口，其中 \hi{3 个全中}。\par}
-  \end{center}
+  \centering
+  \begin{tikzpicture}[x=1mm,y=1mm,inner sep=0pt,font=\fs{10.5}{13}]
+    \node[font=\fs{13}{16}\bfseries] at (43.2,32) {库里 10 投 7 中};
+    \node[font=\fs{12}{15}\bfseries] at (101,32) {三连中};
+    \shotrow{17}{实测}{0,1,1,1,1,0,0,1,1,1}{3}
+    \shotrow{0}{重排示例}{0,1,1,1,0,1,1,0,1,1}{1}
+    \draw[Orange,line width=1.1pt]
+      (9.6,22)--(9.6,24)--(28.8,24)--(28.8,22)
+      (19.2,12)--(19.2,10)--(38.4,10)--(38.4,12)
+      (67.2,22)--(67.2,24)--(86.4,24)--(86.4,22)
+      (9.6,5)--(9.6,7)--(28.8,7)--(28.8,5);
+  \end{tikzpicture}\par
   \vfill
-  \speech{2}{00:25 至 01:10，45 秒}{为什么四连中要算两次？}{%
-    横着看库里这十投。第 2 到第 4 投都进了，算一次。把窗口往右挪一格，第 3 到第 5 投也都进了，再算一次。同一段四连中里，两个窗口共用了两球。最后三投也全中，一共三次。\par\smallskip
-    这里按个人出手排序，队友投篮不会打断序列。两分和三分都算，罚球不算，换场就重新开始。}{%
-    逐投记录见 example.csv。可配合 18 秒演示，边播放边解释重叠窗口。}
+  {\fs{14}{18}全季置换检验，共重排 \hi{9,999 次}。\par}
+  \vspace{6mm}
+  \speech{2}{00:25 至 01:30，65 秒}{怎样给每位球员找到公平的比较基准？}{%
+    我们从 NBA Data Archive 取出一整个常规赛的运动战投篮，按球员和比赛分组，按节次和比赛时钟排序。同秒出手用事件编号区分。\par\medskip
+    看第一行。连续三投全中就记一次，窗口可以重叠，所以四连中贡献两次。下面只换了顺序，仍然十投七中，却只剩一次三连中。\par\medskip
+    零假设是每人每场的命中数给定后，各种顺序等可能。我们打乱每一组的完整序列，再加总全季。这样既保留了球员之间的命中率差异，也保留了重叠窗口的关系。}
 \end{frame}
 
-% 03 · 枚举 10 投 7 中的全部顺序，见 curry_distribution.csv。
-\begin{frame}[t]
-  \heading{随机重排，至少 3 次三连中有多常见？}
-    {固定 10 投 7 中，假设 120 种顺序等可能。}
-    {库里单场枚举 \quad \methodsref{}}
-  \vfill
-  \begin{columns}[c,onlytextwidth]
-  \begin{column}{.59\textwidth}
-    \centering
-    \begin{tikzpicture}
-    \begin{axis}[
-      ybar,bar shift=0pt,bar width=6.2mm,
-      width=7.1cm,height=3.65cm,scale only axis,
-      xmin=-.58,xmax=5.58,ymin=0,ymax=48,
-      xtick={0,1,2,3,4,5},ytick={0,10,20,30,40},
-      axis lines*=left,axis line style={draw=Muted!70},
-      ymajorgrids=true,grid style={Grid,line width=.35pt},
-      tick style={draw=none},ticklabel style={font=\fs{8.6}{10},text=Ink},
-      xlabel={三连中次数},xlabel style={font=\fs{9}{11},at={(axis description cs:.5,-.18)},anchor=north},
-      nodes near coords,point meta=y,
-      every node near coord/.append style={font=\fs{9}{11}\bfseries,inner sep=1.8pt},
-    ]
-      \addplot[fill=Bar,draw=none,text=Blue] coordinates {(0,4) (1,24) (2,40)};
-      \addplot[fill=Orange,draw=none,text=Orange] coordinates {(3,36) (4,12) (5,4)};
-      \node[anchor=north west,font=\fs{8}{10},text=Muted,inner sep=1pt] at (axis cs:-.45,48){排列数};
-    \end{axis}
-    \end{tikzpicture}
-  \end{column}
-  \begin{column}{.38\textwidth}
-    \centering
-    {\fs{13}{17}52 / 120\par}
-    \vspace{3mm}
-    {\fs{30}{34}\hi{43.33\%}\par}
-    \vspace{4mm}
-    {\fs{12}{16}这样的连中并不罕见。\par}
-  \end{column}
-  \end{columns}
-  \vfill
-  \speech{3}{01:10 至 02:00，50 秒}{橙色的三根柱子为什么都要算？}{%
-    如果只知道库里十投七中，我们只要选出哪三投没进，七个进球的位置就确定了。一共一百二十种排法。每一种都按刚才的规则数一遍，就得到这张图。\par\smallskip
-    恰好出现三次的有三十六种。但我们问的是至少三次，所以四次和五次也要算。三根橙柱加起来是五十二种，占百分之四十三左右。单看这一场并不稀奇。那整个赛季呢？}{%
-    见 orders.csv 和 curry\_distribution.csv。$\binom{10}{3}=120$，上尾共 $36+12+4=52$ 种。这个例子用来演示计数方法。}
-\end{frame}
-
-% 04 · 单场期望与赛季汇总，见 audit.csv、checks.csv。
-\begin{frame}[t]
-  \heading{随机重排下，全季平均有多少次三连中？}
-    {$H_0$ 下，固定每人每场的出手数 $n$ 和命中数 $m$，组内顺序等可能。}
-    {\dataref{}}
-  \vfill
-  \begin{center}
-    {\fs{16}{21}$\displaystyle
-       \text{单场个人期望}=
-       \underbrace{(n-2)}_{\text{窗口数}}\times
-       \underbrace{\frac{m}{n}\cdot\frac{m-1}{n-1}\cdot\frac{m-2}{n-2}}_{\text{一个窗口全中的概率}}
-    $\par}
-    \vspace{7mm}
-    {\fs{13}{18}库里这场 \bluetext{2.33 次}\qquad
-      全季合计 \hi{18,263.68 次}\par}
-  \end{center}
-  \vfill
-  \speech{4}{02:00 至 03:05，65 秒}{窗口有重叠，期望还能直接相加吗？}{%
-    每位球员每场比赛的出手数和命中数都保持不变，只打乱顺序。拿库里举例，想象十张卡片里七张写着中。洗匀后翻开三张，第一张是中的概率为十分之七。如果中了，第二张就是九分之六。前两张都中，第三张就是八分之五。\par\smallskip
-    三项相乘，得到一个窗口全中的概率。十次出手有八个窗口，乘以八，平均约有二点三三次三连中。即使窗口重叠，期望也能相加。把全季每人每场的期望加起来，约为一万八千二百六十四次。}{%
-    1,230 场常规赛中，21,659 个至少出手三次的球员场次共产生 171,434 个窗口。见 audit.csv、checks.csv。}
-\end{frame}
-
-% 05 · 组内重排 9,999 次，保留窗口重叠。每箱宽 20 次。
+% 03 · random.csv 的 main 列，每箱宽 20 次。上尾检验见 results.csv。
 \begin{frame}[t]
   \heading{全季三连中比随机期望少约 411 次}
-    {2024--25 常规赛，171,434 个窗口，9,999 次随机重排。}
-    {\archive{} \quad \simref{}}
   \vfill
   \begin{columns}[c,onlytextwidth]
-  \begin{column}{.635\textwidth}
+  \begin{column}{.64\textwidth}
     \centering
     \begin{tikzpicture}
       \begin{axis}[
-        width=8.2cm,height=3.65cm,scale only axis,
+        width=8.2cm,height=4.35cm,scale only axis,
         xmin=17780,xmax=18780,ymin=0,ymax=948,
         x tick label style={font=\fs{7.7}{9}},y tick label style={font=\fs{7.7}{9}},
         xtick={17800,18000,18200,18400,18600},
@@ -228,7 +151,7 @@
         ytick={0,200,400,600,800},scaled ticks=false,
         axis lines*=left,axis line style={draw=Muted!65},tick style={draw=none},
         ymajorgrids,grid style={Grid},tick align=outside,
-        xlabel={每次重排的三连中总数（次）},xlabel style={font=\fs{8.4}{10},at={(axis description cs:.5,-.175)},anchor=north},
+        xlabel={全季三连中次数},xlabel style={font=\fs{8.4}{10},at={(axis description cs:.5,-.175)},anchor=north},
         ticklabel style={text=Muted},clip=false]
         \addplot+[ybar,bar width=1.57mm,fill=Bar,draw=none,mark=none]
           coordinates {
@@ -241,148 +164,132 @@
           (18490,77) (18510,50) (18530,39) (18550,15) (18570,12)
           (18590,12) (18610,5) (18630,1) (18650,3) (18670,0) (18690,1) (18710,1)};
         \draw[Orange,line width=1.15pt] (axis cs:17853,0)--(axis cs:17853,646);
-        \node[anchor=south west,inner sep=1pt,text=Orange,font=\bfseries\fs{8.6}{10}]
+        \node[anchor=south west,inner sep=1pt,text=Orange,font=\bfseries\fs{10}{12}]
            at (axis cs:17853,646) {实测 17,853};
         \draw[Ink,densely dashed,line width=.8pt] (axis cs:18263.68,0)--(axis cs:18263.68,832);
-        \node[anchor=south west,inner sep=1pt,text=Ink,font=\bfseries\fs{8.3}{10}]
-           at (axis cs:18263.68,832) {期望 18,263.68};
+        \node[anchor=south west,inner sep=1pt,text=Ink,font=\bfseries\fs{10}{12}]
+           at (axis cs:18263.68,832) {期望 18,264};
         \node[anchor=west,inner sep=0pt,text=Muted,font=\fs{7.9}{9}]
            at (axis cs:17814,892) {频数};
       \end{axis}
     \end{tikzpicture}
   \end{column}
-  \begin{column}{.32\textwidth}
-    \subhead{精确上尾概率}
-    \vspace{3mm}
-    {\fs{19}{23}\bluetext{$p\approx0.99994$}\par}
+  \begin{column}{.33\textwidth}
+    \centering
+    {\fs{14}{19}\bfseries 9,999 次重排\\[1.5mm]全部高于实测\par}
     \vspace{5mm}
-    {\fs{13}{18}没有证据表明\\[1mm]三连中\hi{更多}。\par}
+    {\fs{14}{18}\color{Blue}上尾检验 $p_{\rm MC}=1$\par}
   \end{column}
   \end{columns}
   \vfill
-  \speech{5}{03:05 至 04:25，80 秒}{实测值很极端，为什么上尾概率接近一？}{%
-    我们把每个人每场的投篮顺序打乱，再数全季三连中。这样做保留了相邻窗口共用投篮的关系。重复九千九百九十九次，蓝色柱子就是模拟结果。橙线是实测的一万七千八百五十三次，比期望少约四百一十一次。\par\smallskip
-    原问题问的是更多，所以从橙线向右看。所有模拟都在右边，模拟的上尾概率为一。再把各场的精确分布合并，上尾概率约为零点九九九九四。数据不支持三连中更多。\par\smallskip
-    橙线偏左倒是值得追问。接下来的分析都是看到结果后才做的探索。}{%
-    直方图见 random.csv，精确上尾见 tails.csv。按距均值的绝对偏差做事后双侧检验，$p\approx0.000139$。}
+  \speech{3}{01:30 至 02:45，75 秒}{实测值离期望很远，为什么上尾概率却是 1？}{%
+    蓝色柱子表示重新模拟一个赛季，会出现多少次三连中。虚线是理论期望，约一万八千二百六十四次。橙线是实际比赛，比期望少了约四百一十一次。\par\medskip
+    我们一开始问的是三连中会不会更多。所以要从橙线向右看，有多少个模拟赛季至少和实际一样多？答案是全部。模拟上尾概率为一，数据不支持三连中更多。\par\medskip
+    橙线在左边这么远，也提出了一个新问题。会不会是我们把难度不同的投篮混在一起打乱了？接下来是看到结果后做的探索。}
 \end{frame}
 
-% 06 · 保留库里五种条件排列，右栏为全季估计。
-\newcommand{\streakrow}[5]{%
-  \node[text=#4,anchor=east,font=\bfseries\fs{7.7}{9}] at (-2.8,#1) {#5};
-  \foreach \made [count=\idx from 0] in {#2}{%
-    \begin{scope}[shift={({5.35*\idx},#1)}]
-      \ifnum\made=1\relax
-        \fill[#4] (0,0) circle[radius=1.48mm];
-      \else
-        \draw[Muted,line width=.84pt] (-1,-1)--(1,1) (-1,1)--(1,-1);
-      \fi
-    \end{scope}}
-  \node[text=#4,font=\bfseries\fs{9.3}{11}] at (58,#1) {#3};}
+% 04 · 三种基准分别对应 results.csv 的 main、adjusted 和 markov_results.csv 的 all。
+% 横条为期望减实测，取整到次。距离分层与马尔可夫约束分别施加。
 \begin{frame}[t]
-  \heading{固定两连中的机会，三连中仍少约 172 次}
-    {马尔可夫条件检验（事后探索）\quad 比较两连中与先失后中的下一投。}
-    {\archive{} \quad \href{https://doi.org/10.1111/biom.12009}{Besag \& Mondal (2013)}}
+  \heading{换两种方法检验，三连中仍偏少}
+  \vfill
+  \centering
+  \begin{tikzpicture}[x=1mm,y=1mm,inner sep=0pt]
+    \node[anchor=west,Muted,font=\fs{12}{16}] at (0,41) {实测比期望少多少次？};
+    \foreach \lev/\labeltext/\gap/\barcolor in
+      {29/组内随机重排/411/Blue,15/按投篮区域分层/400/Blue,1/马尔可夫条件检验/172/Orange}{
+      \node[anchor=east,font=\fs{13}{16}] at (-5,\lev) {\labeltext};
+      \fill[\barcolor] (0,{\lev-3.1}) rectangle ({.17*\gap},{\lev+3.1});
+      \node[anchor=west,text=\barcolor,font=\fs{14}{17}\bfseries] at ({.17*\gap+3},\lev) {\gap};}
+  \end{tikzpicture}\par
+  \vfill
+  \speech{4}{02:45 至 04:10，85 秒}{三连中少，会不会只是因为两连中的机会少？}{%
+    第一行是刚才的结果。第二行，我们保留投篮位置的先后顺序，把两分球按距离分三档，三分球单独一档，只在同档内打乱命中结果。差距仍然有四百次。\par\medskip
+    第三行换了一个问题。假设下一投只和上一投有关，我们固定每人每场的首尾各两投，以及相邻两投四种结果的次数。这样两连中的机会也固定了，再看能不能接着投进第三球。\par\medskip
+    在这个一阶马尔可夫模型下，仍少了约一百七十二次。后两行分别改变了比较条件，不能把它们相减来解释原因。要看球员究竟选了什么样的投篮，还得有防守数据。}
+\end{frame}
+
+% 05 · 独立历史样本。验证期按预测概率分成十组，见 next_calibration.csv。
+\begin{frame}[t]
+  \heading{用出手条件预测命中率}
+  \contextline{\logs{} \quad 2014--15 赛季部分比赛的投篮追踪数据}
   \vfill
   \begin{columns}[c,onlytextwidth]
-    \begin{column}{.54\textwidth}
-      \centering
-      \subhead{库里这场只剩 5 种排法}
+    \begin{column}{.45\textwidth}
+      {\fs{14}{18}\bfseries 2014 年拟合逻辑回归\par}
       \vspace{2mm}
-      \begin{tikzpicture}[x=1mm,y=1mm,inner sep=.7pt,font=\fs{7.8}{10}]
-        \fill[Light!32] (-2.5,0.6) rectangle (7.85,35.2);
-        \fill[Light!32] (40.3,0.6) rectangle (50.65,35.2);
-        \node[Muted] at (2.7,38) {前两投};
-        \node[Muted] at (45.5,38) {末两投};
-        \node[Muted] at (58,38) {三连中};
-        \streakrow{32}{0,1,1,1,1,1,0,0,1,1}{3}{Blue}{}
-        \streakrow{25}{0,1,1,1,1,0,0,1,1,1}{3}{Orange}{实测}
-        \streakrow{18}{0,1,1,1,0,0,1,1,1,1}{3}{Blue}{}
-        \streakrow{11}{0,1,1,0,0,1,1,1,1,1}{3}{Blue}{}
-        \streakrow{4}{0,1,0,0,1,1,1,1,1,1}{4}{Blue}{}
-      \end{tikzpicture}
+      {\fs{12}{16}\color{Muted}投篮距离、防守距离、进攻时间等\par}
+      \vspace{7mm}
+      {\fs{14}{18}\bfseries 2015 年检验预测效果\par}
+      \vspace{2mm}
+      {\fs{12}{16}平均高估 \hi{1.25 个百分点}\par}
     \end{column}
-    \begin{column}{.415\textwidth}
+    \begin{column}{.515\textwidth}
       \centering
-      \subhead{下一投的命中优势比}
-      \vspace{2.2mm}
-      {\fs{27}{31}\hi{0.939}\par}
-      \vspace{2mm}
-      {\fs{11}{15}95\% 置信区间 $[0.905,\,0.975]$\par}
-      \vspace{3mm}
-      {\fs{11.5}{15}\color{Muted}整个区间都低于 1。\par}
+      \begin{tikzpicture}[x=1mm,y=1mm,font=\fs{10}{12},inner sep=1pt]
+        \node[anchor=west,Muted] at (-8,44) {实际命中率};
+        \foreach \j in {0,1,2,3}{
+          \pgfmathtruncatemacro{\ptick}{20+20*\j}
+          \draw[Grid] (0,{12*\j})--(54,{12*\j});
+          \node[anchor=east,Muted] at (-1,{12*\j}) {\ptick\%};
+          \node[Muted] at ({18*\j},-3.8) {\ptick\%};}
+        \draw[Orange,densely dashed,line width=1pt] (0,0)--(54,36);
+        \foreach \u/\v in {26.32/29.62,34.09/34.27,37.14/35.67,39.46/38.42,41.85/39.44,44.77/42.09,48.76/44.71,54.12/50.45,61.09/57.92,72.43/74.94}{
+          \filldraw[fill=Blue,draw=white,line width=.5pt]
+            ({.9*(\u-20)},{.6*(\v-20)}) circle[radius=1.35mm];}
+        \node[Muted] at (27,-10) {预测命中率};
+      \end{tikzpicture}
     \end{column}
   \end{columns}
   \vfill
-  \speech{6}{04:25 至 05:40，75 秒}{三连中少，会不会只是两连中的机会少？}{%
-    这次比较两种情况。上一投都进了，再往前一投，一个进了，一个没进。一阶马尔可夫模型假设，在同一人同一场里，知道上一投后，更早的结果不再提供信息。\par\smallskip
-    我们固定首尾各两投和四种相邻结果的次数。图里圆点是中，叉是失。库里原来的一百二十种排法只剩五种。两连中机会相同，三连中却可以有三次或四次。\par\smallskip
-    在这个模型下，全季实测仍比期望少约一百七十二次。两连中后的命中优势约为先失后中的百分之九十四。这里比较的是优势，不能读成命中率下降六个百分点。}{%
-    优势为 $p/(1-p)$。条件期望 18,024.51 次，条件似然估计见 markov\_results.csv。区间未校正事后选择。}
+  \speech{5}{04:10 至 05:25，75 秒}{怎样衡量一投有多难？}{%
+    为了看防守距离，我们换用 NBA Shot Analysis 的历史追踪数据。这批数据单独分析，不能直接解释前面那个赛季的结果。\par\medskip
+    我们先剔除出手编号不连续或时间倒退的球员场次，再按日期分开。用二〇一四年的比赛拟合逻辑回归，只给模型看出手条件，隐藏球员姓名和前几球的结果。然后用二〇一五年的比赛检验预测。\par\medskip
+    把预测命中率从低到高分成十组，每组画一个点。虚线上预测和实际相等。大多数点在虚线下，模型平均高估一点二五个百分点。它能区分难易，但估计仍有误差。}
 \end{frame}
 
-% 07 · 换用历史追踪样本，对照组改为两连失。见 next_effects.csv。
+% 06 · next_effects.csv 的 all 行。同一球员内比较，加权汇总。
+% 横线为按球员、比赛双向聚类的近似 95% 置信区间，模型参数视为固定。
 \begin{frame}[t]
   \heading{两连中后，下一投平均远了 1.72 英尺}
-    {2014--15 赛季追踪样本，279 名球员，同一球员内比较两连中和两连失。}
-    {\logs{} \quad \heatref{} \quad \clusterref{}}
+  \contextline{同一球员内比较两连中和两连失后的命中率（共 279 人）}
   \vfill
-  \begin{columns}[c,onlytextwidth]
-    \begin{column}{.59\textwidth}
-      \centering
-      \begin{tikzpicture}[x=1mm,y=1mm,font=\fs{8.8}{10},inner sep=1pt]
-        \node[anchor=west,text=Ink,font=\fs{9.35}{12}\bfseries] at (-19.8,40) {两连中后减两连失后（百分点）};
-        \foreach \e in {-4,-3,-2,-1,0,1}{
-          \draw[Grid] ({9*\e+43},3)--({9*\e+43},35);
-          \node[Muted] at ({9*\e+43},0) {$\e$};}
-        \draw[densely dashed,Muted,line width=.9pt] (43,3)--(43,35);
-        \foreach \lab/\lev/\midpt/\lo/\upp/\clr in
-          {实际差/30/-3.07/-4.34/-1.80/Ink,预测差/19/-2.03/-2.38/-1.68/Blue,剩余差/8/-1.04/-2.27/0.19/Orange}{
-          \node[anchor=west,text=\clr,font=\fs{9.4}{11}\bfseries] at (-19.8,\lev) {\lab};
-          \draw[\clr, line width=1.1pt] ({9*\lo+43},\lev)--({9*\upp+43},\lev);
-          \foreach \p in {\lo,\upp}{\draw[\clr, line width=.8pt] ({9*\p+43},\lev-1.2)--({9*\p+43},\lev+1.2);}
-          \fill[\clr] ({9*\midpt+43},\lev) circle[radius=1.25mm];
-          \node[anchor=west,text=\clr,font=\fs{9}{11}] at (54,\lev) {$\midpt$};}
-        \node[text=Muted,anchor=west,font=\fs{8.1}{10}] at (-19.8,-6.7) {横线为近似 95\% 置信区间。};
-      \end{tikzpicture}
-    \end{column}
-    \begin{column}{.37\textwidth}
-      \subhead{用逻辑回归估计难度}
-      \vspace{3mm}
-      {\fs{12}{16}命中率剩余差\par}
-      \vspace{1.5mm}
-      {\fs{17}{21}\hi{$-1.04$ 个百分点}\par}
-      \vspace{3mm}
-      {\fs{12}{16}置信区间跨过零。\par}
-    \end{column}
-  \end{columns}
+  \centering
+  \begin{tikzpicture}[x=1mm,y=1mm,inner sep=1pt,font=\fs{12}{15}]
+    \node[anchor=east,Muted] at (-6,43) {命中率差};
+    \node[Muted] at (38,43) {95\% 置信区间};
+    \node[anchor=east,Muted] at (102,43) {百分点};
+    \foreach \tickval in {-4,-3,-2,-1,0,1}{
+      \draw[Grid] ({14*\tickval+63},1)--({14*\tickval+63},37);
+      \node[Muted,font=\fs{10}{12}] at ({14*\tickval+63},-3) {$\tickval$};}
+    \draw[Muted,densely dashed,line width=1pt] (63,1)--(63,37);
+    \foreach \lab/\lev/\midpt/\lo/\upp/\clr in
+      {实际差/32/-3.07/-4.34/-1.80/Ink,预测差/19/-2.03/-2.38/-1.68/Blue,剩余差/6/-1.04/-2.27/0.19/Orange}{
+      \node[anchor=east,text=\clr,font=\fs{13}{16}\bfseries] at (-6,\lev) {\lab};
+      \draw[\clr,line width=1.5pt] ({14*\lo+63},\lev)--({14*\upp+63},\lev);
+      \foreach \bound in {\lo,\upp}{
+        \draw[\clr,line width=1pt] ({14*\bound+63},{\lev-1.6})--({14*\bound+63},{\lev+1.6});}
+      \fill[\clr] ({14*\midpt+63},\lev) circle[radius=1.6mm];
+      \node[anchor=east,text=\clr,font=\fs{15}{18}] at (102,\lev) {$\midpt$};}
+  \end{tikzpicture}\par
   \vfill
-  \speech{7}{05:40 至 07:00，80 秒}{两连中后，球员出手更难了吗？}{%
-    这里换了一批有防守距离的历史数据，对照也换成了两连失。我们用二〇一四年的投篮距离、防守距离、进攻时间等信息拟合逻辑回归，预测二〇一五年每一投的命中概率。模型看不到前几球的结果。\par\smallskip
-    对同一名球员，两连中后平均投得更远。看第一行，实际命中率低了三点零七个百分点。看第二行，光根据出手条件，模型就预测会低两点零三个百分点。相减后，剩余差的区间跨过零。\par\smallskip
-    如果去掉五秒内的快速再出手，区间又落到零的左边。结果受筛选影响，不能据此判断手感变化。}{%
-    见 next\_effects.csv。按球员和比赛双向聚类，剩余差区间为 $[-2.27,0.19]$ 个百分点。排除同节五秒内再出手后为 $[-2.55,-0.13]$。}
+  \speech{6}{05:25 至 06:55，90 秒}{考虑出手难度后，命中率还差多少？}{%
+    在留出的比赛里，我们对每个球员分别比较两连中和两连失之后的下一投，再把结果加权平均。这样可以减少两组球员构成不同带来的影响。两连中后，出手平均远了一点七二英尺。\par\medskip
+    第一行看两连中后减去两连失后的命中率，低了三点零七个百分点。第二行只看出手条件，模型预测会低两点零三个百分点。两者相减，剩下负一点零四个百分点。橙色区间跨过零。\par\medskip
+    我们还试着排除同节五秒内的快速再出手。这些出手几乎都在两连失之后，可能有些是补篮。去掉它们，区间又落到零的左边。结果对筛选条件敏感，不能把剩余差直接归因于手感。}
 \end{frame}
 
-% 08 · 保留 25 秒机动时间，另有 2 分钟答疑。
+% 07 · 预留 25 秒机动时间，另有 2 分钟答疑。
 {
 \ifdefined\SpeakerCopy\else\setbeamercolor{background canvas}{bg=Ink}\fi
-\begin{frame}[plain,t]
-  \vspace*{5mm}\par
-  {\fs{10.4}{14}\color{Light}2024--25 常规赛\hfill \textbf{8}\,/\,8\par}
-  \vfill
-  {\fs{20}{25}\color{white}\bfseries 没有证据表明三连中比随机情况下更多\par}
-  \vspace{5mm}
-  {\fs{15}{20}\color{Peach}\bfseries 每 1,000 个窗口，实测比期望少 2.40 次。\par}
-  \vspace{6mm}
-  {\fs{13}{17}\color{white}单看连中次数，难以判断个人手感。\par}
-  \vfill
-  {\fs{7.6}{9.5}\color{Light}\archive{} \quad \logs{} \quad \hotref{}\par}
-  \vspace*{2.2mm}
-  \speech{8}{07:00 至 07:35，35 秒}{回到最初的问题}{%
-    库里这场看起来手感火热，但十投七中随机重排，也有四成多的机会出现至少三次三连中。放到整个赛季，三连中没有更多，反而每千个窗口少了约两次。\par\smallskip
-    这个偏少的现象还需要用新赛季验证。球员出手的难度也在变，单凭连中次数，很难给个人手感下结论。谢谢大家。}{%
-    每千窗口差为 $(17{,}853-18{,}263.68)/171{,}434\times1{,}000$。两批样本分开分析，历史样本不能直接解释全季偏差。}
+\begin{frame}[plain,c]
+  \centering
+  {\fs{20}{26}\color{white}\bfseries 没有证据表明三连中比随机情况下更多\par}
+  \vspace{7mm}
+  {\fs{15}{20}\color{Peach}判断手感，还要看球员选择了怎样的出手。\par}
+  \speech{7}{06:55 至 07:35，40 秒}{回到最初的问题}{%
+    回到库里那场球。连进四球很精彩，但放到整个赛季，我们没有发现三连中比随机重排更多。实际偏少的现象，是看完数据才注意到的，还需要用新赛季验证。\par\medskip
+    历史样本还提醒我们，连中以后，球员可能会投得更远。只盯着下一球进没进，很难判断一个人的手感。谢谢大家。}
 \end{frame}
 }
 \end{document}

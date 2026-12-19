@@ -1,8 +1,8 @@
 % !TeX program = xelatex
 % !TeX encoding = UTF-8
 % NJU TeX / TeXPage：主文件 main.tex，编译器 XeLaTeX。
-% 将下一行开头的百分号去掉，可单独输出 9 页讲稿。
-% 第 1--4 页由第一位主讲，03:50 切换到第 5 页，由第二位接讲至 07:40。
+% 将下一行开头的百分号去掉，可单独输出 11 页讲稿。
+% 第 1--5 页由第一位主讲，03:50 切换到第 6 页，由第二位接讲至 07:40。
 % \def\SpeakerCopy{1}
 % Beamer 的纯讲稿模式不写辅助文件，沿用 PDF 默认的顺序页码。
 \ifdefined\SpeakerCopy\PassOptionsToPackage{pdfpagelabels=false}{hyperref}\fi
@@ -34,7 +34,7 @@
 \definecolor{Orange}{HTML}{B74213}
 \definecolor{Peach}{HTML}{FFAD65}
 \setbeamercolor{normal text}{fg=Ink,bg=white}
-% 第 2--8 页共用白底，封面和致谢页各自局部设置深蓝底。
+% 第 2--10 页共用白底，封面和致谢页各自局部设置深蓝底。
 \setbeamercolor{background canvas}{bg=white}
 \setbeamercolor{structure}{fg=Blue}
 \setbeamercolor{math text}{}
@@ -72,7 +72,7 @@
   \note{%
     \vspace*{5mm}%
     {\fs{10}{13}\color{Blue}\bfseries
-      \ifnum#1<5\relax 主讲一\else 主讲二\fi\quad 第 #1 页\hfill #2\par}
+      \ifnum#1<6\relax 主讲一\else 主讲二\fi\quad 第 #1 页\hfill #2\par}
     \vspace{3mm}{\fs{13}{16}\bfseries #3\par}
     \vspace{3mm}{\fs{10}{14}#4\par}}}
 \title{随机重排投篮结果，三连中会怎样变化？}
@@ -107,7 +107,7 @@
       \CoverPortrait
     \end{column}
   \end{columns}
-  \speech{1}{00:00 至 00:25，25 秒}{随机重排投篮结果，三连中会怎样变化？}{%
+  \speech{1}{00:00 至 00:20，20 秒}{随机重排投篮结果，三连中会怎样变化？}{%
     大家好。库里有一场比赛十投七中，其中有四球是连着进的。看球时我们会说，他手感来了。\par\smallskip
     如果“热手”让进球更容易连在一起，\textbf{把“中”和“失”的顺序随机打乱，三连中应该就会变少。} 这就是我们今天要检验的猜想。}
 \end{frame}
@@ -148,12 +148,11 @@
   \vspace{2.5mm}
   {\fs{12}{16}\color{Muted}十投七中有 120 种等可能的顺序。整个赛季也会减少吗？\par}
   \vspace{4mm}
-  \speech{2}{00:25 至 01:35，70 秒}{先试试库里的十次出手}{%
-    只看库里自己的出手。第 2、3、4 球全进，算一次三连中。往右挪一格，第 3、4、5 球也全进，再算一次。所以四连中算两次。加上最后三球，这场一共三次。\par\smallskip
-    现在拿十张牌，七张写“中”，三张写“失”。不管怎么洗，库里都还是十投七中。我们只改变一件事，\textbf{哪几球挨在一起}。\par\smallskip
-    这次洗完，三连中从三次变成了一次。换个洗法，结果可能又不一样。于是我们把所有可能的顺序都列了出来。\par\smallskip
-    120 种排法，每种机会相同。平均下来，三连中从三次降到 2.33 次。方向和我们猜的一样。\par\smallskip
-    \textbf{如果把整个赛季每个人、每场比赛的出手都这样打乱，大家猜，三连中还会变少吗？}}
+  \speech{2}{00:20 至 01:10，50 秒}{先试试库里的十次出手}{%
+    库里第 2、3、4 球全进，算一次三连中。往右挪一格，第 3、4、5 球也全进，再算一次。所以四连中算两次。加上最后三球，这场一共三次。\par\smallskip
+    想象拿十张牌，七张写“中”，三张写“失”。不管怎么洗，库里都是十投七中。变的是哪几球挨在一起。\par\smallskip
+    这一洗，三连中从三次变成了一次。换个洗法呢？120 种排法等可能，平均有 2.33 次三连中。比实际少，和我们的猜想一致。\par\smallskip
+    \textbf{如果整个赛季都这样打乱，三连中还会变少吗？}}
 \end{frame}
 
 % 03 · 直方图为 random.csv 的 main 列，每箱宽 20 次。
@@ -206,14 +205,63 @@
   \end{column}
   \end{columns}
   \vfill
-  \speech{3}{01:35 至 02:40，65 秒}{全季结果和猜想相反}{%
-    我们从 NBA Data Archive 取出 2024–25 常规赛约 22 万次投篮记录，罚球不算。先按真实顺序，把每位球员每场的三连中次数加起来。橙线就是全季总数，17,853 次。\par\smallskip
-    接着，每位球员每场比赛的投篮记录就是一叠牌。我们把每一叠单独打乱。库里这场的十球，只在这十个位置里换。这样全季重排一次，就得到一个新的总数。我们重复了 9,999 次，画成蓝色直方图。\par\smallskip
-    按刚才的猜想，蓝色柱子应该大多在橙线左边。\textbf{可它们全在右边。} 重排后平均约 18,264 次，比真实比赛多了约 411 次。\par\smallskip
-    我们检验的是“真实比赛的三连中更多”。每次重排都超过了真实比赛，所以模拟 p 值等于一。数据没有支持最初的猜想。}
+  \speech{3}{01:10 至 02:10，60 秒}{全季结果和猜想相反}{%
+    我们从 NBA Data Archive 取出 2024–25 常规赛约 22 万次出手，不含罚球。按真实顺序，把每位球员每场的三连中次数加起来，全季一共 17,853 次。\par\smallskip
+    接着，每位球员每场的投篮记录各算一叠牌，每叠单独洗。把所有人的三连中次数重新加起来，就是一个模拟赛季的总数。\par\smallskip
+    我们重复了 9,999 次。如果打乱后会变少，蓝色柱子应该大多在橙线左边。\par\smallskip
+    \textbf{可它们全在右边。} 重排后平均约 18,264 次，比实际多了约 411 次。\par\smallskip
+    图上模拟 p 值等于一，因为每次重排都超过了真实比赛。那为什么代表真实比赛的橙线离蓝色柱子这么远？}
 \end{frame}
 
-% 04 · zones.csv 为各组命中率。results.csv 的 adjusted 行给出分层重排期望。
+% 04 · 原放映稿第 6 页。tails.csv 的 upper 和 two_exploratory。
+% 区间见 exact.csv。坐标以 18,264 为中心，每 1 次为 0.12 mm。
+\begin{frame}[t]
+  \heading{为什么 $p$ 值接近 1，实测却很罕见？}
+  \vfill
+  \centering
+  \begin{tikzpicture}[x=.12mm,y=1mm,inner sep=1pt,font=\fs{10.5}{13}]
+    \draw[Grid,line width=1.3pt] (-520,0)--(520,0);
+    \draw[Blue,line width=4pt] (-211,0)--(211,0);
+    \draw[Orange,line width=2pt,->] (-411,0)--(-520,0);
+    \draw[Orange,line width=2pt,->] (411,0)--(520,0);
+    \foreach \xpos/\val in {-211/{18,053},211/{18,475}}{
+      \node[Blue] at (\xpos,-5) {\val};}
+    \node[Blue,font=\fs{12}{16}\bfseries] at (0,8) {重排结果中间的 95\%};
+    \node[Muted] at (0,-5) {均值 18,264};
+    \draw[Ink] (0,-1.6)--(0,1.6);
+    \foreach \xpos/\captiontext/\val in {-411/实测/{17,853},411/另一端/{18,675}}{
+      \fill[Orange] (\xpos,0) circle[radius=1.2mm];
+      \node[Orange] at (\xpos,6) {\captiontext};
+      \node[Orange] at (\xpos,-5) {\val};}
+  \end{tikzpicture}\par
+  \vfill
+  \begin{columns}[T,onlytextwidth]
+    \begin{column}{.49\textwidth}
+      \centering
+      {\fs{13}{17}\bfseries 原定上尾检验\par}
+      \vspace{2mm}
+      {\fs{11.5}{15}\color{Muted}三连中是否偏多？只看实测及右侧\par}
+      \vspace{1mm}
+      {\fs{15}{19}\color{Blue}$p\approx 0.99994$\par}
+    \end{column}
+    \begin{column}{.49\textwidth}
+      \centering
+      {\fs{13}{17}\bfseries 事后双侧探索\par}
+      \vspace{2mm}
+      {\fs{11.5}{15}\color{Muted}偏离这么远常见吗？看两端\par}
+      \vspace{1mm}
+      {\fs{15}{19}\color{Orange}$p\approx 0.000139$\par}
+    \end{column}
+  \end{columns}
+  \vfill
+  \speech{4}{02:10 至 03:00，50 秒}{为什么 p 值接近一，实测却很罕见？}{%
+    蓝色这段覆盖了中间百分之九十五的重排结果。实测远在左边。上一页用的是模拟，这一页我们用组合计数算出完整分布，精确回答两个问题。\par\smallskip
+    第一，真实比赛里的三连中是不是特别多？从实测值往右看，几乎所有重排结果都能超过它。原来的猜想没有得到支持。\par\smallskip
+    第二，不管多还是少，离平均数这么远有多罕见？这次看左右两端，概率只有大约万分之一点四。\par\smallskip
+    \textbf{偏少值得追问，但这是看过结果后才提出的问题。}}
+\end{frame}
+
+% 05 · zones.csv 为各组命中率。results.csv 的 adjusted 行给出分层重排期望。
 \begin{frame}[t]
   \heading{只在同类投篮里重排，结果会变吗？}
   \contextline{每人每场按距离和投篮类型分组，三分球只能和三分球交换结果。}
@@ -245,16 +293,65 @@
     \end{column}
   \end{columns}
   \vfill
-  \speech{4}{02:40 至 03:50，70 秒}{只在同类投篮里打乱，结果会变吗？}{%
-    这多出来的 411 次，会不会跟我们洗牌的方式有关？\par\smallskip
-    离篮筐不到四英尺的两分球，差不多三投能进两球。三分球差不多三投才进一球。刚才一洗牌，就可能把篮下投进的那个“中”，换到三分球的位置上。\par\smallskip
-    这次，我们把每位球员每场比赛的两分球按距离分成三组，三分球单独一组。每组各洗各的。这样，三分球的结果就只能跟三分球换。\par\smallskip
-    这次重排后，三连中平均还是多了约 400 次。还有什么会被打乱？第三球从哪儿投，可能跟前两球进没进有关。\par\smallskip
-    \textbf{如果球员连进两球，下一球就敢站得更远，会不会反而更难连进第三球？}}
+  \speech{5}{03:00 至 03:50，50 秒}{只在同类投篮里重排，结果会变吗？}{%
+    这多出来的 411 次，会不会跟洗牌方式有关？\par\smallskip
+    离篮筐不到四英尺的两分球，差不多三投能进两球。三分球差不多三投才进一球。刚才那样洗牌，可能把篮下投进的那个“中”换到三分球的位置上。\par\smallskip
+    这次我们把每人每场的两分球按距离分三组，三分球单独一组。每组各洗各的，三分球只能跟三分球换。\par\smallskip
+    这次重排后，三连中平均还是多了约 400 次。\par\smallskip
+    要连进三球，得先连进两球。\textbf{会不会在真实比赛里，连进两球后还能投第三球的机会本来就少？}}
 \end{frame}
 
-% 03:50 换人。第 5--9 页由第二位主讲，第 5--7 页使用独立的历史追踪样本。
-% 05 · next_effects.csv，all / shot_ft。横条从 0 起，每英尺 5 mm。
+% 03:50 换人。第 6--11 页由第二位主讲，第 7--9 页使用独立的历史追踪样本。
+% 06 · 原放映稿第 7--8 页。markov_results.csv 的 all 行。
+% 比较 HH 与 MH。下页切换为历史样本内 HH 与 MM 的对比。
+\begin{frame}[t]
+  \heading{固定两连中的机会，三连中仍少约 172 次}
+  \contextline{一阶马尔可夫模型下，条件期望约 18,025 次，实测 17,853 次。}
+  \vfill
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.43\textwidth}
+      \centering
+      {\fs{12}{16}\bfseries 上一投都进了，第三球呢？\par}
+      \vspace{4mm}
+      \begin{tikzpicture}[x=1mm,y=1mm,font=\fs{12}{15},inner sep=0pt]
+        \foreach \rowY/\firstshot/\shadecolor in {16/中/Blue,0/失/Muted}{
+          \fill[\shadecolor] (0,\rowY) circle[radius=5mm];
+          \node[white] at (0,\rowY) {\firstshot};
+          \fill[Blue] (14,\rowY) circle[radius=5mm];
+          \node[white] at (14,\rowY) {中};
+          \draw[->,Muted,line width=1pt] (21,\rowY)--(31,\rowY);
+          \draw[Orange,line width=1pt] (39,\rowY) circle[radius=5mm];
+          \node[Orange,font=\fs{15}{18}\bfseries] at (39,\rowY) {?};}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{.54\textwidth}
+      \centering
+      {\fs{12}{16}\bfseries 命中优势比（两连中相对先失后中）\par}
+      \vspace{2mm}
+      \begin{tikzpicture}[x=1mm,y=1mm,font=\fs{10.5}{13},inner sep=1pt]
+        % 横坐标为 (优势比 - 0.88) * 400 mm。
+        \draw[Grid,line width=1pt] (0,0)--(61,0);
+        \draw[Muted,dashed,line width=.9pt] (48,-4)--(48,11);
+        \node[Muted] at (48,15) {1 表示无差异};
+        \draw[Blue,line width=1.6pt] (10,0)--(38,0);
+        \draw[Blue,line width=1pt] (10,-1.8)--(10,1.8) (38,-1.8)--(38,1.8);
+        \fill[Orange] (23.6,0) circle[radius=1.6mm];
+        \node[Orange,font=\fs{15}{17}\bfseries] at (23.6,6) {0.939};
+        \node[Blue] at (24,-8) {95\% 置信区间 $[0.905,\,0.975]$};
+      \end{tikzpicture}
+    \end{column}
+  \end{columns}
+  \vfill
+  \centering{\fs{12}{16}\color{Muted}事后探索\quad 实测比条件期望低 3.27 个标准差，双侧 $p\approx0.00108$。\par}
+  \vspace{5mm}
+  \speech{6}{03:50 至 04:45，55 秒}{两连中的机会一样，第三球还会少进吗？}{%
+    我们固定每人每场各类相邻两投的次数和首尾各两投，这样，两连中后还能再投的机会数就固定了。结果，三连中仍比期望少约 172 次。\par\smallskip
+    看左边。上面是两连中，下面是先失后中。上一投都进了。如果下一投只跟上一投有关，两行的第三球就应该一样容易进。这就是一阶马尔可夫模型的假设。\par\smallskip
+    命中优势是命中概率除以投失概率。两行的优势相同，比值就是一。右图的估计值是 0.939，置信区间也在一以下。\par\smallskip
+    两连中后，第三球反而更难进。\textbf{那第三球本身，会不会更难投？}}
+\end{frame}
+
+% 07 · next_effects.csv，all / shot_ft。横条从 0 起，每英尺 5 mm。
 \begin{frame}[t]
   \heading{连进两球后，第三球投得更远吗？}
   \contextline{\logs{} \quad 2014--15 赛季部分追踪数据，279 名球员}
@@ -273,14 +370,13 @@
       \hi{1.72 英尺}，约半米。\par}
   \end{center}
   \vfill
-  \speech{5}{03:50 至 04:40，50 秒}{连进两球后，下一投站得更远吗？}{%
-    先看第三球到底投得有多远。为了同时看到出手距离和防守距离，我们用了 NBA Shot Analysis 里 2014–15 赛季的部分追踪记录。\par\smallskip
-    这批比赛比刚才早了十年。我们用它考察一种可能的解释，不能直接拿它解释那 411 次。\par\smallskip
-    让每位球员和自己比。连丢两球后，下一投离篮筐多远？连进两球后呢？把 279 人的结果加权平均，连中后的下一投远了 1.72 英尺，差不多半米。\par\smallskip
-    可远一点的空位，和近一点、有人贴身防守的投篮，哪个更难？}
+  \speech{7}{04:45 至 05:20，35 秒}{连进两球后，下一投站得更远吗？}{%
+    为了同时看到出手和防守距离，我们换用 NBA Shot Analysis 的历史追踪记录。这批比赛早了十年，只能提供线索。\par\smallskip
+    这次比较同一个人连丢两球和连进两球后的出手。把 279 人的结果加权平均，连中后远了 1.72 英尺，差不多半米。\par\smallskip
+    可远一点的空位，和近一点、有人贴身防守的投篮，哪一球更难？}
 \end{frame}
 
-% 06 · next_calibration.csv。按预测命中率分成十组，展示最低和最高两组。
+% 08 · next_calibration.csv。按预测命中率分成十组，展示最低和最高两组。
 \begin{frame}[t]
   \heading{第三球有多难？用出手条件估计命中率}
   \contextline{模型只看出手条件，看不到球员姓名和前两球的结果。}
@@ -314,14 +410,14 @@
   \vfill
   \centering{\fs{13}{17}只凭出手条件，模型能预测到连中后命中率下降吗？\par}
   \vspace{4mm}
-  \speech{6}{04:40 至 05:45，65 秒}{光看出手条件，能估出这一球有多难吗？}{%
-    想象把比赛暂停在球刚离手的那一刻。我们知道投手离篮筐多远，防守人离他多近，进攻还剩几秒。能不能用这些信息，估计这一球有多大机会进？\par\smallskip
-    我们用 2014 年的比赛拟合逻辑回归。公式里的 p 就是命中概率。这里有个关键设计，\textbf{模型看不到投手是谁，也不知道前两球进没进。} 只要出手条件一样，模型给出的预测就一样。\par\smallskip
-    拿模型没见过的 2015 年比赛来试。我们按预测命中率分了十组。最难的那组，每百投预计进 26 球，实际进了约 30 球。最容易的那组，预计进 72 球，实际进了约 75 球。\par\smallskip
-    模型能分出难易，也会估错。现在，把它用到刚才那两组投篮上。}
+  \speech{8}{05:20 至 06:10，50 秒}{光看出手条件，能估出这一球有多难吗？}{%
+    我们把投篮距离、防守距离、进攻剩余时间放在一起，用 2014 年的比赛拟合逻辑回归，估计命中概率，也就是公式里的 p。\par\smallskip
+    \textbf{模型看不到投手是谁，也不知道前两球进没进。} 只要出手条件一样，模型给出的预测就一样。\par\smallskip
+    拿没参与建模的 2015 年比赛来试。按预测命中率分成十组，最难的那组，每百投预计进 26 球，实际进了约 30 球。最容易的那组，预计进 72 球，实际进了约 75 球。\par\smallskip
+    模型能分出难易，也会估错。现在来看它对第三球的预测。}
 \end{frame}
 
-% 07 · next_effects.csv 的 all 行。用 MM 减 HH 表示少了多少，故将 beta 取负，区间取 [-hi,-lo]。
+% 09 · next_effects.csv 的 all 行。用 MM 减 HH 表示少了多少，故将 beta 取负，区间取 [-hi,-lo]。
 % 剩余差的区间按球员和比赛双向聚类，拟合参数视为固定。
 \begin{frame}[t]
   \heading{连中后每百投少进约 3 球，模型预计少进约 2 球}
@@ -340,15 +436,14 @@
   \vspace{3mm}
   {\fs{12}{16}剩余差距的 95\% 置信区间为 $[-0.19,\,2.27]$ 个百分点，包含零。\par}
   \vspace{5mm}
-  \speech{7}{05:45 至 07:05，80 秒}{连中后的第三球，实际和预测各差多少？}{%
-    假如两组各投一百球，连丢两球后，大约能进 46 球。连进两球后，反而只进 43 球。每百投，差了大约三球。\par\smallskip
-    如果连中后的出手真的更难，即使不告诉模型前两球的结果，光凭投篮距离、防守距离这些条件，它也应该能预测到一部分差距。\par\smallskip
-    第二行就是模型的判断。\textbf{实际少进约三球，模型预计少进约两球，两者还差约一球。}\par\smallskip
-    这剩下的一球能说明手感变差了吗？看下面的 95\% 置信区间。零也在里面，所以这组数据还不能排除剩余差距为零的可能。\par\smallskip
-    我们还试过去掉同一节里相隔不超过五秒的再出手，区间就不再包含零了。结果对筛选方式敏感，很难把剩下这一球直接归到手感上。}
+  \speech{9}{06:10 至 07:05，55 秒}{连中后的第三球，实际和预测各差多少？}{%
+    假如两组各投一百球，连丢两球后大约进 46 球，连进两球后反而只进 43 球。差了大约三球。\par\smallskip
+    如果连中后的出手确实更难，即使不知道前两球进没进，模型光凭出手条件也应该能预测到一部分差距。\par\smallskip
+    果然，模型预计两组每百投会差约两球。\textbf{实际差三球，预测差两球，剩下大约一球。}\par\smallskip
+    这剩下的一球能说明手感变差了吗？剩余差距的置信区间里包含零。去掉同一节里五秒内的快速再出手，区间又不包含零了。结果会随筛选方式改变，很难把这一球直接归因于手感。}
 \end{frame}
 
-% 08 · 两批数据分别分析。预留 20 秒机动时间。
+% 10 · 两批数据分别分析。预留 20 秒机动时间。
 \begin{frame}[t]
   \heading{打乱顺序，三连中会变少吗？}
   \vfill
@@ -357,19 +452,18 @@
   {\fs{13}{18}\color{Muted}历史样本中，球员连进两球后，下一投平均远了约半米。\\[2mm]
     出手难度可能影响连中，但两批数据无法确定因果关系。\par}
   \vfill
-  \speech{8}{07:05 至 07:35，30 秒}{随机重排后，三连中到底变多了还是变少了？}{%
+  \speech{10}{07:05 至 07:35，30 秒}{随机重排后，三连中到底变多了还是变少了？}{%
     回到开头。我们猜，打乱顺序会把连中的球拆散。库里那一场确实如此，但放到整个赛季，\textbf{重排后三连中平均反而多了约 411 次。}\par\smallskip
-    历史比赛给了一条线索。如果连进两球以后，球员更常挑战高难度投篮，第三球就更难进。打乱之后，难投的球就未必跟在两连中后面了。\par\smallskip
-    两个赛季的数据不能证明这就是那 411 次差距的原因。}
+    即使固定两连中的机会，实际三连中仍然偏少。历史比赛提供了一条线索，球员连中后可能投得更远、更难。但两批数据来自不同赛季，不能证明这就是原因。}
 \end{frame}
 
-% 09 · 致谢与答疑
+% 11 · 致谢与答疑
 {
 \ifdefined\SpeakerCopy\else\setbeamercolor{background canvas}{bg=Ink}\fi
 \begin{frame}[plain,c]
   \centering
   {\fs{40}{48}\bfseries\color{white}谢谢\textcolor{Peach}{！}\par}
-  \speech{9}{07:35 至 07:40，5 秒}{谢谢！}{%
+  \speech{11}{07:35 至 07:40，5 秒}{谢谢！}{%
     谢谢大家，欢迎提问。}
 \end{frame}
 }

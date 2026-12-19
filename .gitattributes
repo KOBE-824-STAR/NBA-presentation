@@ -1,0 +1,8 @@
+# Preserve the original archives and large shot logs byte for byte.
+data/raw/* binary
+analysis/shots.csv -text -diff
+analysis/tracking/track_input.csv -text -diff
+analysis/**/reference/*.csv -text
+# R pads printed columns. The upstream license includes a Markdown line break.
+analysis/**/reference/*.txt -text whitespace=-blank-at-eol
+analysis/tracking/SOURCE_LICENSE.md -text whitespace=-blank-at-eol

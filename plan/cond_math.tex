@@ -1,0 +1,24 @@
+\documentclass[border=1pt,multi=eqsheet]{standalone}
+\usepackage{amsmath,newtxtext,newtxmath,xcolor}
+\definecolor{ink}{HTML}{142C42}
+\newenvironment{eqsheet}{\color{ink}\fontsize{13}{16}\selectfont\ignorespaces}{\unskip}
+\begin{document}
+\begin{eqsheet}
+$\displaystyle
+ \Pr_{0}(T_g=t\mid\mathcal C_g)=
+ \frac{\binom{b-1}{t}\,\binom{m-b-a}{b-f-t}}
+      {\binom{m-1-a}{b-f}},\qquad
+ \mathbb E_{0}(T_g\mid\mathcal C_g)=\frac{(b-1)(b-f)}{m-1-a}$
+\end{eqsheet}
+\begin{eqsheet}
+$\displaystyle
+ \operatorname{logit}\Pr(Y_{gj}=1\mid Y_{g,j-1},Y_{g,j-2})
+ =\alpha_g+\gamma_g Y_{g,j-1}+\theta\,Y_{g,j-1}Y_{g,j-2},\qquad j\ge3$
+\end{eqsheet}
+\begin{eqsheet}
+$\displaystyle
+ R=e^\theta=\frac{p_{HH}/(1-p_{HH})}{p_{MH}/(1-p_{MH})},
+ \qquad L(R\mid\mathcal C)\ \propto\
+ \frac{R^{T_{\mathrm{obs}}}}{\sum_t\Pr_{0}(T=t\mid\mathcal C)\,R^t}$
+\end{eqsheet}
+\end{document}

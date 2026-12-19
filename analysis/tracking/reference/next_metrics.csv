@@ -1,0 +1,2 @@
+"train_shots","train_games","test_shots","test_games","train_rate","test_rate","pred_mean","auc","brier","constant_brier"
+67942,479,58825,424,0.456477583821495,0.447530811729707,0.460030162344902,0.637735877412454,0.230766078091834,0.247327029013119

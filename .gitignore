@@ -13,11 +13,22 @@
 .DS_Store
 build/
 
-# R data and generated files stay in the separate replication bundle.
+!/docs/*.pdf
+!/plan/base-pages.pdf
+
+# Track the published inputs and reference snapshots. Ignore local R reruns.
 /analysis/**/*.csv
 /analysis/**/output.txt
 /analysis/**/track_output.txt
 /analysis/**/next_output.txt
 /analysis/**/markov_output.txt
+!/analysis/shots.csv
+!/analysis/tracking/track_input.csv
+!/analysis/reference/*.csv
+!/analysis/reference/*.txt
+!/analysis/reference/*.pdf
+!/analysis/tracking/reference/*.csv
+!/analysis/tracking/reference/*.txt
+!/analysis/tracking/reference/*.pdf
 /analysis/**/.Rhistory
 /analysis/**/.RData

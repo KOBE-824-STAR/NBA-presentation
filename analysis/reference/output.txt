@@ -1,0 +1,69 @@
+           shots            makes            games          players 
+          219527           102566             1230              566 
+          groups            short         eligible   eligible_shots 
+           24835             3176            21659           214752 
+eligible_players          windows          triples        reversals 
+             548           171434            17853              686 
+     same_second      tied_groups 
+             133              130 
+     zone attempts makes      rate
+1 2PT 0-3    61190 40603 0.6635561
+2 2PT 4-9    35469 15633 0.4407511
+3 2PT 10+    30413 13026 0.4283037
+4     3PT    92455 33304 0.3602185
+         exact       exact_sd       adjusted  no_tie_groups no_tie_windows 
+     18263.682        107.722      18252.619      21532.000     170029.000 
+    no_tie_obs    no_tie_mean     no_tie_adj      variable1      variable2 
+     17732.000      18131.149      18120.369     151588.000      98497.000 
+         observed expected     delta   per1000 sim_mean       sd  2.5% 97.5%
+main        17853 18263.68 -410.6815 -2.395566 18263.66 107.5040 18053 18475
+adjusted    17853 18252.62 -399.6194 -2.331039 18253.30 100.7793 18054 18452
+           ge    B p_upper
+main     9999 9999       1
+adjusted 9999 9999       1
+             mean                sd                lo                hi 
+     1.826368e+04      1.077220e+02      1.805300e+04      1.847500e+04 
+          p_upper p_two_exploratory 
+     9.999355e-01      1.385525e-04 
+  observed expected      sd     z_obs right_cut        below       at_obs
+1    17853 18263.68 107.722 -3.812419     18675 6.448359e-05 2.491617e-06
+      upper left_inclusive right_inclusive two_exploratory
+1 0.9999355   6.697521e-05    7.157727e-05    0.0001385525
+          game player event period min sec pts ft hit time
+67577 22400258 201939    57      1   7  19   2 12   0  561
+67580 22400258 201939    82      1   6   2   3 25   1  638
+67582 22400258 201939    95      1   5   9   2  8   1  691
+67606 22400258 201939   270      2   6  22   3 25   1 1618
+67613 22400258 201939   322      2   3  24   2  1   1 1796
+67617 22400258 201939   354      2   1   2   3 29   0 1938
+67647 22400258 201939   637      4   8  22   3 25   0 3498
+67653 22400258 201939   680      4   5  49   2  9   1 3651
+67656 22400258 201939   708      4   4  11   3 26   1 3749
+67659 22400258 201939   719      4   2  47   3 27   1 3833
+  attempts makes windows observed expected ge total   p_upper
+1       10     7       8        3 2.333333 52   120 0.4333333
+  triples arrangements probability at_least_observed
+1       0            4  0.03333333             FALSE
+2       1           24  0.20000000             FALSE
+3       2           40  0.33333333             FALSE
+4       3           36  0.30000000              TRUE
+5       4           12  0.10000000              TRUE
+6       5            4  0.03333333              TRUE
+R version 4.6.0 (2026-04-24)
+Platform: wasm32-unknown-emscripten (32-bit)
+Running under: emscripten
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] en_US.UTF-8 C           en_US.UTF-8 en_US.UTF-8 en_US.UTF-8 C          
+
+time zone: Asia/Shanghai
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] webr_0.6.1

@@ -1,0 +1,36 @@
+  history chances  made missed      rate
+1      HH   38268 17853  20415 0.4665256
+2      MH   43022 20039  22983 0.4657849
+   sample groups active active_players active_games fixed_triples hh_pairs
+1     all  21659   8145            455         1230          4842    42606
+2 no_ties  21532   8074            455         1230          4835    42299
+  hh_chances observed expected     delta       sd         z  q025  q975
+1      38268    17853 18024.51 -171.5084 52.45508 -3.269625 17922 18127
+2      37989    17732 17905.12 -173.1197 52.20859 -3.315924 17803 18007
+      upper        lower      two_abs       theta      odds        lo        hi
+1 0.9994842 0.0005518985 0.0010773178 -0.06249468 0.9394181 0.9046937 0.9754431
+2 0.9995629 0.0004681644 0.0009205899 -0.06368236 0.9383030 0.9034562 0.9744612
+    sequence hh t actual
+1 0111110011  5 3  FALSE
+2 0111100111  5 3   TRUE
+3 0111001111  5 3  FALSE
+4 0110011111  5 3  FALSE
+5 0100111111  5 4  FALSE
+R version 4.6.0 (2026-04-24)
+Platform: wasm32-unknown-emscripten (32-bit)
+Running under: emscripten
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] en_US.UTF-8 C           en_US.UTF-8 en_US.UTF-8 en_US.UTF-8 C          
+
+time zone: Asia/Shanghai
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] webr_0.6.1

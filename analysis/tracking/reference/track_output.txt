@@ -1,0 +1,84 @@
+[1] "2014-10-28" "2015-03-04"
+             raw        raw_games      raw_players       raw_groups 
+          128069              904              281            14343 
+        raw_hits       gap_groups   reverse_groups         rejected 
+           57905               92               20              112 
+         dropped   negative_touch             kept            games 
+            1302              312           126767              903 
+         players           groups         eligible            short 
+             281            14231            13014             1217 
+  eligible_shots eligible_players       tie_groups            makes 
+          124852              281              383            57340 
+         windows          triples       clock_zero 
+           98824             9236              554 
+   zone def attempts makes      rate
+1     1   1    10044  5289 0.5265830
+5     1   2    11680  7685 0.6579623
+9     1   3     2765  2287 0.8271248
+13    1   4     1138  1063 0.9340949
+2     2   1    10476  4353 0.4155212
+6     2   2    15552  7321 0.4707433
+10    2   3     3238  1871 0.5778258
+14    2   4      674   501 0.7433234
+3     3   1     2090   716 0.3425837
+7     3   2    12879  4811 0.3735538
+11    3   3    15012  6149 0.4096056
+15    3   4     7634  3502 0.4587372
+4     4   1      602   134 0.2225914
+8     4   2     5896  1810 0.3069878
+12    4   3    13849  4777 0.3449347
+16    4   4    13238  5071 0.3830639
+  def attempts makes      rate  std_rate three_share
+1   1    23212 10492 0.4520076 0.3652170  0.02593486
+2   2    46007 21627 0.4700806 0.4363680  0.12815441
+3   3    34864 15084 0.4326526 0.5166075  0.39722923
+4   4    22684 10137 0.4468789 0.6020002  0.58358314
+  zone taller attempts makes      rate
+1    1      0    13096  8808 0.6725718
+5    1      1    12531  7516 0.5997925
+2    2      0    15380  7545 0.4905722
+6    2      1    14560  6501 0.4464973
+3    3      0    20322  8182 0.4026179
+7    3      1    17293  6996 0.4045568
+4    4      0    17027  5995 0.3520879
+8    4      1    16558  5797 0.3501027
+  clock attempts makes       rate
+1     1      357    32 0.08963585
+2     2     3885  1063 0.27361647
+3     3    29343 10697 0.36455032
+        windows observed expected      delta    per1000 variable
+base      98824     9236 9363.609 -127.60909 -1.2912763    85708
+shot      98824     9236 9389.312 -153.31218 -1.5513658    53599
+defense   98824     9236 9379.449 -143.44888 -1.4515591    27329
+height    98824     9236 9328.390  -92.38954 -0.9348898    20275
+clock     98824     9236 9333.437  -97.43700 -0.9859650    17312
+        windows observed expected      delta    per1000 variable
+base      94679     8868 8982.562 -114.56193 -1.2100036    81866
+shot      94679     8868 9005.744 -137.74364 -1.4548489    50916
+defense   94679     8868 9003.148 -135.14752 -1.4274287    25829
+height    94679     8868 8954.154  -86.15444 -0.9099635    19156
+clock     94679     8868 8958.205  -90.20528 -0.9527485    16341
+        observed expected sim_mean       sd 2.5% 97.5%   ge    B p_upper
+base        9236 9363.609 9364.337 79.10477 9208  9516 9475 9999  0.9476
+shot        9236 9389.312 9389.349 74.39111 9245  9536 9814 9999  0.9815
+defense     9236 9379.449 9378.523 64.73581 9251  9507 9869 9999  0.9870
+height      9236 9328.390 9329.202 58.45242 9212  9442 9434 9999  0.9435
+clock       9236 9333.437 9332.613 55.28341 9227  9443 9628 9999  0.9629
+R version 4.6.0 (2026-04-24)
+Platform: wasm32-unknown-emscripten (32-bit)
+Running under: emscripten
+
+Matrix products: default
+  LAPACK version 3.12.1
+
+locale:
+[1] en_US.UTF-8 C           en_US.UTF-8 en_US.UTF-8 en_US.UTF-8 C          
+
+time zone: Asia/Shanghai
+tzcode source: internal
+
+attached base packages:
+[1] stats     graphics  grDevices utils     datasets  methods   base     
+
+loaded via a namespace (and not attached):
+[1] webr_0.6.1

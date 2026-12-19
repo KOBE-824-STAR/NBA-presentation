@@ -2,6 +2,19 @@
 
 第 5 版从斯蒂芬·库里的 10 投 7 中切入，用 2024–25 完整常规赛作置换主检验和马尔可夫条件检验，用 2014–15 赛季部分追踪记录分析两连中后下一投的出手选择。项目包含 11 页中文 Beamer 幻灯片与 11 页逐页讲稿。建议由一人汇报 8 分钟，另留 2 分钟答疑。
 
+## 第 5 版材料
+
+| 想做什么 | 直接打开 |
+| --- | --- |
+| 查看研究设计与推导 | [14 页研究方案](docs/research-plan.pdf) · [方案生成源码与说明](plan/) |
+| 准备课堂展示 | [11 页放映稿](docs/slides.pdf) · [11 页逐页讲稿](docs/speaker-notes.pdf) · [18 秒无声演示](media/window_demo.mp4) |
+| 修改演示材料 | [Beamer 主文件](main.tex) · [库里插画](assets/curry.png) · [视频生成脚本](media/window_demo.swift) |
+| 查看数据 | [两份原表与来源](data/) · [常规赛 R 输入](analysis/shots.csv) · [历史追踪 R 输入](analysis/tracking/track_input.csv) |
+| 查看结果 | [常规赛参考输出](analysis/reference/) · [追踪样本参考输出](analysis/tracking/reference/) |
+| 运行分析 | [R 脚本与数据](analysis/) · [独立复现包 ZIP](docs/NBA_Triples_v5.zip) |
+
+四份统计图集分别展示[全季置换](analysis/reference/figures.pdf)、[马尔可夫条件检验](analysis/reference/markov_figures.pdf)、[历史样本分层置换](analysis/tracking/reference/track_figures.pdf)和[下一投模型](analysis/tracking/reference/next_figures.pdf)。同目录还有 33 张 CSV 表和 4 份 R 文本输出，分属两批样本。
+
 ## 在南大 TeX 上编译
 
 1. 登录[南大 TeX](https://tex.nju.edu.cn/)，在新建项目时选择从 GitHub 导入，选择 `KOBE-824-STAR/nba-three-in-a-row` 的 `main` 分支。如果账号无法访问私有仓库，也可以上传项目源码 ZIP。
@@ -40,7 +53,7 @@ xelatex -halt-on-error -jobname=notes '\def\SpeakerCopy{1}\input{main.tex}'
 | 10 | 同一球员内的实际差、预测差与剩余差，检查 5 秒筛选规则 | 50 秒 | 07:35 |
 | 11 | 回到库里的例子，解释全季结论的边界 | 25 秒 | 08:00 |
 
-库里的[静态头像](assets/curry.png)用内置 imagegen 生成，[提示词](assets/portrait-prompt.txt)随源码保留。可在第 2 页配合独立的 18 秒无声演示讲解。前 9 秒标出三个窗口，其中两个重叠，后 9 秒枚举排列并累计频数。视频只有投篮标记、文字和统计图，PDF 可独立放映。复现包内附 [macOS 视频生成脚本](media/window_demo.swift)，使用方法见复现包的 README.txt。
+库里的[静态头像](assets/curry.png)用内置 imagegen 生成，[提示词](assets/portrait-prompt.txt)随源码保留。可在第 2 页配合[独立的 18 秒无声演示](media/window_demo.mp4)讲解。前 9 秒标出三个窗口，其中两个重叠，后 9 秒枚举排列并累计频数。视频只有投篮标记、文字和统计图，PDF 可独立放映。[macOS 视频生成脚本](media/window_demo.swift)的使用方法见[复现说明](analysis/README.txt)。第 5 版沿用第 4 版的演示视频。
 
 ## 数据和图表
 
@@ -50,7 +63,7 @@ xelatex -halt-on-error -jobname=notes '\def\SpeakerCopy{1}\input{main.tex}'
 
 追踪样本取自 [chineseballer06 的 shot_logs_Height.csv](https://github.com/chineseballer06/NBA-Shot-Analysis/blob/36ddc1d4c7ff4019e53a10752fb852ec0adae5ca/shot_logs_Height.csv)，从 2014-10-28 到 2015-03-04，覆盖部分比赛。按出手编号排序，以比赛时钟核查先后。整组剔除编号不连续或缺首投的 92 个球员场次，以及时间倒退的另 20 个场次。剩下 126,767 投，描述命中率时保留短序列。在 13,014 个至少三投的球员场次内形成 98,824 个窗口。两批数据独立分析，不逐投拼接。
 
-统计结果来自配套 R 复现包。仓库的 `analysis/` 与复现包使用同一套 R 脚本，完整数据只收录在本地复现包中。计数允许窗口重叠，在同一球员、同一场比赛内按节次、剩余时间递减和事件编号排序。表中数字及直方图使用固定分析结果，修改样本时需同步更新。
+[原始数据](data/raw/)保留来源文件的全部列。[分析目录](analysis/)与第 5 版复现包提供相同的 R 脚本、分析用列和参考输出。两张输入表都保留原始记录的行序和行数。计数允许窗口重叠，在同一球员、同一场比赛内按节次、剩余时间递减和事件编号排序。表中数字及直方图使用固定分析结果，修改样本时需同步更新。
 
 - 第 2 至 4 页取自 `audit.csv`、`example.csv`、`orders.csv`、`curry_distribution.csv`、`curry_summary.csv` 与 `checks.csv`。
 - 第 5 页的柱高取自 `random.csv` 的 `main` 列。按宽度 20 次分箱，左开右闭，共 9,999 次。橙线标实测值，虚线标解析期望。
@@ -87,18 +100,25 @@ xelatex -halt-on-error -jobname=notes '\def\SpeakerCopy{1}\input{main.tex}'
 
 ## 用 R 复现
 
-**只看库里案例**　把工作目录设为 `analysis`，运行 [curry.R](analysis/curry.R)。如果手边没有全季数据，脚本使用已经核实的十次命中标记，输出全部排列、频数表和上尾概率。若同目录有复现包的 `shots.csv`，脚本会从逐投记录中重新提取比赛、核对顺序并生成 `example.csv`。
+**只看库里案例**　把工作目录设为 `analysis`，运行 [curry.R](analysis/curry.R)。脚本从同目录的 `shots.csv` 中重新提取比赛、核对顺序并生成 `example.csv`，再输出全部排列、频数表和上尾概率。单独下载脚本时也可使用内置的十次命中标记。
 
 ```r
 source("curry.R", encoding="UTF-8")
 plot_curry()
 ```
 
-**完整复现**　解压第 5 版数据与 R 复现包。在 `NBA_Triples` 目录运行 `source("run_all.R", encoding="UTF-8")`。如使用仓库里的 [run_all.R](analysis/run_all.R)，按相同相对路径准备 `analysis/shots.csv` 和 `analysis/tracking/track_input.csv`，在 `analysis` 目录运行。每批数据分别计算，结果存放在对应脚本目录。复现包还保留输入来源、字段说明、许可与参考输出。只编译 LaTeX 时无须运行 R。
+**完整复现**　从仓库根目录运行下列命令。两张输入表已经就位，分析只使用 R 自带包。
 
-**只运行马尔可夫条件检验**　在 `NBA_Triples` 目录运行 `source("markov.R", encoding="UTF-8")`。只需要主样本输入 `shots.csv`。输出包括原始率、场次约束、库里五种排列、条件分布、效应量、相对似然和图形。
+```sh
+cd analysis
+Rscript run_all.R
+```
 
-**只运行历史样本的下一投分析**　在 `NBA_Triples` 目录运行 `source("tracking/next_shot.R", chdir=TRUE, encoding="UTF-8")`。完整脚本只用 R 自带包，输入文件和参考输出保存在本地数据包。
+在 RStudio 中，将工作目录设为 `analysis`，执行 `source("run_all.R", encoding="UTF-8")`。若使用[独立复现包](docs/NBA_Triples_v5.zip)，工作目录改为解压后的 `NBA_Triples`。新结果会写到脚本所在目录，可分别与 [reference](analysis/reference/) 和 [tracking/reference](analysis/tracking/reference/) 对照。原始数据的来源和字段变换见[数据说明](data/)。只编译 LaTeX 时无须运行 R。
+
+**只运行马尔可夫条件检验**　在 `analysis` 目录运行 `source("markov.R", encoding="UTF-8")`。输出包括原始率、场次约束、库里五种排列、条件分布、效应量、相对似然和图形。
+
+**只运行历史样本的下一投分析**　在 `analysis` 目录运行 `source("tracking/next_shot.R", chdir=TRUE, encoding="UTF-8")`。
 
 ## 答疑准备
 

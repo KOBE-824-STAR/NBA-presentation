@@ -1,7 +1,7 @@
 % !TeX program = xelatex
 % !TeX encoding = UTF-8
 % NJU TeX / TeXPage：主文件 main.tex，编译器 XeLaTeX。
-% 将下一行开头的百分号去掉，可单独输出 8 页讲稿。
+% 将下一行开头的百分号去掉，可单独输出 9 页讲稿。
 % 第 1--4 页由第一位主讲，03:50 切换到第 5 页，由第二位接讲至 07:40。
 % \def\SpeakerCopy{1}
 % Beamer 的纯讲稿模式不写辅助文件，沿用 PDF 默认的顺序页码。
@@ -241,7 +241,7 @@
     \textbf{如果球员连进两球，下一球就敢站得更远，会不会反而更难连进第三球？}}
 \end{frame}
 
-% 03:50 换人。以下四页由第二位主讲，改用独立的历史追踪样本。
+% 03:50 换人。第 5--9 页由第二位主讲，第 5--7 页使用独立的历史追踪样本。
 % 05 · next_effects.csv，all / shot_ft。横条从 0 起，每英尺 5 mm。
 {
 \ifdefined\SpeakerCopy\else\setbeamercolor{background canvas}{bg=Ink}\fi
@@ -351,10 +351,17 @@
   \vspace{7mm}
   {\fs{13}{18}\color{Light}历史样本中，球员连进两球后，下一投平均远了约半米。\\[2mm]
     出手难度可能影响连中，但两批数据无法确定因果关系。\par}
-  \speech{8}{07:05 至 07:40，35 秒}{随机重排后，三连中到底变多了还是变少了？}{%
+  \speech{8}{07:05 至 07:35，30 秒}{随机重排后，三连中到底变多了还是变少了？}{%
     回到开头。我们猜，打乱顺序会把连中的球拆散。库里那一场确实如此，但放到整个赛季，\textbf{重排后三连中平均反而多了约 411 次。}\par\smallskip
     历史比赛给了一条线索。如果连进两球以后，球员更常挑战高难度投篮，第三球就更难进。打乱之后，难投的球就未必跟在两连中后面了。\par\smallskip
-    两个赛季的数据不能证明这就是那 411 次差距的原因。\par\smallskip
+    两个赛季的数据不能证明这就是那 411 次差距的原因。}
+\end{frame}
+
+% 09 · 致谢与答疑
+\begin{frame}[plain,c]
+  \centering
+  {\fs{40}{48}\bfseries\color{white}谢谢\textcolor{Peach}{！}\par}
+  \speech{9}{07:35 至 07:40，5 秒}{谢谢！}{%
     谢谢大家，欢迎提问。}
 \end{frame}
 }

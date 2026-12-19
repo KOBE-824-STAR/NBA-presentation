@@ -34,11 +34,23 @@
 \definecolor{Orange}{HTML}{B74213}
 \definecolor{Peach}{HTML}{FFAD65}
 \setbeamercolor{normal text}{fg=Ink,bg=white}
+% 第 2--8 页共用白底，封面和致谢页各自局部设置深蓝底。
+\setbeamercolor{background canvas}{bg=white}
 \setbeamercolor{structure}{fg=Blue}
 \setbeamercolor{math text}{}
 \setbeamertemplate{footline}{}
 \newcommand{\fs}[2]{\fontsize{#1}{#2}\selectfont}
 \newcommand{\hi}[1]{{\color{Orange}\bfseries #1}}
+% 原版放映稿第 1 页的头像范围，坐标单位为 bp。原版自带与封面一致的深蓝底。
+% 白底案例页用透明 PNG；只上传了其中一份素材时，两页都使用现有素材。
+\newcommand{\CurryFromPDF}[1]{%
+  \includegraphics[page=1,viewport=294.5 47.9 437.1 190.5,clip,width=#1,draft=false]{docs/slides.pdf}}
+\newcommand{\CurryFromPNG}[1]{%
+  \includegraphics[width=#1,draft=false]{assets/curry.png}}
+\newcommand{\CoverPortrait}{%
+  \IfFileExists{docs/slides.pdf}{\CurryFromPDF{60mm}}{\CurryFromPNG{60mm}}}
+\newcommand{\ExamplePortrait}{%
+  \IfFileExists{assets/curry.png}{\CurryFromPNG{16mm}}{\CurryFromPDF{16mm}}}
 \newcommand{\archive}{\href{https://huggingface.co/datasets/cdechoch/nba-data-archive}{NBA Data Archive}}
 \newcommand{\logs}{\href{https://github.com/chineseballer06/NBA-Shot-Analysis/blob/36ddc1d4c7ff4019e53a10752fb852ec0adae5ca/shot_logs_Height.csv}{NBA Shot Analysis}}
 
@@ -92,7 +104,7 @@
     \end{column}
     \begin{column}{.42\textwidth}
       \centering
-      \includegraphics[draft=false,width=60mm]{assets/curry.png}
+      \CoverPortrait
     \end{column}
   \end{columns}
   \speech{1}{00:00 至 00:25，25 秒}{随机重排投篮结果，三连中会怎样变化？}{%
@@ -120,7 +132,7 @@
   \vfill
   \centering
   \begin{tikzpicture}[x=1mm,y=1mm,inner sep=0pt,font=\fs{10.5}{13}]
-    \node at (-17,30.5) {\includegraphics[draft=false,width=16mm]{assets/curry.png}};
+    \node at (-17,30.5) {\ExamplePortrait};
     \node[font=\fs{13}{16}\bfseries] at (43.2,32) {库里 10 投 7 中};
     \node[font=\fs{12}{15}\bfseries] at (101,32) {三连中};
     \shotrow{17}{真实顺序}{0,1,1,1,1,0,0,1,1,1}{3}
@@ -243,35 +255,30 @@
 
 % 03:50 换人。第 5--9 页由第二位主讲，第 5--7 页使用独立的历史追踪样本。
 % 05 · next_effects.csv，all / shot_ft。横条从 0 起，每英尺 5 mm。
-{
-\ifdefined\SpeakerCopy\else\setbeamercolor{background canvas}{bg=Ink}\fi
-\begin{frame}[plain,c]
-  {\fs{11}{14}\color{Peach}\bfseries 第二部分\quad 为什么打乱后反而更多？\par}
-  \vspace{3mm}
-  {\fs{20}{25}\color{white}\bfseries 连进两球后，第三球投得更远吗？\par}
-  \vspace{3mm}
-  {\fs{11.5}{15}\color{Light}\logs{} \quad 2014--15 赛季部分追踪数据，279 名球员\par}
-  \vspace{6mm}
+\begin{frame}[t]
+  \heading{连进两球后，第三球投得更远吗？}
+  \contextline{\logs{} \quad 2014--15 赛季部分追踪数据，279 名球员}
+  \vfill
   \begin{center}
     \begin{tikzpicture}[x=1mm,y=1mm,inner sep=0pt,font=\fs{13}{17}]
       \foreach \rowY/\history/\feet/\tone in
-        {14/两连中后/14.41/Peach,0/两连失后/12.69/Light}{
-        \node[white,anchor=east] at (-5,\rowY) {\history};
+        {14/两连中后/14.41/Orange,0/两连失后/12.69/Blue}{
+        \node[Ink,anchor=east] at (-5,\rowY) {\history};
         \fill[\tone] (0,{\rowY-3}) rectangle ({5*\feet},{\rowY+3});
         \node[anchor=west,text=\tone,font=\fs{13}{17}\bfseries]
           at ({5*\feet+3},\rowY) {\feet{} 英尺};}
     \end{tikzpicture}\par
     \vspace{5mm}
-    {\fs{14}{19}\color{white}同一球员连进两球后，下一投平均远了
-      \textcolor{Peach}{\textbf{1.72 英尺}}，约半米。\par}
+    {\fs{14}{19}同一球员连进两球后，下一投平均远了
+      \hi{1.72 英尺}，约半米。\par}
   \end{center}
+  \vfill
   \speech{5}{03:50 至 04:40，50 秒}{连进两球后，下一投站得更远吗？}{%
     先看第三球到底投得有多远。为了同时看到出手距离和防守距离，我们用了 NBA Shot Analysis 里 2014–15 赛季的部分追踪记录。\par\smallskip
     这批比赛比刚才早了十年。我们用它考察一种可能的解释，不能直接拿它解释那 411 次。\par\smallskip
     让每位球员和自己比。连丢两球后，下一投离篮筐多远？连进两球后呢？把 279 人的结果加权平均，连中后的下一投远了 1.72 英尺，差不多半米。\par\smallskip
     可远一点的空位，和近一点、有人贴身防守的投篮，哪个更难？}
 \end{frame}
-}
 
 % 06 · next_calibration.csv。按预测命中率分成十组，展示最低和最高两组。
 \begin{frame}[t]
@@ -342,15 +349,14 @@
 \end{frame}
 
 % 08 · 两批数据分别分析。预留 20 秒机动时间。
-{
-\ifdefined\SpeakerCopy\else\setbeamercolor{background canvas}{bg=Ink}\fi
-\begin{frame}[plain,c]
-  {\fs{12}{16}\color{Peach}\bfseries 回到猜想\quad 打乱顺序，三连中会变少吗？\par}
-  \vspace{6mm}
-  {\fs{17.5}{23}\color{white}\bfseries 全季重排后，三连中平均反而多了约 411 次。\par}
+\begin{frame}[t]
+  \heading{打乱顺序，三连中会变少吗？}
+  \vfill
+  {\fs{17}{23}\bfseries 全季重排后，三连中平均反而\hi{多了约 411 次}。\par}
   \vspace{7mm}
-  {\fs{13}{18}\color{Light}历史样本中，球员连进两球后，下一投平均远了约半米。\\[2mm]
+  {\fs{13}{18}\color{Muted}历史样本中，球员连进两球后，下一投平均远了约半米。\\[2mm]
     出手难度可能影响连中，但两批数据无法确定因果关系。\par}
+  \vfill
   \speech{8}{07:05 至 07:35，30 秒}{随机重排后，三连中到底变多了还是变少了？}{%
     回到开头。我们猜，打乱顺序会把连中的球拆散。库里那一场确实如此，但放到整个赛季，\textbf{重排后三连中平均反而多了约 411 次。}\par\smallskip
     历史比赛给了一条线索。如果连进两球以后，球员更常挑战高难度投篮，第三球就更难进。打乱之后，难投的球就未必跟在两连中后面了。\par\smallskip
@@ -358,6 +364,8 @@
 \end{frame}
 
 % 09 · 致谢与答疑
+{
+\ifdefined\SpeakerCopy\else\setbeamercolor{background canvas}{bg=Ink}\fi
 \begin{frame}[plain,c]
   \centering
   {\fs{40}{48}\bfseries\color{white}谢谢\textcolor{Peach}{！}\par}

@@ -63,12 +63,12 @@
       \ifnum#1<5\relax 主讲一\else 主讲二\fi\quad 第 #1 页\hfill #2\par}
     \vspace{3mm}{\fs{13}{16}\bfseries #3\par}
     \vspace{3mm}{\fs{10}{14}#4\par}}}
-\title{NBA 球员的三连中比随机情况下更多吗？}
+\title{把“中”和“失”的顺序打乱，三连中会变少吗？}
 \subtitle{置换检验、出手选择与逻辑回归}
 \author{\GroupMembers}
 \institute{\SchoolName}
 \date{}
-\hypersetup{pdftitle={NBA 球员的三连中比随机情况下更多吗？},
+\hypersetup{pdftitle={把“中”和“失”的顺序打乱，三连中会变少吗？},
   pdfsubject={NBA 三连中、置换检验与出手选择},pdfauthor={\GroupMembers}}
 
 \begin{document}
@@ -81,12 +81,12 @@
     \begin{column}{.575\textwidth}
       {\color{Light}\fs{11}{14}\bfseries\SchoolName\par}
       \vspace{9mm}
-      {\color{Peach}\fs{11}{14}\bfseries 数理统计课程汇报\par}
+      {\color{Peach}\fs{11}{14}\bfseries 数理统计课程汇报\quad NBA 2024--25 常规赛\par}
       \vspace{3mm}
       {\color{white}\fs{22}{28}\bfseries
-        NBA 球员的三连中\\[.8mm]比随机情况下更多吗？\par}
+        打乱“中”和“失”，\\[.8mm]三连中会变少吗？\par}
       \vspace{3mm}
-      {\color{Light}\fs{12}{16}从库里的 10 投 7 中说起\par}
+      {\color{Light}\fs{12}{16}每人每场投几球、进几球，都不变。\par}
       \vspace{8mm}
       {\fs{10}{14}\color{Light}组员\quad\textcolor{white}{\GroupMembers}\par}
     \end{column}
@@ -95,9 +95,9 @@
       \includegraphics[draft=false,width=60mm]{assets/curry.png}
     \end{column}
   \end{columns}
-  \speech{1}{00:00 至 00:25，25 秒}{库里十投七中，能看出他手感好吗？}{%
-    大家好。库里有一场比赛，投了十球，进了七球。再告诉大家一个细节，其中有四球是连着进的。\par\smallskip
-    听到“四连中”，可能有人觉得，库里那天手感来了。可是，十球里本来就进了七球，碰巧连进几个，会不会也很常见？}
+  \speech{1}{00:00 至 00:25，25 秒}{把“中”和“失”的顺序打乱，三连中会变少吗？}{%
+    大家好。库里有一场比赛，十投七中。假如我把这十球的记录打乱，他还是十投七中。那什么会变？\textbf{哪几球是连着进的。}\par\smallskip
+    如果进球特别容易连在一起，把顺序打乱，连续进三球的次数就应该变少。今天我们用整个 NBA 常规赛来检验这个想法。}
 \end{frame}
 }
 
@@ -115,8 +115,8 @@
   \node[anchor=west,Orange,font=\fs{14}{17}\bfseries] at (96,#1) {#4 次};}
 
 \begin{frame}[t]
-  \heading{同样是十投七中，进球有多集中？}
-  \contextline{连续三投都进，记一次。连进四球，前三投和后三投各算一次。}
+  \heading{同样十投七中，三连中可以有几次？}
+  \contextline{同一球员在一场比赛里，连续三投全中就记一次。四连中算两次。}
   \vfill
   \centering
   \begin{tikzpicture}[x=1mm,y=1mm,inner sep=0pt,font=\fs{10.5}{13}]
@@ -124,7 +124,7 @@
     \node[font=\fs{13}{16}\bfseries] at (43.2,32) {库里 10 投 7 中};
     \node[font=\fs{12}{15}\bfseries] at (101,32) {三连中};
     \shotrow{17}{真实顺序}{0,1,1,1,1,0,0,1,1,1}{3}
-    \shotrow{0}{打乱一次}{0,1,1,1,0,1,1,0,1,1}{1}
+    \shotrow{0}{打乱示例}{0,1,1,1,0,1,1,0,1,1}{1}
     \draw[Orange,line width=1.1pt]
       (9.6,22)--(9.6,24)--(28.8,24)--(28.8,22)
       (19.2,12)--(19.2,10)--(38.4,10)--(38.4,12)
@@ -132,20 +132,20 @@
       (9.6,5)--(9.6,7)--(28.8,7)--(28.8,5);
   \end{tikzpicture}\par
   \vfill
-  {\fs{13}{17}把 7 个“中”和 3 个“失”随机排开，至少出现 3 次三连中的概率是\par}
+  {\fs{13}{17}库里实际有 \hi{3 次}。把 120 种排法都算一遍，平均有 \hi{2.33 次}。\par}
   \vspace{2mm}
-  {\fs{16}{20}$\displaystyle \frac{52}{120}\approx$ \hi{43.3\%}\par}
+  {\fs{12}{16}随机打乱后，至少出现 3 次三连中的概率为 $52/120\approx43.3\%$。\par}
   \vspace{4mm}
-  \speech{2}{00:25 至 01:35，70 秒}{同样十投七中，为什么一行有三次，一行只有一次？}{%
-    先看库里实际怎么投的。第二、三、四球全进了，算一次三连中。往右挪一格，第三、四、五球也全进了，又算一次。这就是为什么四连中能算两次。加上最后三球，一共三次。\par\smallskip
-    现在想象一下，把这十球写在十张卡片上。七张写“中”，三张写“失”。洗一遍牌，排成下面这一行。\par\smallskip
-    还是十投七中，这次只有一处三连中。这样洗牌的好处是，库里这场进了几个球始终没变。我们只看\textbf{进球是不是特别集中}。\par\smallskip
-    把所有可能的顺序都排一遍，120 种里有 52 种，能出现至少三次三连中。也就是说，随手一洗，十次里大约有四次，三连中至少和库里一样多。单看这场，还真不稀奇。}
+  \speech{2}{00:25 至 01:35，70 秒}{同样十投七中，三连中可以有几次？}{%
+    先约定怎么算。只看库里自己在这场比赛里的出手。每连续三次出手都进了，就记一次三连中。\par\smallskip
+    库里第 2、3、4 球全进了，记一次。往右挪一格，第 3、4、5 球也全进了，再记一次。所以这段四连中算两次。最后三球又都进了，合起来就是三次。\par\smallskip
+    现在把七个“中”和三个“失”写在十张牌上，随机洗一遍。比如洗成第二行，进球数没变，三连中却从三次变成了一次。\par\smallskip
+    \textbf{可洗一次，凭什么就拿它当标准？} 我们把十投七中的 120 种排法全列出来，假设每种机会相同。平均有 2.33 次三连中。库里的三次虽然高于平均，但有四成多的排法都能达到或超过三次。单看这一场，很难说有什么特别。}
 \end{frame}
 
 % 03 · 直方图为 random.csv 的 main 列，每箱宽 20 次。
 \begin{frame}[t]
-  \heading{真实比赛的三连中比随机重排少约 411 次}
+  \heading{全季打乱后，三连中平均反而多了约 411 次}
   \contextline{\archive{} \quad 2024--25 常规赛约 22 万次出手}
   \vfill
   \begin{columns}[c,onlytextwidth]
@@ -187,17 +187,17 @@
   \begin{column}{.33\textwidth}
     {\fs{12}{16}每人每场单独打乱，\\[1mm]再加总全季。\par}
     \vspace{4mm}
-    {\fs{13}{18}\bfseries 9,999 次模拟\\[1mm]全都超过真实比赛\par}
+    {\fs{13}{18}\bfseries 9,999 次模拟\\[1mm]三连中都比实际多\par}
     \vspace{4mm}
-    {\fs{12}{16}\color{Blue}上尾置换检验\\[1mm]$\displaystyle p_{\mathrm{MC}}=\frac{9{,}999+1}{9{,}999+1}=1$\par}
+    {\fs{12}{16}\color{Blue}检验真实次数是否偏多\\[1mm]$\displaystyle p_{\mathrm{MC}}=\frac{9{,}999+1}{9{,}999+1}=1$\par}
   \end{column}
   \end{columns}
   \vfill
-  \speech{3}{01:35 至 02:40，65 秒}{把整个赛季都洗一遍，会怎样？}{%
-    我们从 NBA Data Archive 拿到了一个常规赛季约 22 万次出手的记录。刚才只洗了库里这一场。现在，每位球员每场比赛都有自己的一叠牌，各洗各的。这就叫组内置换。洗完以后，把所有人的三连中次数加起来，就得到一个模拟赛季的总数。\par\smallskip
-    我们在电脑上做了 9,999 遍。蓝色柱子越高，说明越多模拟赛季落在这个位置。大多数都在一万八千三百次左右。\par\smallskip
-    如果真实比赛更容易连中，你觉得橙线应该在哪边？应该在右边。可它偏偏在最左边，比随机平均少了约 411 次。\par\smallskip
-    我们原来问的是“有没有更多”。所以要数，有几次洗牌能达到或超过真实比赛？9,999 次全都达到了，所以模拟 p 值等于一。\textbf{我们没有发现三连中更多。}}
+  \speech{3}{01:35 至 02:40，65 秒}{同样的比较，放到整个赛季会怎样？}{%
+    我们从 NBA Data Archive 取出 2024–25 常规赛约 22 万次投篮记录，不含罚球。先按真实顺序，算出每位球员每场有几次三连中，再把这些次数加起来。全季一共是 \textbf{17,853 次}。\par\smallskip
+    接着，我们按球员和比赛分组，每组单独洗牌。比如库里这场的十球，就只在这十个位置里换。这样，每个人每场投几个、进几个都没变。每洗完整个赛季一次，我们就重新算一次全季总数。\par\smallskip
+    蓝色柱子是这样模拟 9,999 次的结果。假如打乱会让三连中变少，蓝色柱子应该大多落在橙线左边。\par\smallskip
+    \textbf{结果正好相反。} 全部模拟都在橙线右边，平均约 18,264 次，比真实比赛多了约 411 次。图上的 p 值就是看，模拟结果有多大比例至少和真实比赛一样多。这里是百分之百，所以 p 等于一。}
 \end{frame}
 
 % 04 · zones.csv 为各组命中率。results.csv 的 adjusted 行给出分层重排期望。
@@ -346,15 +346,16 @@
 {
 \ifdefined\SpeakerCopy\else\setbeamercolor{background canvas}{bg=Ink}\fi
 \begin{frame}[plain,c]
-  {\fs{12}{16}\color{Peach}\bfseries 回到库里的四连中\par}
+  {\fs{12}{16}\color{Peach}\bfseries 打乱顺序后，全季三连中变少了吗？\par}
   \vspace{6mm}
-  {\fs{19}{24}\color{white}\bfseries 没有证据表明三连中比随机重排时更多。\par}
+  {\fs{19}{24}\color{white}\bfseries 没有。打乱后，平均反而多了约 411 次。\par}
   \vspace{7mm}
-  {\fs{14}{19}\color{Light}连进两球后，球员可能站得更远。\\[2mm]
-    只看第三球进没进，很难判断手感有没有变。\par}
-  \speech{8}{07:05 至 07:40，35 秒}{回到库里的四连中}{%
-    回到开头。库里十投七中，哪怕把顺序打乱，也经常能排出那么多次三连中。把范围扩大到整个赛季，我们同样没发现三连中比随机情况下更多。\par\smallskip
-    但这不等于库里没有手感。假如一个球员连进两球，下一球往后退了半米，再迎着防守出手，光看这一球进没进，你很难知道他的状态到底变没变。\par\smallskip
+  {\fs{14}{19}\color{Light}单看全季总数，判断不了库里的手感。\\[2mm]
+    连进两球后，他可能会选一次更难的出手。\par}
+  \speech{8}{07:05 至 07:40，35 秒}{打乱顺序后，三连中变少了吗？}{%
+    回到开头，打乱“中”和“失”的顺序，三连中会变少吗？\par\smallskip
+    库里那一场，打乱后平均少了一点。可把全季所有人都算进去，\textbf{打乱后平均反而多了约 411 次}。所以我们没有发现全联盟的进球特别容易连成三球。\par\smallskip
+    能据此判断库里下一球手感好不好吗？还不能。比如他往后退了半米再出手，这一球的难度就可能已经变了。\par\smallskip
     谢谢大家，欢迎提问。}
 \end{frame}
 }

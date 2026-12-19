@@ -61,15 +61,15 @@
     \vspace*{5mm}%
     {\fs{10}{13}\color{Blue}\bfseries
       \ifnum#1<5\relax 主讲一\else 主讲二\fi\quad 第 #1 页\hfill #2\par}
-    \vspace{3mm}{\fs{15}{19}\bfseries #3\par}
-    \vspace{4mm}{\fs{11}{16}#4\par}}}
+    \vspace{3mm}{\fs{13}{16}\bfseries #3\par}
+    \vspace{3mm}{\fs{10}{14}#4\par}}}
 \title{NBA 球员的三连中比随机情况下更多吗？}
-\subtitle{条件置换、马尔可夫检验与出手选择}
+\subtitle{置换检验、出手选择与逻辑回归}
 \author{\GroupMembers}
 \institute{\SchoolName}
 \date{}
 \hypersetup{pdftitle={NBA 球员的三连中比随机情况下更多吗？},
-  pdfsubject={NBA 三连中、条件置换与马尔可夫检验},pdfauthor={\GroupMembers}}
+  pdfsubject={NBA 三连中、置换检验与出手选择},pdfauthor={\GroupMembers}}
 
 \begin{document}
 
@@ -95,8 +95,9 @@
       \includegraphics[draft=false,width=60mm]{assets/curry.png}
     \end{column}
   \end{columns}
-  \speech{1}{00:00 至 00:25，25 秒}{库里连进四球，算不算手感火热？}{%
-    库里对老鹰那场，十投七中，其中有一段连进四球。看球时，我们很容易觉得他手感来了。今天我们分两步看这个问题。先看全季三连中有没有比随机情况下更多，再看连中后球员会选择怎样的出手。}
+  \speech{1}{00:00 至 00:25，25 秒}{库里十投七中，能看出他手感好吗？}{%
+    大家好。库里有一场比赛，投了十球，进了七球。再告诉大家一个细节，其中有四球是连着进的。\par\smallskip
+    听到“四连中”，可能有人觉得，库里那天手感来了。可是，十球里本来就进了七球，碰巧连进几个，会不会也很常见？}
 \end{frame}
 }
 
@@ -114,16 +115,16 @@
   \node[anchor=west,Orange,font=\fs{14}{17}\bfseries] at (96,#1) {#4 次};}
 
 \begin{frame}[t]
-  \heading{同一人、同一场，只打乱命中顺序}
-  \contextline{\archive{} \quad 2024--25 常规赛的 219,527 次出手}
+  \heading{同样是十投七中，进球有多集中？}
+  \contextline{连续三投都进，记一次。连进四球，前三投和后三投各算一次。}
   \vfill
   \centering
   \begin{tikzpicture}[x=1mm,y=1mm,inner sep=0pt,font=\fs{10.5}{13}]
     \node at (-17,30.5) {\includegraphics[draft=false,width=16mm]{assets/curry.png}};
     \node[font=\fs{13}{16}\bfseries] at (43.2,32) {库里 10 投 7 中};
     \node[font=\fs{12}{15}\bfseries] at (101,32) {三连中};
-    \shotrow{17}{实测}{0,1,1,1,1,0,0,1,1,1}{3}
-    \shotrow{0}{重排示例}{0,1,1,1,0,1,1,0,1,1}{1}
+    \shotrow{17}{真实顺序}{0,1,1,1,1,0,0,1,1,1}{3}
+    \shotrow{0}{打乱一次}{0,1,1,1,0,1,1,0,1,1}{1}
     \draw[Orange,line width=1.1pt]
       (9.6,22)--(9.6,24)--(28.8,24)--(28.8,22)
       (19.2,12)--(19.2,10)--(38.4,10)--(38.4,12)
@@ -131,22 +132,21 @@
       (9.6,5)--(9.6,7)--(28.8,7)--(28.8,5);
   \end{tikzpicture}\par
   \vfill
-  {\fs{12}{16}$H_0$ 下，固定每人每场的出手数 $n$ 和命中数 $m$，各顺序等可能。\par}
-  \vspace{1.5mm}
-  {\fs{13}{17}$\displaystyle
-    \mathrm E_0(\text{三连中次数})=(n-2)\,\frac{\tbinom{m}{3}}{\tbinom{n}{3}}$
-    \qquad 库里这场 \hi{2.33 次}\par}
+  {\fs{13}{17}把 7 个“中”和 3 个“失”随机排开，至少出现 3 次三连中的概率是\par}
   \vspace{2mm}
-  \speech{2}{00:25 至 01:35，70 秒}{为什么可以把重叠窗口的期望相加？}{%
-    我们把全季投篮按球员和比赛分组，再按节次、时钟和事件编号排序。每连续三投算一个窗口。看库里这场，四连中贡献了两个重叠窗口，最后三球又全中，一共三次。下面打乱顺序，仍然十投七中，却只剩一次。\par\medskip
-    我们假设每人每场的出手数和命中数给定后，各种顺序等可能。任意三个位置都命中的概率，就是从命中里选三个的组合数，除以从全部出手里选三个的组合数。\par\medskip
-    一共八个窗口，乘上这个概率，平均约有二点三三次。窗口重叠不影响期望相加。计算随机波动时，我们重排完整序列，保留窗口间的依赖。}
+  {\fs{16}{20}$\displaystyle \frac{52}{120}\approx$ \hi{43.3\%}\par}
+  \vspace{4mm}
+  \speech{2}{00:25 至 01:35，70 秒}{同样十投七中，为什么一行有三次，一行只有一次？}{%
+    先看库里实际怎么投的。第二、三、四球全进了，算一次三连中。往右挪一格，第三、四、五球也全进了，又算一次。这就是为什么四连中能算两次。加上最后三球，一共三次。\par\smallskip
+    现在想象一下，把这十球写在十张卡片上。七张写“中”，三张写“失”。洗一遍牌，排成下面这一行。\par\smallskip
+    还是十投七中，这次只有一处三连中。这样洗牌的好处是，库里这场进了几个球始终没变。我们只看\textbf{进球是不是特别集中}。\par\smallskip
+    把所有可能的顺序都排一遍，120 种里有 52 种，能出现至少三次三连中。也就是说，随手一洗，十次里大约有四次，三连中至少和库里一样多。单看这场，还真不稀奇。}
 \end{frame}
 
-% 03 · random.csv 的 main 列，每箱宽 20 次。上尾检验见 results.csv。
+% 03 · 直方图为 random.csv 的 main 列，每箱宽 20 次。
 \begin{frame}[t]
-  \heading{全季三连中比随机期望少约 411 次}
-  \contextline{全季总数 $T$ 汇总了 21,659 个至少出手三次的球员场次。}
+  \heading{真实比赛的三连中比随机重排少约 411 次}
+  \contextline{\archive{} \quad 2024--25 常规赛约 22 万次出手}
   \vfill
   \begin{columns}[c,onlytextwidth]
   \begin{column}{.64\textwidth}
@@ -175,52 +175,69 @@
           (18590,12) (18610,5) (18630,1) (18650,3) (18670,0) (18690,1) (18710,1)};
         \draw[Orange,line width=1.15pt] (axis cs:17853,0)--(axis cs:17853,646);
         \node[anchor=south west,inner sep=1pt,text=Orange,font=\bfseries\fs{10}{12}]
-           at (axis cs:17853,646) {实测 17,853};
+           at (axis cs:17853,646) {真实 17,853};
         \draw[Ink,densely dashed,line width=.8pt] (axis cs:18263.68,0)--(axis cs:18263.68,832);
         \node[anchor=south west,inner sep=1pt,text=Ink,font=\bfseries\fs{10}{12}]
-           at (axis cs:18263.68,832) {期望 18,264};
+           at (axis cs:18263.68,832) {随机平均 18,264};
         \node[anchor=west,inner sep=0pt,text=Muted,font=\fs{7.9}{9}]
-           at (axis cs:17814,892) {频数};
+           at (axis cs:17814,892) {模拟次数};
       \end{axis}
     \end{tikzpicture}
   \end{column}
   \begin{column}{.33\textwidth}
-    \centering
-    {\fs{13}{17}\bfseries 9,999 次重排\\[1mm]全部高于实测\par}
+    {\fs{12}{16}每人每场单独打乱，\\[1mm]再加总全季。\par}
     \vspace{4mm}
-    {\fs{12}{16}$\displaystyle p_{\rm MC}=\frac{1+9{,}999}{1+9{,}999}=1$\par}
+    {\fs{13}{18}\bfseries 9,999 次模拟\\[1mm]全都超过真实比赛\par}
     \vspace{4mm}
-    {\fs{12}{16}\color{Blue}精确上尾概率\\[1mm]$P_0(T\ge17{,}853)$\\[1mm]$\approx0.99994$\par}
+    {\fs{12}{16}\color{Blue}上尾置换检验\\[1mm]$\displaystyle p_{\mathrm{MC}}=\frac{9{,}999+1}{9{,}999+1}=1$\par}
   \end{column}
   \end{columns}
   \vfill
-  \speech{3}{01:35 至 02:40，65 秒}{为什么实测值很极端，上尾概率却接近一？}{%
-    蓝色柱子表示重新模拟一个赛季，会出现多少次三连中。虚线是理论期望，约一万八千二百六十四次。橙线是实际比赛，比期望少了约四百一十一次。\par\medskip
-    我们一开始问的是三连中会不会更多。所以从橙线向右看，有多少个模拟赛季至少和实际一样多？答案是全部。分子是达到这个标准的次数加一，分母是总模拟次数加一，得到一。\par\medskip
-    我们还把每个球员场次的概率分布做卷积，算出的精确上尾概率也接近一。数据不支持三连中更多。看到实测偏少后，我们才进一步追问，换个比较基准会怎样？}
+  \speech{3}{01:35 至 02:40，65 秒}{把整个赛季都洗一遍，会怎样？}{%
+    我们从 NBA Data Archive 拿到了一个常规赛季约 22 万次出手的记录。刚才只洗了库里这一场。现在，每位球员每场比赛都有自己的一叠牌，各洗各的。这就叫组内置换。洗完以后，把所有人的三连中次数加起来，就得到一个模拟赛季的总数。\par\smallskip
+    我们在电脑上做了 9,999 遍。蓝色柱子越高，说明越多模拟赛季落在这个位置。大多数都在一万八千三百次左右。\par\smallskip
+    如果真实比赛更容易连中，你觉得橙线应该在哪边？应该在右边。可它偏偏在最左边，比随机平均少了约 411 次。\par\smallskip
+    我们原来问的是“有没有更多”。所以要数，有几次洗牌能达到或超过真实比赛？9,999 次全都达到了，所以模拟 p 值等于一。\textbf{我们没有发现三连中更多。}}
 \end{frame}
 
-% 04 · 三种基准分别对应 results.csv 的 main、adjusted 和 markov_results.csv 的 all。
-% 横条为期望减实测，取整到次。距离分层与马尔可夫约束分别施加。
+% 04 · zones.csv 为各组命中率。results.csv 的 adjusted 行给出分层重排期望。
 \begin{frame}[t]
-  \heading{换两种比较基准，三连中仍偏少}
+  \heading{篮下投篮和三分球，能混在一起打乱吗？}
+  \contextline{每人每场分四组，只在同一组里交换“中”和“失”。}
   \vfill
-  \centering
-  \begin{tikzpicture}[x=1mm,y=1mm,inner sep=0pt]
-    \node[anchor=west,Muted,font=\fs{12}{16}] at (0,41) {实测比期望少多少次？};
-    \foreach \lev/\labeltext/\gap/\barcolor in
-      {29/组内随机重排/411/Blue,15/按投篮区域分层/400/Blue,1/马尔可夫条件检验/172/Orange}{
-      \node[anchor=east,font=\fs{13}{16}] at (-5,\lev) {\labeltext};
-      \fill[\barcolor] (0,{\lev-3.1}) rectangle ({.17*\gap},{\lev+3.1});
-      \node[anchor=west,text=\barcolor,font=\fs{14}{17}\bfseries] at ({.17*\gap+3},\lev) {\gap};}
-  \end{tikzpicture}\par
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.58\textwidth}
+      \centering
+      {\fs{12}{16}\bfseries 全季四类投篮的命中率\par}
+      \vspace{4mm}
+      \begin{tikzpicture}[x=1mm,y=1mm,inner sep=0pt,font=\fs{10.5}{14}]
+        \foreach \lev/\zone/\rate/\tone in
+          {33/两分，0 到 3 英尺/66.4/Blue,22/两分，4 至 9 英尺/44.1/Blue,11/两分，至少 10 英尺/42.8/Blue,0/三分球/36.0/Orange}{
+          \node[anchor=east] at (-2,\lev) {\zone};
+          \fill[\tone] (0,{\lev-2.5}) rectangle ({.47*\rate},{\lev+2.5});
+          \node[anchor=west,text=\tone,font=\fs{11}{14}\bfseries]
+            at ({.47*\rate+1.5},\lev) {\rate\%};}
+      \end{tikzpicture}
+    \end{column}
+    \begin{column}{.375\textwidth}
+      {\fs{13}{17}\bfseries 分组重排后\par}
+      \vspace{3mm}
+      {\fs{12}{16}随机平均\hfill 18,253 次\par}
+      \vspace{1.7mm}
+      {\fs{12}{16}真实比赛\hfill 17,853 次\par}
+      \vspace{3mm}
+      {\color{Grid}\hrule height .7pt}
+      \vspace{3mm}
+      {\fs{14}{18}仍然\hi{少约 400 次}\par}
+    \end{column}
+  \end{columns}
   \vfill
-  {\fs{12}{16}固定两连中机会后，实测仍比条件期望低 \hi{3.27 个标准差}（事后探索）。\par}
-  \vspace{5mm}
-  \speech{4}{02:40 至 03:50，70 秒}{为什么连中的机会一样，三连中却更少？}{%
-    第一行是刚才的结果。第二行，我们把两分球按距离分三档，三分球单独一档，只在同一档内打乱命中结果。差距仍有四百次。\par\medskip
-    第三行单独检验另一种可能。假设下一投只和上一投有关，固定每人每场首尾各两投和四种相邻结果的次数。这样，两连中后还能再投一次的机会数就固定了。实测仍比这个模型的期望低三个多标准差。\par\medskip
-    这能说明手感变差了吗？还有一种可能，球员连进两球后，会不会主动选了更难的出手？\textcolor{Blue}{下面请我的搭档接着看，第三球究竟是怎么投的。}}
+  \speech{4}{02:40 至 03:50，70 秒}{能把篮下投篮和三分球混在一起洗吗？}{%
+    刚才的洗牌方法有个地方值得怀疑。假设库里先在篮下投了一球，又退到三分线外投了一球。我们一洗牌，这两球的命中结果就可能交换了。\par\smallskip
+    可这个赛季，离篮筐不到四英尺的两分球，差不多三投能进两球。三分球呢？差不多三投才进一球。这两种球的难度差得挺远。\par\smallskip
+    所以我们换了个洗法。每个人每场比赛，在哪儿出手、先投哪一球，全都保留。两分球按距离分三组，三分球单独一组。现在，三分球的结果只能跟三分球换。\par\smallskip
+    这样重算以后，真实比赛里的三连中仍然比随机平均少了约 400 次。\par\smallskip
+    \textbf{刚才我们一直在问第三球进没进。现在换个问题，连进两球以后，球员会不会干脆站得更远，试着投一个更难的球？}}
 \end{frame}
 
 % 03:50 换人。以下四页由第二位主讲，改用独立的历史追踪样本。
@@ -230,7 +247,7 @@
 \begin{frame}[plain,c]
   {\fs{11}{14}\color{Peach}\bfseries 第二部分\quad 出手选择\par}
   \vspace{3mm}
-  {\fs{20}{25}\color{white}\bfseries 连中两球后，下一投会更难吗？\par}
+  {\fs{20}{25}\color{white}\bfseries 连进两球后，下一投站得更远吗？\par}
   \vspace{3mm}
   {\fs{11.5}{15}\color{Light}\logs{} \quad 2014--15 赛季部分追踪数据，279 名球员\par}
   \vspace{6mm}
@@ -244,103 +261,101 @@
           at ({5*\feet+3},\rowY) {\feet{} 英尺};}
     \end{tikzpicture}\par
     \vspace{5mm}
-    {\fs{14}{19}\color{white}同一球员两连中后，下一投平均远了
-      \textcolor{Peach}{\textbf{1.72 英尺}}。\par}
+    {\fs{14}{19}\color{white}同一球员连进两球后，平均远了
+      \textcolor{Peach}{\textbf{1.72 英尺}}，约半米。\par}
   \end{center}
-  \speech{5}{03:50 至 04:40，50 秒}{从命中顺序转向出手选择}{%
-    \textcolor{Blue}{先看第三球离篮筐有多远。}为了同时看到出手距离和防守距离，我们换用有追踪记录的历史比赛。这批数据单独分析，不能直接解释前面那个赛季的结果。\par\medskip
-    对每名球员，我们比较两连中和两连失后的下一投，再加权平均。两连中后，出手距离从十二点六九英尺增加到十四点四一英尺。\par\medskip
-    但远一点的空位投篮，未必比篮下有人紧贴时更难。怎样把这些条件放在一起比较？}
+  \speech{5}{03:50 至 04:40，50 秒}{连进两球后，下一投站得更远吗？}{%
+    在另一批有防守距离记录的比赛里，我们确实看到，球员连进两球后投得更远。\par\smallskip
+    这是 NBA Shot Analysis 记录的 2014–15 赛季部分比赛。它能帮我们理解出手选择，但不能直接解释十年后那个赛季的结果。\par\smallskip
+    这次让球员和自己比。比如，同一个人连丢两球以后，下一投通常站在哪儿？连进两球以后呢？\par\smallskip
+    把 279 名球员的结果加权平均，连进两球后，下一投平均远了 1.72 英尺，也就是半米多。\par\smallskip
+    但大家想一想，远一点，面前没人防。近一点，有人贴着你。哪一球更容易进？这就得把距离和防守放在一起看。}
 \end{frame}
 }
 
-% 06 · 验证期按预测概率分成十组，见 next_calibration.csv。
+% 06 · next_calibration.csv。按预测命中率分成十组，展示最低和最高两组。
 \begin{frame}[t]
-  \heading{用出手条件预测命中率}
-  \contextline{模型只使用当次出手条件，隐藏球员身份和此前的命中结果。}
+  \heading{只看出手条件，能估出这一球有多难吗？}
+  \contextline{只看这次投篮，隐藏投手姓名和前两球的结果。}
   \vfill
   \begin{columns}[c,onlytextwidth]
-    \begin{column}{.45\textwidth}
-      {\fs{13}{17}\bfseries 2014 年拟合逻辑回归\par}
+    \begin{column}{.44\textwidth}
+      {\fs{13}{17}\bfseries 用 2014 年的投篮建模\par}
+      \vspace{3mm}
+      {\fs{12}{16}投篮距离、防守距离、\\[1mm]进攻剩余时间等\par}
+      \vspace{3mm}
+      {\fs{13}{17}\color{Blue}$\displaystyle \log\frac{p}{1-p}
+         =\beta_0+\boldsymbol{x}^{\top}\boldsymbol{\beta}$\par}
       \vspace{2mm}
-      {\fs{13}{17}$\displaystyle \log\frac{p_i}{1-p_i}
-          =\beta_0+\boldsymbol{x}_i^\top\boldsymbol{\beta}$\par}
-      \vspace{2mm}
-      {\fs{11}{15}\color{Muted}$\boldsymbol{x}_i$ 包含投篮距离、防守距离、进攻剩余时间等特征。\par}
-      \vspace{5mm}
-      {\fs{13}{17}\bfseries 2015 年检验 58,825 投\par}
-      \vspace{2mm}
-      {\fs{12}{16}平均高估 \hi{1.25 个百分点}\par}
+      {\fs{11}{15}逻辑回归估计命中概率 $p$\par}
     \end{column}
-    \begin{column}{.515\textwidth}
+    \begin{column}{.52\textwidth}
       \centering
-      \begin{tikzpicture}[x=1mm,y=1mm,font=\fs{10}{12},inner sep=1pt]
-        \node[anchor=west,Muted] at (-8,44) {实际命中率};
-        \foreach \j in {0,1,2,3}{
-          \pgfmathtruncatemacro{\ptick}{20+20*\j}
-          \draw[Grid] (0,{12*\j})--(54,{12*\j});
-          \node[anchor=east,Muted] at (-1,{12*\j}) {\ptick\%};
-          \node[Muted] at ({18*\j},-3.8) {\ptick\%};}
-        \draw[Orange,densely dashed,line width=1pt] (0,0)--(54,36);
-        \foreach \u/\v in {26.32/29.62,34.09/34.27,37.14/35.67,39.46/38.42,41.85/39.44,44.77/42.09,48.76/44.71,54.12/50.45,61.09/57.92,72.43/74.94}{
-          \filldraw[fill=Blue,draw=white,line width=.5pt]
-            ({.9*(\u-20)},{.6*(\v-20)}) circle[radius=1.35mm];}
-        \node[Muted] at (27,-10) {预测命中率};
-      \end{tikzpicture}
+      {\fs{13}{17}\bfseries 用 2015 年的比赛验证\par}
+      \vspace{3mm}
+      {\fs{12}{16}每投 100 球，能进几球？\par}
+      \vspace{3mm}
+      {\fs{12}{16}\setlength{\tabcolsep}{2.4mm}
+      \begin{tabular}{@{}lrr@{}}
+        & 预测 & 实际 \\[1.5mm]\hline
+        \noalign{\vskip 2mm}
+        最难的一组 & 26 & \hi{30} \\[2.5mm]
+        最容易的一组 & 72 & \hi{75}
+      \end{tabular}\par}
     \end{column}
   \end{columns}
   \vfill
-  \speech{6}{04:40 至 05:45，65 秒}{怎样衡量一投有多难？}{%
-    我们先剔除出手编号不连续或时间倒退的球员场次，再按日期分开。用二〇一四年的比赛拟合逻辑回归。左边的 $p_i$ 是第 $i$ 投的命中概率，右边把距离、防守和时间等因素组合起来。我们对距离做了分段处理，也允许防守距离对三分球的影响有所不同。\par\medskip
-    我们刻意不给模型看前两投的结果，这样它对两组的预测差只来自出手条件。再用二〇一五年的比赛检验预测。\par\medskip
-    图中每个点代表一组预测概率接近的投篮。虚线上预测和实际相等。模型平均高估一点二五个百分点，因此只能近似衡量难度。}
+  \centering{\fs{13}{17}模型能区分难易，但预测也有误差。\par}
+  \vspace{4mm}
+  \speech{6}{04:40 至 05:45，65 秒}{只看出手条件，能估出这一球有多难吗？}{%
+    想象把比赛暂停在球刚离手的那一刻。我们知道投手离篮筐多远，防守人离他多近，进攻还剩几秒。只给这些信息，能不能估计这球有多大机会进？\par\smallskip
+    我们用 2014 年的比赛做了一个逻辑回归模型。公式里的 p 就是我们要估计的命中概率。模型看不到球员的名字，也不知道前两球进没进。所以，只要出手条件一样，模型给出的命中概率就一样。\par\smallskip
+    模型准不准？拿它没见过的 2015 年比赛来试。把投篮按预测命中率分成十组。最难的那组，每百投预计进 26 球，实际进了约 30 球。最容易的那组，预计进 72 球，实际进了约 75 球。\par\smallskip
+    模型能分出难易，也会估错。接下来就看，光凭出手条件，它能预测出多大的命中率差距。}
 \end{frame}
 
-% 07 · next_effects.csv 的 all 行。同一球员内比较，加权汇总。
-% 横线为按球员、比赛双向聚类的近似 95% 置信区间，模型参数视为固定。
+% 07 · next_effects.csv 的 all 行。用 MM 减 HH 表示少了多少，故将 beta 取负，区间取 [-hi,-lo]。
+% 剩余差的区间按球员和比赛双向聚类，拟合参数视为固定。
 \begin{frame}[t]
-  \heading{考虑出手难度后，命中率还差多少？}
-  \contextline{同一球员内，用两连中后的命中率减去两连失后的命中率。}
+  \heading{连中后每百投少进约 3 球，为什么？}
+  \contextline{同一球员，两连失后的命中率减去两连中后的命中率。}
   \vfill
   \centering
-  \begin{tikzpicture}[x=1mm,y=.86mm,inner sep=1pt,font=\fs{12}{15}]
-    \node[anchor=east,Muted] at (-6,43) {命中率差};
-    \node[Muted] at (38,43) {95\% 置信区间};
-    \node[anchor=east,Muted] at (102,43) {百分点};
-    \foreach \tickval in {-4,-3,-2,-1,0,1}{
-      \draw[Grid] ({14*\tickval+63},1)--({14*\tickval+63},37);
-      \node[Muted,font=\fs{10}{12}] at ({14*\tickval+63},-3) {$\tickval$};}
-    \draw[Muted,densely dashed,line width=1pt] (63,1)--(63,37);
-    \foreach \lab/\lev/\midpt/\lo/\upp/\clr in
-      {实际差/32/-3.07/-4.34/-1.80/Ink,预测差/19/-2.03/-2.38/-1.68/Blue,剩余差/6/-1.04/-2.27/0.19/Orange}{
-      \node[anchor=east,text=\clr,font=\fs{13}{16}\bfseries] at (-6,\lev) {\lab};
-      \draw[\clr,line width=1.5pt] ({14*\lo+63},\lev)--({14*\upp+63},\lev);
-      \foreach \bound in {\lo,\upp}{
-        \draw[\clr,line width=1pt] ({14*\bound+63},{\lev-1.6})--({14*\bound+63},{\lev+1.6});}
-      \fill[\clr] ({14*\midpt+63},\lev) circle[radius=1.6mm];
-      \node[anchor=east,text=\clr,font=\fs{15}{18}] at (102,\lev) {$\midpt$};}
-  \end{tikzpicture}\par
+  {\fs{13}{17}\setlength{\tabcolsep}{0pt}
+  \begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
+     & 两连失后 & 两连中后 & 连中后少了多少 \\[2mm]\hline
+     \noalign{\vskip 2.5mm}
+     实际命中率 & 46.17\% & 43.10\% & \hi{3.07 个百分点} \\[3mm]
+     模型预测 & 46.97\% & 44.94\% & \textcolor{Blue}{\textbf{2.03 个百分点}}
+  \end{tabular*}\par}
   \vfill
-  {\fs{13}{17}$\Delta_{\text{剩余}}=\Delta_{\text{实际}}-\Delta_{\text{预测}}
-    =-3.07-(-2.03)=$ \hi{$-1.04$ 个百分点}\par}
-  \vspace{4mm}
-  \speech{7}{05:45 至 07:05，80 秒}{剩余差能解释成手感变化吗？}{%
-    我们用同一套球员权重，分别比较实际和预测命中率。第一行，两连中后的实际命中率低了三点零七个百分点。第二行，只看出手条件，模型就预测会低两点零三个百分点。\par\medskip
-    两行相减，剩下负一点零四个百分点。同一球员或同一场比赛的出手可能相关，所以我们按球员和比赛双向聚类来估计标准误。橙色的百分之九十五置信区间从负二点二七到正零点一九，跨过零。\par\medskip
-    如果排除同节五秒内的快速再出手，区间又落到零的左边。被排除的几乎都是两连失后的投篮，可能有些是补篮。结果对筛选条件敏感，不能把剩余差直接归因于手感。}
+  {\fs{14}{18}扣除模型预测的差距，还少 $3.07-2.03=$ \hi{1.04 个百分点}。\par}
+  \vspace{3mm}
+  {\fs{12}{16}剩余差距的 95\% 置信区间为 $[-0.19,\,2.27]$ 个百分点，包含零。\par}
+  \vspace{5mm}
+  \speech{7}{05:45 至 07:05，80 秒}{每投一百球，差的三球从哪来？}{%
+    把两组都换算成一百次出手。连丢两球后，大约能进 46 球。连进两球后，反而只进 43 球。也就是说，连中后，每百投大约少进三球。\par\smallskip
+    这里最容易下的结论是，连中以后手感变差了。先别急，看看第二行。\par\smallskip
+    模型根本不知道前两球进没进。光看站得多远、有没有人防这些条件，它就预计连中后的那组每百投会少进两球。\par\smallskip
+    \textbf{实际少进三球，模型预计少进两球，剩下大约一球。}\par\smallskip
+    这一球的差距靠得住吗？看下面的 95\% 置信区间。它从负数跨到了正数，零也在里面。也就是说，考虑了这些出手条件后，数据仍然容许两组没有差别。\par\smallskip
+    我们还试过把同一节里五秒内的再出手去掉，区间就不再包含零了。结果会随筛选方式改变，所以很难把剩下这一球归到手感上。}
 \end{frame}
 
-% 08 · 预留 20 秒机动时间，另有 2 分钟答疑。
+% 08 · 两批数据分别分析。预留 20 秒机动时间。
 {
 \ifdefined\SpeakerCopy\else\setbeamercolor{background canvas}{bg=Ink}\fi
 \begin{frame}[plain,c]
-  \centering
-  {\fs{20}{26}\color{white}\bfseries 没有证据表明三连中比随机情况下更多\par}
+  {\fs{12}{16}\color{Peach}\bfseries 回到库里的四连中\par}
+  \vspace{6mm}
+  {\fs{19}{24}\color{white}\bfseries 没有证据表明三连中比随机重排时更多。\par}
   \vspace{7mm}
-  {\fs{15}{20}\color{Peach}判断手感，还要看球员选择了怎样的出手。\par}
-  \speech{8}{07:05 至 07:40，35 秒}{回到最初的问题}{%
-    回到库里那场球。连进四球很精彩，但放到整个赛季，我们没有发现三连中比随机重排更多。实际偏少的现象，是看完数据才注意到的，还需要用新赛季验证。\par\medskip
-    历史样本还提醒我们，连中以后，球员可能会投得更远。只盯着下一球进没进，很难判断一个人的手感。谢谢大家。}
+  {\fs{14}{19}\color{Light}连进两球后，球员可能站得更远。\\[2mm]
+    只看第三球进没进，很难判断手感有没有变。\par}
+  \speech{8}{07:05 至 07:40，35 秒}{回到库里的四连中}{%
+    回到开头。库里十投七中，哪怕把顺序打乱，也经常能排出那么多次三连中。把范围扩大到整个赛季，我们同样没发现三连中比随机情况下更多。\par\smallskip
+    但这不等于库里没有手感。假如一个球员连进两球，下一球往后退了半米，再迎着防守出手，光看这一球进没进，你很难知道他的状态到底变没变。\par\smallskip
+    谢谢大家，欢迎提问。}
 \end{frame}
 }
 \end{document}

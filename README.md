@@ -1,4 +1,6 @@
-# NBA 球员的三连中比随机情况下更多吗？
+# NBA-presentation · NBA 球员的三连中比随机情况下更多吗？
+
+An analysis of NBA games using shot-by-shot data.
 
 第 5 版从斯蒂芬·库里的 10 投 7 中切入，用 2024–25 完整常规赛作置换主检验和马尔可夫条件检验，用 2014–15 赛季部分追踪记录分析两连中后下一投的出手选择。项目包含 11 页中文 Beamer 幻灯片与 11 页逐页讲稿。建议由一人汇报 8 分钟，另留 2 分钟答疑。
 
@@ -17,7 +19,7 @@
 
 ## 在南大 TeX 上编译
 
-1. 登录[南大 TeX](https://tex.nju.edu.cn/)，在新建项目时选择从 GitHub 导入，选择 `KOBE-824-STAR/nba-three-in-a-row` 的 `main` 分支。如果账号无法访问私有仓库，也可以上传项目源码 ZIP。
+1. 登录[南大 TeX](https://tex.nju.edu.cn/)，在新建项目时选择从 GitHub 导入，选择 `KOBE-824-STAR/NBA-presentation` 的 `main` 分支。也可以[下载项目 ZIP](https://github.com/KOBE-824-STAR/NBA-presentation/archive/refs/heads/main.zip) 后上传。
 2. 把主文件设为 `main.tex`，编译器选 **XeLaTeX**，点击编译。默认得到 16∶9 放映稿。
 3. 在文件开头的 `\GroupNumber{}` 与 `\GroupMembers{}` 定义中填写组号和全体组员姓名。实际编辑的是 `\newcommand{\GroupNumber}{}` 与 `\newcommand{\GroupMembers}{}` 的最后一对花括号。提交前检查首页。
 4. 如需单独导出讲稿，取消文件开头 `% \def\SpeakerCopy{1}` 的注释，编译并下载，再把该行注释掉。放映时请使用不含讲稿的 PDF。

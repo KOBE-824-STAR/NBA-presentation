@@ -11,6 +11,7 @@
 *.fdb_latexmk
 .DS_Store
 build/
+/NBA-presentation-updated/
 
 !/docs/*.pdf
 !/plan/base-pages.pdf

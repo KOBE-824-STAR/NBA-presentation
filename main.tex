@@ -293,7 +293,11 @@
 \begin{frame}[t]
   \heading{固定两连中的机会，三连中仍少约 172 次}
   \contextline{一阶马尔可夫模型下，条件期望约 18,025 次，实测 17,853 次。}
-  \vfill
+  \vspace{1.5mm}
+  \centering{\fs{11}{14}$\displaystyle
+    \Pr(Y_{g,j}=1\mid Y_{g,j-1},Y_{g,j-2},\dots)
+    =\Pr(Y_{g,j}=1\mid Y_{g,j-1}),\quad j\ge 3$\par}
+  \vspace{1mm}
   \begin{columns}[c,onlytextwidth]
     \begin{column}{.43\textwidth}
       \centering
@@ -354,11 +358,13 @@
     \vspace{5mm}
     {\fs{14}{19}同一球员连进两球后，下一投平均远了
       \hi{1.72 英尺}，约半米。\par}
+    \vspace{2mm}
+    {\fs{10.5}{14}\color{Muted}所有两分、三分；同一球员内加权；HH/MM 第三球三分占比 29.1\% / 24.5\%。\par}
   \end{center}
   \vfill
   \speech{7}{04:45 至 05:20，35 秒}{连进两球后，下一投站得更远吗？}{%
     为了同时看到出手和防守距离，我们换用 NBA Shot Analysis 的历史追踪记录。这批比赛早了十年，只能提供线索。\par\smallskip
-    这次比较同一个人连丢两球和连进两球后的出手。把 279 人的结果加权平均，连中后远了 1.72 英尺，差不多半米。\par\smallskip
+    这次比较同一个人连丢两球和连进两球后的出手。这里所有两分、三分都算，不是只算三分；同一球员内加权后，连中后的第三球三分占比 29.1\%，两连失后 24.5\%。把 279 人的结果加权平均，连中后远了 1.72 英尺，差不多半米。\par\smallskip
     可远一点的空位，和近一点、有人贴身防守的投篮，哪一球更难？}
 \end{frame}
 
@@ -371,8 +377,10 @@
     \begin{column}{.44\textwidth}
       {\fs{13}{17}\bfseries 用 2014 年的投篮建模\par}
       \vspace{3mm}
-      {\fs{12}{16}投篮距离、防守距离、\\[1mm]进攻剩余时间等\par}
-      \vspace{3mm}
+      {\fs{11.5}{15}距离、三分、防守距离及交互、\\[0.5mm]进攻时间、0 秒、防守者更高\par}
+      \vspace{1.5mm}
+      {\fs{9.5}{12}\color{Muted}分段线性；16 个参数\par}
+      \vspace{2mm}
       {\fs{13}{17}\color{Blue}$\displaystyle \log\frac{p}{1-p}
          =\beta_0+\boldsymbol{x}^{\top}\boldsymbol{\beta}$\par}
       \vspace{2mm}
@@ -382,24 +390,26 @@
       \centering
       {\fs{13}{17}\bfseries 用 2015 年的比赛验证\par}
       \vspace{3mm}
-      {\fs{12}{16}每投 100 球，能进几球？\par}
-      \vspace{3mm}
-      {\fs{12}{16}\setlength{\tabcolsep}{2.4mm}
+      {\fs{11}{14}按预测命中率从低到高等分十组；每投 100 球，能进几球？\par}
+      \vspace{2.5mm}
+      {\fs{11.5}{15}\setlength{\tabcolsep}{2.4mm}
       \begin{tabular}{@{}lrr@{}}
         & 预测 & 实际 \\[1.5mm]\hline
         \noalign{\vskip 2mm}
-        最难的一组 & 26 & \hi{30} \\[2.5mm]
-        最容易的一组 & 72 & \hi{75}
+        最难组（最低 10\%） & 26 & \hi{30} \\[2.5mm]
+        最容易组（最高 10\%） & 72 & \hi{75}
       \end{tabular}\par}
+      \vspace{2mm}
+      {\fs{9.5}{12}\color{Muted}每组约 5,883 投；是投篮组，不是球员组。\par}
     \end{column}
   \end{columns}
   \vfill
   \centering{\fs{13}{17}只凭出手条件，模型能预测到连中后命中率下降吗？\par}
   \vspace{4mm}
   \speech{8}{05:20 至 06:10，50 秒}{光看出手条件，能估出这一球有多难吗？}{%
-    我们把投篮距离、防守距离、进攻剩余时间放在一起，用 2014 年的比赛拟合逻辑回归，估计命中概率，也就是公式里的 p。\par\smallskip
+    我们用 2014 年的比赛拟合分段线性逻辑回归。协变量有投篮距离、三分、防守距离及交互、进攻剩余时间、0 秒和防守者是否更高，共 16 个参数。\par\smallskip
     \textbf{模型看不到投手是谁，也不知道前两球进没进。} 只要出手条件一样，模型给出的预测就一样。\par\smallskip
-    拿没参与建模的 2015 年比赛来试。按预测命中率分成十组，最难的那组，每百投预计进 26 球，实际进了约 30 球。最容易的那组，预计进 72 球，实际进了约 75 球。\par\smallskip
+    拿没参与建模的 2015 年比赛来试。按预测命中率分成十组，最难的是预测最低的 10\%，每百投预计进 26 球，实际进了约 30 球。最容易的是预测最高的 10\%，预计进 72 球，实际进了约 75 球。\par\smallskip
     模型能分出难易，也会估错。现在来看它对第三球的预测。}
 \end{frame}
 
@@ -407,40 +417,47 @@
 % 剩余差的区间按球员和比赛双向聚类，拟合参数视为固定。
 \begin{frame}[t]
   \heading{连中后每百投少进约 3 球，模型预计少进约 2 球}
-  \contextline{在同一球员内比较两连失和两连中后的下一投。}
+  \contextline{HH/MM 为同一球员内加权；全样本为 2015 年 58,825 次验证出手。}
   \vfill
-  \centering
-  {\fs{13}{17}\setlength{\tabcolsep}{0pt}
-  \begin{tabular*}{.96\linewidth}{@{\extracolsep{\fill}}lrrr@{}}
-     & 两连失后 & 两连中后 & 连中后少了多少 \\[2mm]\hline
-     \noalign{\vskip 2.5mm}
-     实际命中率 & 46.17\% & 43.10\% & \hi{3.07 个百分点} \\[3mm]
-     模型预测 & 46.97\% & 44.94\% & \textcolor{Blue}{\textbf{2.03 个百分点}}
-  \end{tabular*}\par}
+  \begin{columns}[c,onlytextwidth]
+    \begin{column}{.58\textwidth}
+      \centering
+      \includegraphics[width=\linewidth]{charts/page9_compact.png}
+    \end{column}
+    \begin{column}{.38\textwidth}
+      {\fs{12}{16}实际 HH 比 MM 少 \hi{3.07 pp}\par}
+      \vspace{1mm}
+      {\fs{12}{16}模型预测少 \textcolor{Blue}{\textbf{2.03 pp}}\par}
+      \vspace{1mm}
+      {\fs{12}{16}剩余 \hi{1.04 pp}，95\% CI $[-0.19,\,2.27]$\par}
+      \vspace{3mm}
+      {\fs{11}{14}全样本：实际 44.75\%，预测 46.00\%\par}
+      \vspace{1mm}
+      {\fs{11}{14}模型整体高估 1.25 pp；HH 低于全样本，MM 高于全样本。\par}
+      \vspace{1mm}
+      {\fs{11}{14}模型仍预测 HH$<$MM。\par}
+    \end{column}
+  \end{columns}
   \vfill
-  {\fs{14}{18}扣除模型预测的差距，还少 $3.07-2.03=$ \hi{1.04 个百分点}。\par}
-  \vspace{3mm}
-  {\fs{12}{16}剩余差距的 95\% 置信区间为 $[-0.19,\,2.27]$ 个百分点，包含零。\par}
-  \vspace{5mm}
   \speech{9}{06:10 至 07:05，55 秒}{连中后的第三球，实际和预测各差多少？}{%
-    假如两组各投一百球，连丢两球后大约进 46 球，连进两球后反而只进 43 球。差了大约三球。\par\smallskip
-    如果连中后的出手确实更难，即使不知道前两球进没进，模型光凭出手条件也应该能预测到一部分差距。\par\smallskip
-    果然，模型预计两组每百投会差约两球。\textbf{实际差三球，预测差两球，剩下大约一球。}\par\smallskip
-    这剩下的一球能说明手感变差了吗？剩余差距的置信区间里包含零。去掉同一节里五秒内的快速再出手，区间又不包含零了。结果会随筛选方式改变，很难把这一球直接归因于手感。}
+    看左边这张图：HH 实际 43.10\%，模型预测 44.94\%；MM 实际 46.17\%，模型预测 46.97\%。全样本实际 44.75\%，模型预测 46.00\%；HH 低于全样本，MM 高于全样本。\par\smallskip
+    实际 HH 比 MM 少 3.07 个百分点，模型按出手条件预测少 2.03 个百分点，剩余 1.04 个百分点，95\% 区间 $[-0.19,\,2.27]$ 包含零。\par\smallskip
+    模型整体高估 1.25 个百分点，但仍预测出 HH$<$MM。这剩下的一球能说明手感变差了吗？去掉同一节里五秒内的快速再出手，区间又不包含零了；结果会随筛选方式改变，很难把这一球直接归因于手感。}
 \end{frame}
 
 % 10 · 两批数据分别分析。预留 20 秒机动时间。
 \begin{frame}[t]
-  \heading{打乱顺序，三连中会变少吗？}
+  \heading{所以，三连中比随机更多吗？}
   \vfill
-  {\fs{17}{23}\bfseries 全季重排后，三连中平均反而\hi{多了约 411 次}。\par}
-  \vspace{7mm}
-  {\fs{13}{18}\color{Muted}历史样本中，球员连进两球后，下一投平均远了约半米。\\[2mm]
-    出手难度可能影响连中，但两批数据无法确定因果关系。\par}
+  {\fs{20}{27}\bfseries 没有证据表明三连中比随机更多。\par}
+  \vspace{6mm}
+  {\fs{14}{20}\color{Muted}全季真实比赛反而少于随机重排；固定两连中机会后仍偏少，但这是事后探索。\par}
+  \vspace{4mm}
+  {\fs{14}{20}\color{Muted}历史样本提示第三球可能更远、更难；两批数据不能证明因果。\par}
   \vfill
-  \speech{10}{07:05 至 07:35，30 秒}{随机重排后，三连中到底变多了还是变少了？}{%
-    回到开头。我们猜，打乱顺序会把连中的球拆散。库里那一场确实如此，但放到整个赛季，\textbf{重排后三连中平均反而多了约 411 次。}\par\smallskip
-    即使固定两连中的机会，实际三连中仍然偏少。历史比赛提供了一条线索，球员连中后可能投得更远、更难。但两批数据来自不同赛季，不能证明这就是原因。}
+  \speech{10}{07:05 至 07:35，30 秒}{所以，三连中比随机更多吗？}{%
+    回到开头。我们猜，打乱顺序会把连中的球拆散。但放到整个赛季，重排后三连中平均反而多约 411 次；也就是说，没有证据表明三连中比随机更多，真实比赛反而更少。\par\smallskip
+    即使固定两连中的机会，实际三连中仍然偏少，但这是事后探索。历史比赛提示，球员连中后可能投得更远、更难；不过两批数据来自不同赛季，不能证明因果关系。}
 \end{frame}
 
 % 11 · 致谢与答疑
